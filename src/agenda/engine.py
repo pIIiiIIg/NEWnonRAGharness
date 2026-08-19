@@ -30,6 +30,11 @@ class AgendaTask:
     tool_id: str | None = None
     arguments: dict[str, Any] = field(default_factory=dict)
     confidence: float = 1.0
+    evidence: str = ""
+    support_span: tuple[int, int] | None = None
+    candidate_tool_ids: tuple[str, ...] = ()
+    class_path: tuple[str, ...] = ()
+    enhancement_trace: list[dict[str, Any]] = field(default_factory=list)
     result: Any = None
     error: str | None = None
 

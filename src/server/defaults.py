@@ -15,6 +15,7 @@ from context.assembler import ContextAssembler
 from intent.interfaces import ParallelPlan
 from intent.parallel_planner import ParallelIntentPlanner
 from intent.taxonomy import StaticTaxonomy
+from routing.enhancement import EnhancementFlags, TaskEnhancer
 from routing.param_compiler import ParameterCompiler
 from routing.schema_store import LazySchemaStore
 
@@ -115,6 +116,8 @@ class IntegratedAgenda:
         self.taxonomy: StaticTaxonomy = classifier.taxonomy
         self.schemas = LazySchemaStore(data_directory())
         self.compiler = ParameterCompiler()
+        self.enhancement_flags = EnhancementFlags.from_env()
+        self.enhancer = TaskEnhancer(self.taxonomy, self.enhancement_flags)
         self.executor = executor or HttpToolExecutor()
         self.assembler = ContextAssembler()
 
@@ -131,6 +134,11 @@ class IntegratedAgenda:
                 "category": task.category,
                 "toolset": task.toolset,
                 "tool_id": task.tool_id,
+                "evidence": task.evidence,
+                "support_span": list(task.support_span) if task.support_span else None,
+                "candidate_tool_ids": list(task.candidate_tool_ids),
+                "class_path": list(task.class_path),
+                "enhancement_trace": list(task.enhancement_trace),
                 "error": task.error,
             }
             for task in agenda.tasks
@@ -156,6 +164,10 @@ class IntegratedAgenda:
                     tool_id=item.tool_id,
                     arguments=item.arguments,
                     confidence=item.confidence,
+                    evidence=item.evidence,
+                    support_span=item.support_span,
+                    candidate_tool_ids=item.candidate_tool_ids,
+                    class_path=item.class_path,
                 )
                 for item in classification.tasks
             ]
@@ -164,6 +176,19 @@ class IntegratedAgenda:
         queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue()
 
         async def execute(active: AgendaTask) -> ToolReceipt:
+            if (
+                active.tool_id is None
+                and active.toolset
+                and active.candidate_tool_ids
+            ):
+                recovered, recovery_trace = self.enhancer.recover_missing_call(
+                    whole_query=text,
+                    evidence=active.evidence,
+                    toolset_id=active.toolset,
+                    planner_candidates=active.candidate_tool_ids,
+                )
+                active.enhancement_trace.extend(recovery_trace)
+                active.tool_id = recovered
             if classification.needs_clarification:
                 receipt = ToolReceipt(
                     active.id,
@@ -177,17 +202,49 @@ class IntegratedAgenda:
                     payload={"kind": "conversation", "query": active.query},
                 )
             else:
-                schema = self.schemas.load_for(active.id, active.tool_id)
+                corrected_tool, correction_trace = self.enhancer.correct_tool(
+                    whole_query=text,
+                    evidence=active.evidence,
+                    tool_id=active.tool_id,
+                    toolset_id=str(active.toolset),
+                    planner_candidates=active.candidate_tool_ids,
+                )
+                active.enhancement_trace.extend(correction_trace)
+                active.tool_id = corrected_tool
+                schema = self.schemas.load_for(active.id, corrected_tool)
                 try:
                     executor_id = str(
-                        self.taxonomy.tool(active.tool_id).get("executor_id")
-                        or active.tool_id
+                        self.taxonomy.tool(corrected_tool).get("executor_id")
+                        or corrected_tool
                     )
+                    compile_query = (
+                        active.evidence
+                        if self.enhancement_flags.param_compiler
+                        else ""
+                    )
+                    before_arguments = dict(active.arguments)
                     compiled = self.compiler.compile(
-                        active.query,
+                        compile_query,
                         active.arguments,
                         schema,
                         classification_confidence=active.confidence,
+                    )
+                    active.enhancement_trace.append(
+                        {
+                            "stage": "param_compiler",
+                            "before": before_arguments,
+                            "after": dict(compiled.arguments),
+                            "changed": before_arguments != compiled.arguments,
+                            "reason": (
+                                compiled.reason
+                                or (
+                                    "task_evidence_compiled"
+                                    if self.enhancement_flags.param_compiler
+                                    else "disabled_validation_only"
+                                )
+                            ),
+                            "evidence": compile_query,
+                        }
                     )
                     if compiled.needs_clarification:
                         receipt = ToolReceipt(

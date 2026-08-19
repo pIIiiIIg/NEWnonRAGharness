@@ -7,7 +7,7 @@ import json
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from .interfaces import ParallelPlan, PlannedTask
+from .interfaces import IntentLevel, ParallelPlan, PlannedTask
 from .taxonomy import StaticTaxonomy, TaxonomyError
 
 Completion = Callable[[str], str | Awaitable[str]]
@@ -40,10 +40,15 @@ class ParallelIntentPlanner:
             "你是车载多意图规划器。整句输入只能规划一次，禁止改写后再次分类。"
             "识别全部任务并返回严格 JSON；不要解释。任务可以引用原句中的相关语义，"
             "但不得按标点预切句。category/toolset/tool 必须来自 catalog。"
+            "每项必须原样摘录 evidence，并给出它在整句中的 support_span=[start,end]；"
+            "candidate_tools 只能列 planner 在该任务 Toolset 内考虑过的工具；"
+            "class_path 必须等于 [category,toolset,tool]。"
             "depends_on 填任务 id；同一硬件部件填写相同 resources 锁名。"
             "无依赖任务应保持 depends_on=[]。格式："
             '{"tasks":[{"id":"t1","query":"...","category":"...",'
             '"toolset":"...","tool":"...","arguments":{},'
+            '"evidence":"...","support_span":[0,2],"candidate_tools":["..."],'
+            '"class_path":["...","...","..."],'
             '"depends_on":[],"resources":[],"confidence":0.0}]}。\n'
             f"query={json.dumps(query, ensure_ascii=False)}\n"
             f"catalog={json.dumps(catalog, ensure_ascii=False)}"
@@ -81,8 +86,30 @@ class ParallelIntentPlanner:
                     or tool.get("component")
                     or f"toolset:{tool['toolset_id']}"
                 )
+                allowed_candidates = {
+                    item.id
+                    for item in self.taxonomy.candidates(
+                        IntentLevel.TOOL, (str(toolset),)
+                    )
+                }
             else:
-                default_resource = ""
+                if toolset is not None:
+                    try:
+                        expected_toolset = self.taxonomy.toolset(str(toolset))
+                    except TaxonomyError as exc:
+                        raise PlanValidationError(str(exc)) from exc
+                    if str(category) != expected_toolset["superclass_id"]:
+                        raise PlanValidationError("category mismatch for toolset")
+                    allowed_candidates = {
+                        item.id
+                        for item in self.taxonomy.candidates(
+                            IntentLevel.TOOL, (str(toolset),)
+                        )
+                    }
+                    default_resource = f"toolset:{toolset}"
+                else:
+                    default_resource = ""
+                    allowed_candidates = set()
             arguments = row.get("arguments", {})
             if not isinstance(arguments, dict):
                 raise PlanValidationError("task arguments must be an object")
@@ -105,6 +132,49 @@ class ParallelIntentPlanner:
             resources = {str(item) for item in resources_value}
             if default_resource and not resources:
                 resources.add(default_resource)
+            evidence = str(row.get("evidence") or "")
+            span_value = row.get("support_span")
+            support_span = None
+            if evidence:
+                if (
+                    not isinstance(span_value, list)
+                    or len(span_value) != 2
+                    or not all(isinstance(value, int) for value in span_value)
+                ):
+                    raise PlanValidationError("task support_span must be [start,end]")
+                start, end = span_value
+                if start < 0 or end <= start or end > len(query):
+                    raise PlanValidationError("task support_span is outside query")
+                if query[start:end] != evidence:
+                    raise PlanValidationError("task evidence does not match support_span")
+                support_span = (start, end)
+            elif tool_id is not None:
+                raise PlanValidationError("tool task requires evidence")
+            candidate_value = row.get("candidate_tools", [])
+            if not isinstance(candidate_value, list):
+                raise PlanValidationError("task candidate_tools must be an array")
+            candidate_tool_ids = tuple(dict.fromkeys(str(item) for item in candidate_value))
+            if set(candidate_tool_ids) - allowed_candidates:
+                raise PlanValidationError("candidate tool is outside task toolset")
+            if tool_id is not None and str(tool_id) not in candidate_tool_ids:
+                candidate_tool_ids = (str(tool_id), *candidate_tool_ids)
+            if candidate_tool_ids and not evidence:
+                raise PlanValidationError("candidate task requires evidence")
+            class_path_value = row.get("class_path", [])
+            if not isinstance(class_path_value, list):
+                raise PlanValidationError("task class_path must be an array")
+            expected_class_path = (
+                (str(category), str(toolset), str(tool_id))
+                if tool_id is not None
+                else (
+                    (str(category), str(toolset))
+                    if toolset is not None
+                    else ()
+                )
+            )
+            class_path = tuple(str(item) for item in class_path_value)
+            if class_path != expected_class_path:
+                raise PlanValidationError("task class_path does not match hierarchy")
             tasks.append(
                 PlannedTask(
                     id=task_id,
@@ -116,6 +186,10 @@ class ParallelIntentPlanner:
                     depends_on=tuple(str(item) for item in dependencies),
                     resources=tuple(sorted(resources)),
                     confidence=confidence,
+                    evidence=evidence,
+                    support_span=support_span,
+                    candidate_tool_ids=candidate_tool_ids,
+                    class_path=class_path,
                 )
             )
         self._validate_graph(tasks)

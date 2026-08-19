@@ -59,6 +59,10 @@ class PlannedTask:
     depends_on: tuple[str, ...] = ()
     resources: tuple[str, ...] = ()
     confidence: float = 1.0
+    evidence: str = ""
+    support_span: tuple[int, int] | None = None
+    candidate_tool_ids: tuple[str, ...] = ()
+    class_path: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
