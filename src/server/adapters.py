@@ -1,4 +1,4 @@
-"""Integration boundaries for the classifier and serial Agenda runtime."""
+"""Integration boundaries for the one-shot planner and parallel Agenda."""
 
 from __future__ import annotations
 

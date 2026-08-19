@@ -38,8 +38,9 @@ function taskNode(payload) {
     node = document.createElement("li");
     node.dataset.taskId = id;
   }
-  node.textContent = item.title || item.query || item.text || item.tool || id;
+  node.textContent = item.title || item.query || item.text || item.tool_id || item.tool || id;
   const status = String(item.status || payload.status || "todo").toLowerCase();
+  node.classList.toggle("failed", status === "failed");
   (status === "doing" ? $("doing") : status === "todo" ? $("todo") : $("done")).append(node);
 }
 
@@ -52,18 +53,26 @@ function handleEvent(event) {
     $("first-token").textContent = $("first-audio").textContent = "—";
   }
   if (event.type === "classification.path") {
-    const parts = pathParts(p);
+    const parts = Array.isArray(p.tasks)
+      ? p.tasks.map((task) => [task.category, task.toolset, task.tool_id || task.tool].filter(Boolean).join(" › "))
+      : pathParts(p);
     $("classification").replaceChildren(...(parts.length ? parts : [p.status || "unavailable"])
       .map((part) => Object.assign(document.createElement("span"), { textContent: String(part) })));
   }
-  if ((event.type === "agenda.state" || event.type === "agenda.task") && (p.task || p.task_id || p.id)) {
+  if (event.type === "agenda.state" && Array.isArray(p.tasks)) {
+    p.tasks.forEach(taskNode);
+  } else if ((event.type === "agenda.state" || event.type === "agenda.task") && (p.task || p.task_id || p.id)) {
     taskNode(p);
   } else if (event.type === "agenda.state" && p.status === "unavailable") {
     $("todo").replaceChildren(Object.assign(document.createElement("li"), { textContent: "Agenda adapter 未配置" }));
   }
+  if (event.type === "parallel.batch") {
+    $("parallel-batch").textContent = `Parallel batch: ${(p.task_ids || []).join(", ")}`;
+  }
   if (event.type === "tool.receipt") {
     const li = document.createElement("li");
-    li.textContent = `${p.tool || p.name || "tool"} · ${p.status || "completed"} ${p.message || ""}`;
+    li.classList.toggle("failed", p.success === false);
+    li.textContent = `${p.tool_id || p.tool || p.name || "tool"} · ${p.success === false ? "failed" : "done"} ${p.error || p.message || ""}`;
     $("receipts").prepend(li);
   }
   if (event.type === "llm.delta") $("assistant").textContent += p.text || "";

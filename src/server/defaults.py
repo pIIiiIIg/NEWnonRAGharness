@@ -1,7 +1,8 @@
-"""Production defaults wiring intent classification to the serial Agenda."""
+"""Production defaults for single-plan, resource-aware parallel execution."""
 
 from __future__ import annotations
 
+import asyncio
 import os
 from collections.abc import AsyncIterator, Mapping
 from pathlib import Path
@@ -11,9 +12,8 @@ import httpx
 
 from agenda.engine import AgendaTask, TaskAgenda, ToolReceipt
 from context.assembler import ContextAssembler
-from intent.head_classifier import QwenIntentHeadClassifier
-from intent.interfaces import ClassificationPath, IntentLevel
-from intent.prompt_classifier import PromptClassifier
+from intent.interfaces import ParallelPlan
+from intent.parallel_planner import ParallelIntentPlanner
 from intent.taxonomy import StaticTaxonomy
 from routing.param_compiler import ParameterCompiler
 from routing.schema_store import LazySchemaStore
@@ -43,7 +43,7 @@ class OpenAICompletion:
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0,
-            "max_tokens": 64,
+            "max_tokens": int(os.getenv("INTENT_PLAN_MAX_TOKENS", "2048")),
             "response_format": {"type": "json_object"},
         }
         async with httpx.AsyncClient(timeout=self.timeout) as client:
@@ -68,20 +68,11 @@ def build_classifier() -> Any:
             "set NONRAG_ALLOW_INCOMPLETE_DATA=1 only for isolated tests"
         )
     mode = os.getenv("INTENT_CLASSIFIER", "prompt").strip().lower()
-    confidence = float(os.getenv("INTENT_MIN_CONFIDENCE", "0.55"))
-    if mode == "prompt":
-        return PromptClassifier(
-            taxonomy, OpenAICompletion(), min_confidence=confidence
+    if mode != "prompt":
+        raise ValueError(
+            "parallel non-split planning currently requires INTENT_CLASSIFIER=prompt"
         )
-    if mode == "head":
-        return QwenIntentHeadClassifier(
-            taxonomy,
-            os.getenv(
-                "INTENT_HEAD_URL", "http://127.0.0.1:22610/v1/classify"
-            ),
-            min_confidence=confidence,
-        )
-    raise ValueError("INTENT_CLASSIFIER must be 'prompt' or 'head'")
+    return ParallelIntentPlanner(taxonomy, OpenAICompletion())
 
 
 class HttpToolExecutor:
@@ -117,7 +108,7 @@ class HttpToolExecutor:
 
 
 class IntegratedAgenda:
-    """Split, classify, validate, execute, and feed receipts back to Qwen."""
+    """Validate and execute one structured plan, then feed receipts to Qwen."""
 
     def __init__(self, classifier: Any, executor: Any | None = None) -> None:
         self.classifier = classifier
@@ -136,119 +127,133 @@ class IntegratedAgenda:
                 "status": task.status.value,
                 "attempts": task.attempts,
                 "depends_on": list(task.depends_on),
+                "resources": list(task.resources),
+                "category": task.category,
+                "toolset": task.toolset,
+                "tool_id": task.tool_id,
                 "error": task.error,
             }
             for task in agenda.tasks
         ]
 
-    @staticmethod
-    def _confidence(path: ClassificationPath) -> float:
-        tool = next(
-            (
-                row
-                for row in reversed(path.decisions)
-                if row.level is IntentLevel.TOOL
-            ),
-            None,
-        )
-        return tool.confidence if tool else 0.0
-
     async def run(
-        self, text: str, classification: ClassificationPath
+        self, text: str, classification: ParallelPlan
     ) -> AsyncIterator[dict[str, Any]]:
         agenda = TaskAgenda(
             max_retries=int(os.getenv("AGENDA_MAX_RETRIES", "0"))
         )
-        tasks = agenda.enqueue_query(text, sequential_dependencies=True)
+        if classification.query != text:
+            raise ValueError("plan query does not match the untouched input")
+        agenda.enqueue_tasks(
+            [
+                AgendaTask(
+                    query=item.query,
+                    id=item.id,
+                    depends_on=item.depends_on,
+                    resources=item.resources,
+                    category=item.category,
+                    toolset=item.toolset,
+                    tool_id=item.tool_id,
+                    arguments=item.arguments,
+                    confidence=item.confidence,
+                )
+                for item in classification.tasks
+            ]
+        )
         yield {"type": "agenda.state", "tasks": self._task_rows(agenda)}
-        contexts: list[str] = []
+        queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue()
 
-        for task in tasks:
-            path = (
-                classification
-                if len(tasks) == 1 and task.query == text
-                else await self.classifier.classify(task.query)
-            )
-            yield {
-                "type": "agenda.classification",
-                "task_id": task.id,
-                "classification": path,
-            }
-
-            async def execute(active: AgendaTask) -> ToolReceipt:
-                if path.needs_clarification:
-                    return ToolReceipt(
-                        active.id, False, error=path.reason or "clarification_required"
-                    )
-                tool_id = path.tool_id
-                if tool_id is None:
-                    return ToolReceipt(
-                        active.id,
-                        True,
-                        payload={"kind": "conversation", "query": active.query},
-                    )
-                schema = self.schemas.load(tool_id)
+        async def execute(active: AgendaTask) -> ToolReceipt:
+            if classification.needs_clarification:
+                receipt = ToolReceipt(
+                    active.id,
+                    False,
+                    error=classification.reason or "clarification_required",
+                )
+            elif active.tool_id is None:
+                receipt = ToolReceipt(
+                    active.id,
+                    True,
+                    payload={"kind": "conversation", "query": active.query},
+                )
+            else:
+                schema = self.schemas.load_for(active.id, active.tool_id)
                 try:
                     executor_id = str(
-                        self.taxonomy.tool(tool_id).get("executor_id") or tool_id
+                        self.taxonomy.tool(active.tool_id).get("executor_id")
+                        or active.tool_id
                     )
                     compiled = self.compiler.compile(
                         active.query,
-                        {},
+                        active.arguments,
                         schema,
-                        classification_confidence=self._confidence(path),
+                        classification_confidence=active.confidence,
                     )
                     if compiled.needs_clarification:
-                        return ToolReceipt(
+                        receipt = ToolReceipt(
                             active.id,
                             False,
                             payload={"arguments": compiled.arguments},
                             error=compiled.reason,
                         )
-                    return await self.executor.execute(
-                        active, executor_id, compiled.arguments
-                    )
+                    else:
+                        receipt = await self.executor.execute(
+                            active, executor_id, compiled.arguments
+                        )
                 finally:
-                    self.schemas.release(tool_id)
-
-            completed = await agenda.run_next(execute)
-            if completed is None:
-                break
-            receipt = agenda.feedback[-1]
-            yield {
-                "type": "tool.receipt",
-                "task_id": receipt.task_id,
-                "tool_id": path.tool_id,
-                "success": receipt.success,
-                "payload": receipt.payload,
-                "error": receipt.error,
-            }
-            yield {"type": "agenda.state", "tasks": self._task_rows(agenda)}
-            feedback = [
+                    self.schemas.release_task(active.id)
+            await queue.put(
                 {
-                    "task_id": row.task_id,
-                    "success": row.success,
-                    "payload": row.payload,
-                    "error": row.error,
+                    "type": "tool.receipt",
+                    "task_id": receipt.task_id,
+                    "tool_id": active.tool_id,
+                    "success": receipt.success,
+                    "payload": receipt.payload,
+                    "error": receipt.error,
                 }
-                for row in agenda.feedback
-            ]
-            segments = self.assembler.assemble(
-                system_prompt="依据真实工具回执简洁回复，不得声称失败操作已完成。",
-                conversation_history=[],
-                current_input=text,
-                task_plan=self._task_rows(agenda),
-                external_feedback=feedback,
-                current_task_id=task.id,
-                current_task_query=task.query,
             )
-            contexts.append(segments.to_prompt())
-            if not receipt.success:
-                await agenda.run_next(execute)
-                yield {"type": "agenda.state", "tasks": self._task_rows(agenda)}
-                break
+            return receipt
 
-        yield {"type": "context", "text": "\n".join(contexts)}
+        async def state_changed(rows: list[AgendaTask]) -> None:
+            doing = [task.id for task in rows if task.status.value == "doing"]
+            ui_mode = os.getenv("AGENDA_UI_EVENTS", "all").strip().lower()
+            if doing and ui_mode in {"all", "batch"}:
+                await queue.put({"type": "parallel.batch", "task_ids": doing})
+            if ui_mode in {"all", "state"}:
+                await queue.put(
+                    {"type": "agenda.state", "tasks": self._task_rows(agenda)}
+                )
+
+        runner = asyncio.create_task(agenda.run_all(execute, state_changed))
+        try:
+            while not runner.done() or not queue.empty():
+                if queue.empty():
+                    await asyncio.sleep(0)
+                    continue
+                yield await queue.get()
+            await runner
+        finally:
+            if not runner.done():
+                runner.cancel()
+                await asyncio.gather(runner, return_exceptions=True)
+
+        feedback = [
+            {
+                "task_id": row.task_id,
+                "success": row.success,
+                "payload": row.payload,
+                "error": row.error,
+            }
+            for row in agenda.feedback
+        ]
+        segments = self.assembler.assemble(
+            system_prompt="依据真实工具回执简洁回复，不得声称失败操作已完成。",
+            conversation_history=[],
+            current_input=text,
+            task_plan=self._task_rows(agenda),
+            external_feedback=feedback,
+        )
+        yield {"type": "context", "text": segments.to_prompt()}
 
 
 def build_agenda(classifier: Any) -> IntegratedAgenda:

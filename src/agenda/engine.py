@@ -1,16 +1,13 @@
-"""Strictly serial Task Agenda with external receipt feedback."""
+"""DAG and resource-aware parallel Task Agenda."""
 
 from __future__ import annotations
 
 import asyncio
-import inspect
 import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
-
-from .splitter import split_query
 
 
 class TaskStatus(str, Enum):
@@ -27,6 +24,12 @@ class AgendaTask:
     status: TaskStatus = TaskStatus.TODO
     attempts: int = 0
     depends_on: tuple[str, ...] = ()
+    resources: tuple[str, ...] = ()
+    category: str | None = None
+    toolset: str | None = None
+    tool_id: str | None = None
+    arguments: dict[str, Any] = field(default_factory=dict)
+    confidence: float = 1.0
     result: Any = None
     error: str | None = None
 
@@ -40,6 +43,7 @@ class ToolReceipt:
 
 
 TaskRunner = Callable[[AgendaTask], ToolReceipt | Awaitable[ToolReceipt]]
+StateCallback = Callable[[list[AgendaTask]], Awaitable[None]]
 
 
 class AgendaBlocked(RuntimeError):
@@ -51,21 +55,32 @@ class TaskAgenda:
         self.tasks: list[AgendaTask] = []
         self.feedback: list[ToolReceipt] = []
         self.max_retries = max_retries
-        self._lock = asyncio.Lock()
+        self.parallel_batches: list[tuple[str, ...]] = []
 
-    def enqueue_query(self, query: str, *, sequential_dependencies: bool = False) -> list[AgendaTask]:
-        created: list[AgendaTask] = []
-        previous_id: str | None = None
-        for part in split_query(query):
-            dependencies = (previous_id,) if sequential_dependencies and previous_id else ()
-            task = AgendaTask(part, depends_on=dependencies)
-            self.tasks.append(task)
-            created.append(task)
-            previous_id = task.id
-        return created
+    def enqueue_query(self, query: str) -> list[AgendaTask]:
+        """Compatibility helper that deliberately keeps the query intact."""
+        normalized = query.strip()
+        if not normalized:
+            return []
+        task = AgendaTask(normalized)
+        self.tasks.append(task)
+        return [task]
 
-    def _next(self) -> AgendaTask | None:
+    def enqueue_tasks(self, tasks: list[AgendaTask]) -> list[AgendaTask]:
+        existing = {task.id for task in self.tasks}
+        incoming = {task.id for task in tasks}
+        if len(incoming) != len(tasks) or existing & incoming:
+            raise ValueError("task IDs must be unique")
+        known = existing | incoming
+        for task in tasks:
+            if set(task.depends_on) - known:
+                raise ValueError(f"unknown dependency for task {task.id}")
+        self.tasks.extend(tasks)
+        return tasks
+
+    def _ready_batch(self) -> list[AgendaTask]:
         by_id = {task.id: task for task in self.tasks}
+        candidates: list[AgendaTask] = []
         for task in self.tasks:
             if task.status is not TaskStatus.TODO:
                 continue
@@ -75,44 +90,74 @@ class TaskAgenda:
                 task.error = "dependency_failed"
                 continue
             if all(item.status is TaskStatus.DONE for item in dependencies):
-                return task
-        return None
+                candidates.append(task)
+        batch: list[AgendaTask] = []
+        locked: set[str] = set()
+        for task in candidates:
+            resources = set(task.resources)
+            if resources & locked:
+                continue
+            batch.append(task)
+            locked.update(resources)
+        return batch
 
-    async def run_next(self, runner: TaskRunner) -> AgendaTask | None:
-        async with self._lock:
-            if any(task.status is TaskStatus.DOING for task in self.tasks):
-                raise AgendaBlocked("another task is already running")
-            task = self._next()
-            if task is None:
-                return None
-            task.status = TaskStatus.DOING
-            task.attempts += 1
+    async def _execute(self, task: AgendaTask, runner: TaskRunner) -> None:
+        try:
+            outcome = runner(task)
+            receipt = await outcome if isinstance(outcome, Awaitable) else outcome
+            if receipt.task_id != task.id:
+                raise ValueError("receipt task ID mismatch")
+        except asyncio.CancelledError:
+            task.status = TaskStatus.FAILED
+            task.error = "interrupted"
+            raise
+        except Exception as exc:
+            receipt = ToolReceipt(task.id, False, error=str(exc))
+        self.feedback.append(receipt)
+        if receipt.success:
+            task.status = TaskStatus.DONE
+            task.result = receipt.payload
+            task.error = None
+        else:
+            task.error = receipt.error or "tool_failed"
+            task.status = (
+                TaskStatus.TODO
+                if task.attempts <= self.max_retries
+                else TaskStatus.FAILED
+            )
+
+    async def run_all(
+        self, runner: TaskRunner, on_state: StateCallback | None = None
+    ) -> list[AgendaTask]:
+        while any(task.status is TaskStatus.TODO for task in self.tasks):
+            batch = self._ready_batch()
+            if not batch:
+                # _ready_batch may only have propagated dependency failures.
+                if not any(task.status is TaskStatus.TODO for task in self.tasks):
+                    break
+                raise AgendaBlocked("no runnable task; dependency graph is blocked")
+            self.parallel_batches.append(tuple(task.id for task in batch))
+            for task in batch:
+                task.status = TaskStatus.DOING
+                task.attempts += 1
+            if on_state:
+                await on_state(self.tasks)
+            workers = [
+                asyncio.create_task(self._execute(task, runner)) for task in batch
+            ]
             try:
-                outcome = runner(task)
-                receipt = await outcome if inspect.isawaitable(outcome) else outcome
-                if receipt.task_id != task.id:
-                    raise ValueError("receipt task ID mismatch")
-            except Exception as exc:
-                receipt = ToolReceipt(task.id, False, error=str(exc))
-            self.feedback.append(receipt)
-            if receipt.success:
-                task.status = TaskStatus.DONE
-                task.result = receipt.payload
-                task.error = None
-            else:
-                task.error = receipt.error or "tool_failed"
-                task.status = (
-                    TaskStatus.TODO
-                    if task.attempts <= self.max_retries
-                    else TaskStatus.FAILED
-                )
-            return task
-
-    async def run_all(self, runner: TaskRunner) -> list[AgendaTask]:
-        while True:
-            before = [(task.id, task.status, task.attempts) for task in self.tasks]
-            task = await self.run_next(runner)
-            after = [(item.id, item.status, item.attempts) for item in self.tasks]
-            if task is None or before == after:
-                break
+                await asyncio.gather(*workers)
+            except asyncio.CancelledError:
+                for worker in workers:
+                    worker.cancel()
+                await asyncio.gather(*workers, return_exceptions=True)
+                for task in self.tasks:
+                    if task.status in {TaskStatus.TODO, TaskStatus.DOING}:
+                        task.status = TaskStatus.FAILED
+                        task.error = "interrupted"
+                if on_state:
+                    await asyncio.shield(on_state(self.tasks))
+                raise
+            if on_state:
+                await on_state(self.tasks)
         return self.tasks

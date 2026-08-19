@@ -97,3 +97,16 @@ class StaticTaxonomy:
             return dict(self._toolsets[toolset_id])
         except KeyError as exc:
             raise TaxonomyError(f"unknown toolset: {toolset_id}") from exc
+
+    def planning_catalog(self) -> list[dict[str, str]]:
+        """Return lightweight routing metadata; schemas remain unloaded."""
+        return [
+            {
+                "category": self._toolsets[row["toolset_id"]]["superclass_id"],
+                "toolset": row["toolset_id"],
+                "tool": row["id"],
+                "label": row.get("label", row["id"]),
+                "description": row.get("description", ""),
+            }
+            for row in self._tools.values()
+        ]

@@ -1,9 +1,16 @@
 # NEWnonRAGharness
 
-Non-RAG full-duplex vehicle intent demo. The default server path is:
+Non-RAG full-duplex vehicle intent demo. This branch's server path is:
 
-`SoulX → constrained intent classifier → serial Task Agenda → one-tool schema
-load → parameter validation → external execution receipt → Qwen3-Omni → TTS`.
+`SoulX → one-shot structured multi-intent plan → DAG/resource-aware parallel
+Agenda → per-task lazy schema/validation → external receipts → Qwen3-Omni →
+TTS`.
+
+The original Query is sent to planning exactly once. There is no splitter or
+per-clause reclassification. The model returns all tasks with
+`category/toolset/tool/arguments/depends_on/resources`; independent tasks run
+in one parallel batch, while dependencies and shared hardware locks serialize
+only the affected tasks. A task failure does not discard successful siblings.
 
 The runtime never invokes BM25, vector search, card retrieval, or top-k tool
 selection. Candidate sets are deterministic children of a versioned static
@@ -42,6 +49,27 @@ python -m unittest discover -s tests -v
 ruff check src tests tools eval training
 ```
 
+## Branch comparison and running
+
+- `feat/non-rag-intent-demo`: conservative splitter followed by a strictly
+  serial Agenda; use it as the unchanged baseline.
+- `feat/parallel-nonsplit-agenda`: one planning/classification call over the
+  complete Query, parallel DAG scheduling, resource locks, isolated lazy
+  schemas, and per-task `doing/done/failed` receipts.
+
+Run either implementation by checking out that branch and using the same
+install/start commands. For this branch:
+
+```bash
+git switch feat/parallel-nonsplit-agenda
+python -m pip install -e ".[dev]"
+bash scripts/start_demo.sh
+```
+
+`AGENDA_UI_EVENTS=all` emits both `parallel.batch` and complete Agenda state
+events. Set it to `batch` or `state` to select one UI strategy. The realtime
+websocket remains on 8860 by default and does not touch port 8007.
+
 Heavy services can use separate environments:
 
 ```bash
@@ -53,15 +81,13 @@ Copy `.env.example` to `.env`, set local model/service paths, and follow
 `docs/startup.md`. `scripts/start_demo.sh` starts only this repository's
 ports; never point it at or stop the production 8007 stack.
 
-## Classifiers
+## Planner
 
-- `INTENT_CLASSIFIER=prompt` (default) calls an OpenAI-compatible Qwen endpoint
-  independently at each constrained hierarchy level.
-- `INTENT_CLASSIFIER=head` calls the trained sidecar from
-  `training/intent_head/`.
-
-Both produce the same `ClassificationPath` and use the same Agenda, schema,
-parameter, executor, receipt, Qwen, and TTS code.
+`INTENT_CLASSIFIER=prompt` calls an OpenAI-compatible Qwen endpoint once per
+complete user Query and validates the returned tool hierarchy and DAG before
+execution. The serial branch still supports its hierarchical prompt/head
+classifiers; the head sidecar is intentionally rejected on this branch because
+it does not emit multi-task plans.
 
 ## Evaluation
 
@@ -76,8 +102,8 @@ PYTHONPATH=src python eval/evaluate.py \
   --output eval/results/prompt.metrics.json
 ```
 
-Repeat with `INTENT_CLASSIFIER=head`. Reports include hierarchical accuracy,
-parameter semantics, multi-intent completeness/order, dangerous false-call
-rate, and available latency milestones. Historical scores are comparisons,
-not results for this implementation; do not claim accuracy until the real
-classifier and private dataset have run.
+Reports include hierarchical accuracy, parameter semantics, multi-intent
+completeness/order, dangerous false-call rate, and available latency
+milestones. Historical scores are comparisons, not results for this
+implementation; do not claim accuracy until the real planner and private
+dataset have run.

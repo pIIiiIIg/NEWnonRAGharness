@@ -10,8 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from agenda.engine import TaskAgenda, TaskStatus, ToolReceipt
-from agenda.splitter import split_query
+from agenda.engine import AgendaTask, TaskAgenda, TaskStatus, ToolReceipt
 from context.assembler import ContextAssembler
 from routing.family_router import FamilyCandidate, FamilyRouter
 from routing.param_compiler import ParameterCompiler
@@ -19,47 +18,101 @@ from routing.schema_store import LazySchemaStore
 
 
 class AgendaRoutingTests(unittest.TestCase):
-    def test_split_and_serial_receipts(self) -> None:
-        self.assertEqual(
-            split_query("打开空调，然后把主驾温度调到二十二度；播放音乐"),
-            ["打开空调", "把主驾温度调到二十二度", "播放音乐"],
-        )
+    def test_query_is_not_split(self) -> None:
+        query = "打开空调，然后把主驾温度调到二十二度；播放音乐"
+        agenda = TaskAgenda()
+        tasks = agenda.enqueue_query(query)
+        self.assertEqual([task.query for task in tasks], [query])
 
+    def test_independent_tasks_run_in_parallel(self) -> None:
         async def run() -> None:
             agenda = TaskAgenda()
-            tasks = agenda.enqueue_query("打开空调，然后播放音乐")
+            tasks = agenda.enqueue_tasks(
+                [AgendaTask("打开空调", id="ac"), AgendaTask("播放音乐", id="music")]
+            )
             active = 0
+            maximum = 0
 
             async def execute(task):
-                nonlocal active
+                nonlocal active, maximum
                 active += 1
-                self.assertEqual(active, 1)
-                await asyncio.sleep(0)
+                maximum = max(maximum, active)
+                await asyncio.sleep(0.01)
                 active -= 1
                 return ToolReceipt(task.id, True, {"ok": True})
 
-            await asyncio.gather(agenda.run_all(execute), agenda.run_all(execute))
+            await agenda.run_all(execute)
             self.assertTrue(all(task.status is TaskStatus.DONE for task in tasks))
-            self.assertEqual([receipt.task_id for receipt in agenda.feedback], [t.id for t in tasks])
+            self.assertEqual(maximum, 2)
+            self.assertEqual(agenda.parallel_batches, [("ac", "music")])
 
         asyncio.run(run())
 
-    def test_dependency_failure_blocks_following_task(self) -> None:
+    def test_resource_lock_and_dependency_are_serial(self) -> None:
         async def run() -> None:
             agenda = TaskAgenda()
-            tasks = agenda.enqueue_query(
-                "打开充电口，然后开始充电", sequential_dependencies=True
+            tasks = agenda.enqueue_tasks(
+                [
+                    AgendaTask("打开左窗", id="left", resources=("window",)),
+                    AgendaTask("关闭右窗", id="right", resources=("window",)),
+                    AgendaTask("播放音乐", id="music", depends_on=("left",)),
+                ]
             )
+            order: list[str] = []
 
-            def fail(task):
-                return ToolReceipt(task.id, False, error="hardware_error")
+            async def execute(task):
+                order.append(task.id)
+                await asyncio.sleep(0)
+                return ToolReceipt(task.id, True)
 
-            await agenda.run_all(fail)
-            self.assertEqual(tasks[0].status, TaskStatus.FAILED)
-            self.assertEqual(tasks[1].status, TaskStatus.FAILED)
-            self.assertEqual(tasks[1].error, "dependency_failed")
+            await agenda.run_all(execute)
+            self.assertEqual(agenda.parallel_batches, [("left",), ("right", "music")])
+            self.assertEqual(order[0], "left")
+            self.assertTrue(all(task.status is TaskStatus.DONE for task in tasks))
 
         asyncio.run(run())
+
+    def test_partial_failure_and_interruption(self) -> None:
+        async def partial_failure() -> None:
+            agenda = TaskAgenda()
+            tasks = agenda.enqueue_tasks(
+                [
+                    AgendaTask("失败", id="bad"),
+                    AgendaTask("成功", id="good"),
+                    AgendaTask("依赖", id="dependent", depends_on=("bad",)),
+                ]
+            )
+
+            async def execute(task):
+                return ToolReceipt(task.id, task.id != "bad", error="hardware_error")
+
+            await agenda.run_all(execute)
+            self.assertEqual(tasks[0].status, TaskStatus.FAILED)
+            self.assertEqual(tasks[1].status, TaskStatus.DONE)
+            self.assertEqual(tasks[2].error, "dependency_failed")
+
+        async def interruption() -> None:
+            agenda = TaskAgenda()
+            tasks = agenda.enqueue_tasks(
+                [AgendaTask("一", id="one"), AgendaTask("二", id="two")]
+            )
+            started = asyncio.Event()
+
+            async def execute(task):
+                started.set()
+                await asyncio.sleep(60)
+                return ToolReceipt(task.id, True)
+
+            running = asyncio.create_task(agenda.run_all(execute))
+            await started.wait()
+            running.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await running
+            self.assertTrue(all(task.status is TaskStatus.FAILED for task in tasks))
+            self.assertTrue(all(task.error == "interrupted" for task in tasks))
+
+        asyncio.run(partial_failure())
+        asyncio.run(interruption())
 
     def test_router_cannot_cross_toolset(self) -> None:
         candidates = [

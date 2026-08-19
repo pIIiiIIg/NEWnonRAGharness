@@ -49,6 +49,8 @@ button:disabled { opacity: .4; cursor: default; }
 .board > div { flex: 1; background: #0d121e; border-radius: 12px; padding: 14px; }
 ul { padding: 0; margin: 0; display: grid; gap: 8px; }
 .board li, .feed li { font-size: 13px; }
+.batch { color: #48e0c2; font: 12px ui-monospace, monospace; }
+.failed { color: #ff8d98; border-color: #6d3440; }
 .grid > * { flex: 1; }
 .error { color: #ff8d98; }
 @media (max-width: 760px) {

@@ -46,17 +46,18 @@ class ContextAssembler:
         current_input: str,
         task_plan: Sequence[dict[str, Any]],
         external_feedback: Sequence[dict[str, Any]],
-        current_task_id: str,
-        current_task_query: str,
+        current_task_id: str = "",
+        current_task_query: str = "",
         tool_id: str | None = None,
         tool_schema: dict[str, Any] | None = None,
     ) -> ContextSegments:
         if (tool_id is None) != (tool_schema is None):
             raise ValueError("tool ID and schema must be supplied together")
-        current: dict[str, Any] = {
-            "task_id": current_task_id,
-            "query": current_task_query,
-        }
+        current: dict[str, Any] = {}
+        if current_task_id:
+            current["task_id"] = current_task_id
+        if current_task_query:
+            current["query"] = current_task_query
         if tool_id is not None:
             current["tool_id"] = tool_id
             current["tool_schema"] = tool_schema
