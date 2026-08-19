@@ -1,0 +1,29 @@
+{
+  "tool_id": "steeringWheelButton_mode",
+  "x-executor-tool-id": "steeringWheelButton_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "长按",
+        "短按"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "steeringWheelButton_mode(switch:Switch,mode:str)"
+}

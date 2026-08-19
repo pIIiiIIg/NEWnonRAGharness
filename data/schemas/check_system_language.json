@@ -1,0 +1,9 @@
+{
+  "tool_id": "check_system_language",
+  "x-executor-tool-id": "check_system_language",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "check_system_language()"
+}

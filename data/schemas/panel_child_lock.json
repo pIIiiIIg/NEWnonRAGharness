@@ -1,0 +1,45 @@
+{
+  "tool_id": "panel_child_lock",
+  "x-executor-tool-id": "panel_child_lock",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "panel_child_lock(switch:Switch,deviceType:Optional[str]=None,position:Optional[Position]=None)"
+}

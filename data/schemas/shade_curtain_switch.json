@@ -1,0 +1,54 @@
+{
+  "tool_id": "shade_curtain_switch",
+  "x-executor-tool-id": "shade_curtain_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "deviceType": {
+      "type": "string",
+      "enum": [
+        "遮阳帘",
+        "天窗遮阳帘",
+        "车窗遮阳帘",
+        "后挡风遮阳帘"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "shade_curtain_switch(switch:Switch,deviceType:str,position:Optional[Position]=None)"
+}

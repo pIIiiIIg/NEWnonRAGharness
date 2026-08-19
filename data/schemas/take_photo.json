@@ -1,0 +1,17 @@
+{
+  "tool_id": "take_photo",
+  "x-executor-tool-id": "take_photo",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "车内",
+        "车外"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "take_photo(type:Optional[str]=None)"
+}

@@ -1,0 +1,29 @@
+{
+  "tool_id": "wiper_speed",
+  "x-executor-tool-id": "wiper_speed",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wiper_speed(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None,position:Optional[str]=None)"
+}

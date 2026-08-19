@@ -1,0 +1,37 @@
+{
+  "tool_id": "mirror_angle",
+  "x-executor-tool-id": "mirror_angle",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "direction": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "mirror_angle(function:Optional[Function]=None,position:Optional[Position]=None,direction:Optional[str]=None,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

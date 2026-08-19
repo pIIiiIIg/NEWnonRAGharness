@@ -1,0 +1,9 @@
+{
+  "tool_id": "confirm",
+  "x-executor-tool-id": "confirm",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "confirm()"
+}

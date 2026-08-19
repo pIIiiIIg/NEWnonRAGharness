@@ -1,0 +1,22 @@
+{
+  "tool_id": "central_screen_auto_luminance",
+  "x-executor-tool-id": "central_screen_auto_luminance",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "central_screen_auto_luminance(switch:Switch)"
+}

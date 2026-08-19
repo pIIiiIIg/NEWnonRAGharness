@@ -1,0 +1,9 @@
+{
+  "tool_id": "assistant_tone_restore",
+  "x-executor-tool-id": "assistant_tone_restore",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "assistant_tone_restore()"
+}

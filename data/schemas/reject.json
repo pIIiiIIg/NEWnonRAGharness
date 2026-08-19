@@ -1,0 +1,9 @@
+{
+  "tool_id": "reject",
+  "x-executor-tool-id": "reject",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "reject()"
+}

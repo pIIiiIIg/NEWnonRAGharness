@@ -1,0 +1,22 @@
+{
+  "tool_id": "pet_switch",
+  "x-executor-tool-id": "pet_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "pet_switch(switch:Switch)"
+}

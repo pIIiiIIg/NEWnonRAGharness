@@ -1,0 +1,22 @@
+{
+  "tool_id": "one_key_shading",
+  "x-executor-tool-id": "one_key_shading",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "one_key_shading(switch:Switch)"
+}

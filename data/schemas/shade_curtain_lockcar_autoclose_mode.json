@@ -1,0 +1,22 @@
+{
+  "tool_id": "shade_curtain_lockcar_autoclose_mode",
+  "x-executor-tool-id": "shade_curtain_lockcar_autoclose_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "shade_curtain_lockcar_autoclose_mode(switch:Switch)"
+}

@@ -1,0 +1,19 @@
+{
+  "tool_id": "assistant_tone_switch",
+  "x-executor-tool-id": "assistant_tone_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "selectedTone": {
+      "type": "string",
+      "enum": [
+        "少女",
+        "童声",
+        "男声",
+        "女声"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "assistant_tone_switch(selectedTone:str)"
+}

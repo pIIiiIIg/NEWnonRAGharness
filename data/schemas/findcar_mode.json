@@ -1,0 +1,29 @@
+{
+  "tool_id": "findcar_mode",
+  "x-executor-tool-id": "findcar_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "仅闪灯",
+        "闪灯且鸣笛"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "findcar_mode(switch:Switch,mode:Optional[str]=None)"
+}

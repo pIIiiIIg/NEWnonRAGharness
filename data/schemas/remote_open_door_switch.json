@@ -1,0 +1,29 @@
+{
+  "tool_id": "remote_open_door_switch",
+  "x-executor-tool-id": "remote_open_door_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "主副驾",
+        "后排"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "remote_open_door_switch(switch:Switch,position:Optional[str]=None)"
+}

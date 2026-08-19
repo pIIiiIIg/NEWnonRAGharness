@@ -1,0 +1,37 @@
+{
+  "tool_id": "fridge_mode",
+  "x-executor-tool-id": "fridge_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "制冷",
+        "制热",
+        "急速制冷",
+        "保温",
+        "快捷",
+        "消毒",
+        "定时工作",
+        "持续工作",
+        "香槟红酒",
+        "冰镇饮料"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "fridge_mode(switch:Switch,mode:str)"
+}

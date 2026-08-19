@@ -1,0 +1,22 @@
+{
+  "tool_id": "etc_switch",
+  "x-executor-tool-id": "etc_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "etc_switch(switch:Switch)"
+}

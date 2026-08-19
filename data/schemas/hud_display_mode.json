@@ -1,0 +1,37 @@
+{
+  "tool_id": "hud_display_mode",
+  "x-executor-tool-id": "hud_display_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "转向灯激活",
+        "转向补盲",
+        "雪地",
+        "AR增强",
+        "简易",
+        "标准",
+        "详细",
+        "极简",
+        "常亮",
+        "全部"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "hud_display_mode(switch:Switch,mode:str)"
+}

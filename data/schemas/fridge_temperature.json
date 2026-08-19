@@ -1,0 +1,34 @@
+{
+  "tool_id": "fridge_temperature",
+  "x-executor-tool-id": "fridge_temperature",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "fridge_temperature(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

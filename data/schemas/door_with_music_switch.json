@@ -1,0 +1,22 @@
+{
+  "tool_id": "door_with_music_switch",
+  "x-executor-tool-id": "door_with_music_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "door_with_music_switch(switch:Switch)"
+}

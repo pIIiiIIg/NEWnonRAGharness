@@ -1,0 +1,22 @@
+{
+  "tool_id": "remote_open_trunk_switch",
+  "x-executor-tool-id": "remote_open_trunk_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "remote_open_trunk_switch(switch:Switch)"
+}

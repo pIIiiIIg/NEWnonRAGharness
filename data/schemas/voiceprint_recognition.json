@@ -1,0 +1,22 @@
+{
+  "tool_id": "voiceprint_recognition",
+  "x-executor-tool-id": "voiceprint_recognition",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "voiceprint_recognition(switch:Switch)"
+}

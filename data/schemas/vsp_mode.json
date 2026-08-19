@@ -1,0 +1,21 @@
+{
+  "tool_id": "vsp_mode",
+  "x-executor-tool-id": "vsp_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "海洋",
+        "森林",
+        "星辰",
+        "微风",
+        "无尽",
+        "梦幻"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "vsp_mode(mode:str)"
+}

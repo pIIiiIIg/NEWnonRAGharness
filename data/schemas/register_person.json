@@ -1,0 +1,36 @@
+{
+  "tool_id": "register_person",
+  "x-executor-tool-id": "register_person",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "nickName": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "register_person(position:Optional[Position]=None,nickName:Optional[str]=None)"
+}

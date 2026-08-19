@@ -1,0 +1,44 @@
+{
+  "tool_id": "user_feel",
+  "x-executor-tool-id": "user_feel",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "feel": {
+      "type": "string",
+      "enum": [
+        "hot",
+        "cold",
+        "stuffy",
+        "noisy",
+        "uncomfortable",
+        "bright",
+        "dark",
+        "smelly"
+      ]
+    },
+    "degree": {
+      "type": "string",
+      "enum": [
+        "low",
+        "high"
+      ]
+    },
+    "bodyPart": {
+      "type": "string",
+      "enum": [
+        "头",
+        "颈",
+        "肩",
+        "手",
+        "背",
+        "腰",
+        "臀",
+        "腿",
+        "脚"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "user_feel(feel:str,degree:Optional[str]=None,position:Optional[Position]=None,bodyPart:Optional[str]=None)"
+}

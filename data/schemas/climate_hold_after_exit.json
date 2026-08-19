@@ -1,0 +1,22 @@
+{
+  "tool_id": "climate_hold_after_exit",
+  "x-executor-tool-id": "climate_hold_after_exit",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "climate_hold_after_exit(switch:Switch)"
+}

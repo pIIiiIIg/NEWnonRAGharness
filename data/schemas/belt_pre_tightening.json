@@ -1,0 +1,22 @@
+{
+  "tool_id": "belt_pre_tightening",
+  "x-executor-tool-id": "belt_pre_tightening",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "belt_pre_tightening(switch:Switch)"
+}

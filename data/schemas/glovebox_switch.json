@@ -1,0 +1,22 @@
+{
+  "tool_id": "glovebox_switch",
+  "x-executor-tool-id": "glovebox_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "glovebox_switch(switch:Switch)"
+}

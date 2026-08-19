@@ -1,0 +1,9 @@
+{
+  "tool_id": "fragrance_random_change",
+  "x-executor-tool-id": "fragrance_random_change",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "fragrance_random_change()"
+}

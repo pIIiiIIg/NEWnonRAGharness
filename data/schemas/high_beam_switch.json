@@ -1,0 +1,22 @@
+{
+  "tool_id": "high_beam_switch",
+  "x-executor-tool-id": "high_beam_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "high_beam_switch(switch:Switch)"
+}

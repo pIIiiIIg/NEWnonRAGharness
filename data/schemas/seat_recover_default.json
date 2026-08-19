@@ -1,0 +1,52 @@
+{
+  "tool_id": "seat_recover_default",
+  "x-executor-tool-id": "seat_recover_default",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "seatType": {
+      "type": "string",
+      "enum": [
+        "零重力座椅",
+        "女王座椅",
+        "舒享座椅"
+      ]
+    },
+    "seatPart": {
+      "type": "string",
+      "enum": [
+        "lumbarSupport",
+        "headrest",
+        "backrest",
+        "cushion",
+        "legRest",
+        "feetRest"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "seat_recover_default(seatType:Optional[str]=None,seatPart:Optional[str]=None,position:Optional[Position]=None)"
+}

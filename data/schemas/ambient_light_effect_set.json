@@ -1,0 +1,41 @@
+{
+  "tool_id": "ambient_light_effect_set",
+  "x-executor-tool-id": "ambient_light_effect_set",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "呼吸",
+        "流水",
+        "静态",
+        "常亮",
+        "闪烁",
+        "同步",
+        "自动",
+        "渐变",
+        "时光",
+        "星空",
+        "环绕光",
+        "辅助光",
+        "点缀光",
+        "声场光"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ambient_light_effect_set(switch:Switch,mode:str)"
+}

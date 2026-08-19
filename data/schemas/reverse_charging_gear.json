@@ -1,0 +1,34 @@
+{
+  "tool_id": "reverse_charging_gear",
+  "x-executor-tool-id": "reverse_charging_gear",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "reverse_charging_gear(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

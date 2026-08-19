@@ -1,0 +1,22 @@
+{
+  "tool_id": "wallpaper_switch",
+  "x-executor-tool-id": "wallpaper_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wallpaper_switch(switch:Switch)"
+}

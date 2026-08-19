@@ -1,0 +1,33 @@
+{
+  "tool_id": "suspension_hardness",
+  "x-executor-tool-id": "suspension_hardness",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "常规",
+        "运动",
+        "舒适",
+        "软",
+        "较软",
+        "较硬",
+        "硬"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "suspension_hardness(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None,mode:Optional[str]=None)"
+}

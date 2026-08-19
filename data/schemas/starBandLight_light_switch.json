@@ -1,0 +1,22 @@
+{
+  "tool_id": "starBandLight_light_switch",
+  "x-executor-tool-id": "starBandLight_light_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "starBandLight_light_switch(switch:Switch)"
+}

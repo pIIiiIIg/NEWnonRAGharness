@@ -1,0 +1,51 @@
+{
+  "tool_id": "volume_control",
+  "x-executor-tool-id": "volume_control",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "volumeType": {
+      "type": "string",
+      "enum": [
+        "报警音",
+        "音乐",
+        "媒体",
+        "导航",
+        "通话",
+        "闹钟",
+        "麦克风",
+        "来电提示音",
+        "伴奏",
+        "混响",
+        "人声",
+        "语音交互"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "volume_control(function:Function,volumeType:Optional[str]=None,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

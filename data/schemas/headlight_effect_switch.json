@@ -1,0 +1,22 @@
+{
+  "tool_id": "headlight_effect_switch",
+  "x-executor-tool-id": "headlight_effect_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "headlight_effect_switch(switch:Switch)"
+}

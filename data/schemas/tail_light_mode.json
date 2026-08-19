@@ -1,0 +1,35 @@
+{
+  "tool_id": "tail_light_mode",
+  "x-executor-tool-id": "tail_light_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "佳节华灯",
+        "爱我祖国",
+        "烟花绽放",
+        "生日快乐",
+        "爱心相伴",
+        "中式美学",
+        "宝贝关爱",
+        "双喜临门"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "tail_light_mode(switch:Switch,mode:Optional[str]=None)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "thanks_lamp_signal_switch",
+  "x-executor-tool-id": "thanks_lamp_signal_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "thanks_lamp_signal_switch(switch:Switch)"
+}

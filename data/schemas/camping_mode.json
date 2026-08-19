@@ -1,0 +1,22 @@
+{
+  "tool_id": "camping_mode",
+  "x-executor-tool-id": "camping_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "camping_mode(switch:Switch)"
+}

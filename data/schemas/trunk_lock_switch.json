@@ -1,0 +1,22 @@
+{
+  "tool_id": "trunk_lock_switch",
+  "x-executor-tool-id": "trunk_lock_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "trunk_lock_switch(switch:Switch)"
+}

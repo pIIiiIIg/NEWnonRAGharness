@@ -1,0 +1,22 @@
+{
+  "tool_id": "whisper_mode",
+  "x-executor-tool-id": "whisper_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "whisper_mode(switch:Switch)"
+}

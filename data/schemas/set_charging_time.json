@@ -1,0 +1,16 @@
+{
+  "tool_id": "set_charging_time",
+  "x-executor-tool-id": "set_charging_time",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "start": {
+      "type": "string"
+    },
+    "end": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "set_charging_time(start:Optional[str],end:Optional[str])"
+}

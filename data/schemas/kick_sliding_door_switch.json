@@ -1,0 +1,22 @@
+{
+  "tool_id": "kick_sliding_door_switch",
+  "x-executor-tool-id": "kick_sliding_door_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "kick_sliding_door_switch(switch:Switch)"
+}

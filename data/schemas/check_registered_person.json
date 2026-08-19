@@ -1,0 +1,33 @@
+{
+  "tool_id": "check_registered_person",
+  "x-executor-tool-id": "check_registered_person",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "check_registered_person(position:Position)"
+}

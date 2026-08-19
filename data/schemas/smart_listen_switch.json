@@ -1,0 +1,22 @@
+{
+  "tool_id": "smart_listen_switch",
+  "x-executor-tool-id": "smart_listen_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "smart_listen_switch(switch:Switch)"
+}

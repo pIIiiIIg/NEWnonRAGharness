@@ -1,0 +1,47 @@
+{
+  "tool_id": "top_screen_angle",
+  "x-executor-tool-id": "top_screen_angle",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "up",
+        "down",
+        "left",
+        "right",
+        "front",
+        "back",
+        "far",
+        "near"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "top_screen_angle(function:Optional[Function]=None,direction:Optional[Direction]=None,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

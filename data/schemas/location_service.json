@@ -1,0 +1,22 @@
+{
+  "tool_id": "location_service",
+  "x-executor-tool-id": "location_service",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "location_service(switch:Switch)"
+}

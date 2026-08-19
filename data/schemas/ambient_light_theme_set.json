@@ -1,0 +1,37 @@
+{
+  "tool_id": "ambient_light_theme_set",
+  "x-executor-tool-id": "ambient_light_theme_set",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "冬日暖色",
+        "夏日冷色",
+        "自定义",
+        "回家",
+        "极光星环",
+        "晨曦",
+        "月韵",
+        "篝火",
+        "迎宾",
+        "主题"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ambient_light_theme_set(switch:Switch,mode:str)"
+}

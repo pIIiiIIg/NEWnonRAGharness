@@ -1,0 +1,22 @@
+{
+  "tool_id": "leave_vehicle_live_object_detection_switch",
+  "x-executor-tool-id": "leave_vehicle_live_object_detection_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "leave_vehicle_live_object_detection_switch(switch:Switch)"
+}

@@ -1,0 +1,9 @@
+{
+  "tool_id": "check_assistant_help",
+  "x-executor-tool-id": "check_assistant_help",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "check_assistant_help()"
+}

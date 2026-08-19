@@ -1,0 +1,22 @@
+{
+  "tool_id": "pedestrian_yield_switch",
+  "x-executor-tool-id": "pedestrian_yield_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "pedestrian_yield_switch(switch:Switch)"
+}

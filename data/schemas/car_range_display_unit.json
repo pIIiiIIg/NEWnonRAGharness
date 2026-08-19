@@ -1,0 +1,17 @@
+{
+  "tool_id": "car_range_display_unit",
+  "x-executor-tool-id": "car_range_display_unit",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "rangeUnit": {
+      "type": "string",
+      "enum": [
+        "英里",
+        "公里"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_range_display_unit(rangeUnit:Optional[str]=None)"
+}

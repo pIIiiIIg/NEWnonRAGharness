@@ -1,0 +1,22 @@
+{
+  "tool_id": "spoiler_switch",
+  "x-executor-tool-id": "spoiler_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "spoiler_switch(switch:Switch)"
+}

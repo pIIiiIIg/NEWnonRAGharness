@@ -1,0 +1,22 @@
+{
+  "tool_id": "cms_switch",
+  "x-executor-tool-id": "cms_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "cms_switch(switch:Switch)"
+}

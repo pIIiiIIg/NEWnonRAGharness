@@ -1,0 +1,22 @@
+{
+  "tool_id": "huawei_share_switch",
+  "x-executor-tool-id": "huawei_share_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "huawei_share_switch(switch:Switch)"
+}

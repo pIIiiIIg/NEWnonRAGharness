@@ -1,0 +1,30 @@
+{
+  "tool_id": "ambient_light_welcome_effect_mode",
+  "x-executor-tool-id": "ambient_light_welcome_effect_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "环拥",
+        "悸动",
+        "涟漪"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ambient_light_welcome_effect_mode(switch:Switch,mode:str)"
+}

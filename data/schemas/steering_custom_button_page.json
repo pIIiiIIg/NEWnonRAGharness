@@ -1,0 +1,22 @@
+{
+  "tool_id": "steering_custom_button_page",
+  "x-executor-tool-id": "steering_custom_button_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "steering_custom_button_page(switch:Switch)"
+}

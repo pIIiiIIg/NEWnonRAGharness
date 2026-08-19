@@ -1,0 +1,9 @@
+{
+  "tool_id": "check_bluetooth",
+  "x-executor-tool-id": "check_bluetooth",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "check_bluetooth()"
+}

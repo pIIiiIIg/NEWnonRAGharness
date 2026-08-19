@@ -1,0 +1,40 @@
+{
+  "tool_id": "welcome_light_effect_mode",
+  "x-executor-tool-id": "welcome_light_effect_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "人间星河",
+        "时空隧道",
+        "智慧星环",
+        "鲲鹏展翼",
+        "龙腾盛世",
+        "醒狮采青",
+        "履迹星澜",
+        "鹏息迎辉",
+        "光阶凌云",
+        "序章",
+        "守护",
+        "瞬息",
+        "解锁迎宾"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "welcome_light_effect_mode(switch:Switch,mode:str)"
+}

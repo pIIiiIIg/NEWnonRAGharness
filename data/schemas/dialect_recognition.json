@@ -1,0 +1,13 @@
+{
+  "tool_id": "dialect_recognition",
+  "x-executor-tool-id": "dialect_recognition",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "dialect": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "dialect_recognition(dialect:str)"
+}

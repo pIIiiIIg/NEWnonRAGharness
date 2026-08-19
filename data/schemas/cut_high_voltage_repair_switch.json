@@ -1,0 +1,22 @@
+{
+  "tool_id": "cut_high_voltage_repair_switch",
+  "x-executor-tool-id": "cut_high_voltage_repair_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "cut_high_voltage_repair_switch(switch:Switch)"
+}

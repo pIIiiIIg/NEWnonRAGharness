@@ -1,0 +1,21 @@
+{
+  "tool_id": "listening_duration",
+  "x-executor-tool-id": "listening_duration",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "listening_duration(function:Function,value:Optional[value]=None)"
+}

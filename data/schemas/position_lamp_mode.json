@@ -1,0 +1,40 @@
+{
+  "tool_id": "position_lamp_mode",
+  "x-executor-tool-id": "position_lamp_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "势如破竹",
+        "卓然天成",
+        "步步高升",
+        "锦绣前程",
+        "一往无前"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "position_lamp_mode(switch:Switch,mode:str,position:Optional[str]=None)"
+}

@@ -1,0 +1,34 @@
+{
+  "tool_id": "electronic_rearview_mirror_vertical_position",
+  "x-executor-tool-id": "electronic_rearview_mirror_vertical_position",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "electronic_rearview_mirror_vertical_position(function:Function],value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

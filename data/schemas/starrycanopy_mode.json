@@ -1,0 +1,36 @@
+{
+  "tool_id": "starrycanopy_mode",
+  "x-executor-tool-id": "starrycanopy_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "璀璨星河",
+        "星耀祥瑞",
+        "吉星高照",
+        "旭日暖阳",
+        "流水",
+        "呼吸",
+        "静态",
+        "同步",
+        "自动"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "starrycanopy_mode(switch:Switch,mode:str)"
+}

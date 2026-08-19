@@ -1,0 +1,34 @@
+{
+  "tool_id": "exterior_light_sensitivity",
+  "x-executor-tool-id": "exterior_light_sensitivity",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "exterior_light_sensitivity(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

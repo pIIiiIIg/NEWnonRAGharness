@@ -1,0 +1,9 @@
+{
+  "tool_id": "voice_zone_setting",
+  "x-executor-tool-id": "voice_zone_setting",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "voice_zone_setting()"
+}

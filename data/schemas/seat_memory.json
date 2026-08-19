@@ -1,0 +1,51 @@
+{
+  "tool_id": "seat_memory",
+  "x-executor-tool-id": "seat_memory",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "remember",
+        "recover"
+      ]
+    },
+    "seatType": {
+      "type": "string",
+      "enum": [
+        "零重力座椅",
+        "女王座椅",
+        "舒享座椅"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "index": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "seat_memory(action:str,seatType:Optional[str]=None,position:Optional[Position]=None,index:Optional[str]=None)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "hill_descent_mode",
+  "x-executor-tool-id": "hill_descent_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "hill_descent_mode(switch:Switch)"
+}

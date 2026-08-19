@@ -1,0 +1,22 @@
+{
+  "tool_id": "energy_curve_page",
+  "x-executor-tool-id": "energy_curve_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "energy_curve_page(switch:Switch)"
+}

@@ -1,0 +1,30 @@
+{
+  "tool_id": "wiper_switch",
+  "x-executor-tool-id": "wiper_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wiper_switch(switch:Switch,position:Optional[str]=None)"
+}

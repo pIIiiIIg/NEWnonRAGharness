@@ -1,0 +1,22 @@
+{
+  "tool_id": "skycurtain_one_touch_bright_switch",
+  "x-executor-tool-id": "skycurtain_one_touch_bright_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "skycurtain_one_touch_bright_switch(switch:Switch)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "car_easyBoardAlight",
+  "x-executor-tool-id": "car_easyBoardAlight",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_easyBoardAlight(switch:Switch)"
+}

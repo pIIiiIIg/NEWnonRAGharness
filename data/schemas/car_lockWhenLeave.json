@@ -1,0 +1,22 @@
+{
+  "tool_id": "car_lockWhenLeave",
+  "x-executor-tool-id": "car_lockWhenLeave",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_lockWhenLeave(switch:Switch)"
+}

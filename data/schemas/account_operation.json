@@ -1,0 +1,19 @@
+{
+  "tool_id": "account_operation",
+  "x-executor-tool-id": "account_operation",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "登录",
+        "登出",
+        "切换",
+        "查看"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "account_operation(operation:str)"
+}

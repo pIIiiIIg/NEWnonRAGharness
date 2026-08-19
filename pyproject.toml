@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "new-nonrag-harness"
+version = "0.1.0"
+description = "Non-RAG streaming speech harness foundation"
+requires-python = ">=3.10"
+dependencies = [
+  "httpx>=0.27",
+  "websockets>=12",
+]
+
+[project.optional-dependencies]
+qwen = [
+  "accelerate>=0.34",
+  "numpy>=1.26",
+  "torch>=2.4",
+  "transformers>=4.57",
+]
+tts = [
+  "ChatTTS",
+  "numpy>=1.26",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+nonrag-qwen-engine = "nonrag_streaming.qwen_engine:main"
+nonrag-chattts = "nonrag_streaming.tts_service:main"
+nonrag-realtime = "server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]

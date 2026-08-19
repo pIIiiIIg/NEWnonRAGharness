@@ -1,0 +1,22 @@
+{
+  "tool_id": "window_luminance_lock_car_auto_adjust_switch",
+  "x-executor-tool-id": "window_luminance_lock_car_auto_adjust_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "window_luminance_lock_car_auto_adjust_switch(switch:Switch)"
+}

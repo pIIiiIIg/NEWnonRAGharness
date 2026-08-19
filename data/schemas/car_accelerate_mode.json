@@ -1,0 +1,34 @@
+{
+  "tool_id": "car_accelerate_mode",
+  "x-executor-tool-id": "car_accelerate_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "柔和",
+        "标准",
+        "强劲",
+        "弹射",
+        "快",
+        "运动",
+        "经济"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_accelerate_mode(switch:Switch,mode:str)"
+}

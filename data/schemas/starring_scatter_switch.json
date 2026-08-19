@@ -1,0 +1,22 @@
+{
+  "tool_id": "starring_scatter_switch",
+  "x-executor-tool-id": "starring_scatter_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "starring_scatter_switch(switch:Switch)"
+}

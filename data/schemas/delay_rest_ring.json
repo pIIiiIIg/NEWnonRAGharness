@@ -1,0 +1,13 @@
+{
+  "tool_id": "delay_rest_ring",
+  "x-executor-tool-id": "delay_rest_ring",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "delay_rest_ring(value:Optional[Value]=None)"
+}

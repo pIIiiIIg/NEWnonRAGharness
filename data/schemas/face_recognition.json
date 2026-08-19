@@ -1,0 +1,22 @@
+{
+  "tool_id": "face_recognition",
+  "x-executor-tool-id": "face_recognition",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "face_recognition(switch:Switch)"
+}

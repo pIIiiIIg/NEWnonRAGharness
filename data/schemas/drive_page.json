@@ -1,0 +1,22 @@
+{
+  "tool_id": "drive_page",
+  "x-executor-tool-id": "drive_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "drive_page(switch:Switch)"
+}

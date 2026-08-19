@@ -1,0 +1,17 @@
+{
+  "canonical_source": "/home/work/w30083650/car_control_tools.json",
+  "canonical_verified_mirror": "/mnt/public/w30083650/fullduplexharness/car_control_tools.json",
+  "canonical_expected_tool_count": 546,
+  "canonical_source_sha256": "bf7e9d9d1218c266392ca85ad07ff9708eab78af8bdaaad47d28b07c33c08214",
+  "canonical_import_status": "generated",
+  "canonical_observed_category_count": 97,
+  "canonical_nonempty_toolset_count": 96,
+  "canonical_observed_tool_count": 546,
+  "canonical_unique_executor_name_count": 545,
+  "fallback_source": "C:/Users/Administrator/Projects/fullduplexharness/car_control_dsl.txt",
+  "fallback_observed_tool_count": 546,
+  "fallback_observed_toolset_count": 100,
+  "fallback_schema_quality": "compact_argument_hints_only_not_canonical_schema",
+  "generated_taxonomy_committed": true,
+  "note": "The source has two wind_proof_mode rows in different categories. The taxonomy preserves all 546 rows using a unique internal ID for the second row while both map to executor_id=wind_proof_mode. One of 97 source categories is empty, yielding 96 nonempty runtime toolsets. The local DSL contains all 546 rows but only compact hints."
+}

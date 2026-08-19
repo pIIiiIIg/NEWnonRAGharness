@@ -1,0 +1,22 @@
+{
+  "tool_id": "system_page",
+  "x-executor-tool-id": "system_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "system_page(switch:Switch)"
+}

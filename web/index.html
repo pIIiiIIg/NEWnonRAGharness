@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-RAG Realtime Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">NON-RAG · REALTIME</p>
+        <h1>车载意图流式演示</h1>
+      </div>
+      <div class="controls">
+        <span id="connection" class="status">未连接</span>
+        <button id="start">开始讲话</button>
+        <button id="stop" disabled>停止并提交</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel transcript">
+        <h2>实时转写</h2>
+        <p id="partial" class="partial">等待音频…</p>
+        <p id="final" class="final"></p>
+      </div>
+      <div class="panel metrics">
+        <h2>响应时延</h2>
+        <div><strong id="first-token">—</strong><span>首 token</span></div>
+        <div><strong id="first-audio">—</strong><span>首音频</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>分类路径</h2>
+      <div id="classification" class="path"><span>等待分类</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Task Agenda</h2>
+      <div class="board">
+        <div><h3>Todo</h3><ul id="todo"></ul></div>
+        <div><h3>Doing</h3><ul id="doing"></ul></div>
+        <div><h3>Done / Failed</h3><ul id="done"></ul></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel"><h2>工具回执</h2><ul id="receipts" class="feed"></ul></div>
+      <div class="panel"><h2>助手回复</h2><p id="assistant" class="assistant"></p></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

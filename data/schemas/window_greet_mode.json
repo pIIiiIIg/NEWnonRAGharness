@@ -1,0 +1,22 @@
+{
+  "tool_id": "window_greet_mode",
+  "x-executor-tool-id": "window_greet_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "window_greet_mode(switch:Switch)"
+}

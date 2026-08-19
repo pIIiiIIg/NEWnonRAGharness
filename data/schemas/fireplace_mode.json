@@ -1,0 +1,22 @@
+{
+  "tool_id": "fireplace_mode",
+  "x-executor-tool-id": "fireplace_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "fireplace_mode(switch:Switch)"
+}

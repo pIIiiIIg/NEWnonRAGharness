@@ -1,0 +1,20 @@
+{
+  "tool_id": "mirror_memory",
+  "x-executor-tool-id": "mirror_memory",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "记忆",
+        "恢复"
+      ]
+    },
+    "index": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "mirror_memory(action:str,index:Optional[str]=None)"
+}

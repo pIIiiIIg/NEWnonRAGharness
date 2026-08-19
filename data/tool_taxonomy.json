@@ -1,0 +1,4361 @@
+{
+  "format_version": 1,
+  "integrity": {
+    "source_kind": "canonical",
+    "source_file": "car_control_tools.json",
+    "source_sha256": "bf7e9d9d1218c266392ca85ad07ff9708eab78af8bdaaad47d28b07c33c08214",
+    "declared_tool_count": 546,
+    "declared_toolset_count": 96,
+    "expected_canonical_tool_count": 546,
+    "canonical_complete": true,
+    "schemas_canonical": true
+  },
+  "superclasses": [
+    {
+      "id": "climate",
+      "label": "温控与空气"
+    },
+    {
+      "id": "seat",
+      "label": "座椅与乘员"
+    },
+    {
+      "id": "body",
+      "label": "车身与门窗"
+    },
+    {
+      "id": "lighting",
+      "label": "灯光与显示"
+    },
+    {
+      "id": "media",
+      "label": "媒体与声音"
+    },
+    {
+      "id": "navigation",
+      "label": "导航与出行"
+    },
+    {
+      "id": "driving",
+      "label": "驾驶与底盘"
+    },
+    {
+      "id": "energy",
+      "label": "能源与充电"
+    },
+    {
+      "id": "safety",
+      "label": "安全与辅助"
+    },
+    {
+      "id": "system",
+      "label": "车辆系统与其他"
+    }
+  ],
+  "toolsets": [
+    {
+      "id": "toolset_79d4c6ad2e",
+      "label": "HUD",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_55c3b86fd3",
+      "label": "氛围灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_f16de8e64e",
+      "label": "星带灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_0f48e53559",
+      "label": "空调",
+      "superclass_id": "climate"
+    },
+    {
+      "id": "toolset_8de8695c0f",
+      "label": "儿童锁",
+      "superclass_id": "seat"
+    },
+    {
+      "id": "toolset_e8bf3414c5",
+      "label": "按键背光灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_fe44a1e1de",
+      "label": "充电灯效",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_3805acc421",
+      "label": "预约充电时间",
+      "superclass_id": "energy"
+    },
+    {
+      "id": "toolset_5655469569",
+      "label": "驻车灯效",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_2f51a998d2",
+      "label": "充电口",
+      "superclass_id": "energy"
+    },
+    {
+      "id": "toolset_e440a5a447",
+      "label": "杯托",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_6de7516825",
+      "label": "车门",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_d0f292c7ff",
+      "label": "能量回收",
+      "superclass_id": "energy"
+    },
+    {
+      "id": "toolset_e5ac8e2f09",
+      "label": "燃油补电",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_272d4e77f7",
+      "label": "加油口",
+      "superclass_id": "energy"
+    },
+    {
+      "id": "toolset_f110773afa",
+      "label": "香氛",
+      "superclass_id": "climate"
+    },
+    {
+      "id": "toolset_69c59a1a8f",
+      "label": "冷暖箱",
+      "superclass_id": "climate"
+    },
+    {
+      "id": "toolset_39f29503a9",
+      "label": "手套箱",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_5fc69356a4",
+      "label": "大灯投影",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_88d6d4eabe",
+      "label": "头枕",
+      "superclass_id": "seat"
+    },
+    {
+      "id": "toolset_dfd09a6401",
+      "label": "前备箱",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_08d5eab575",
+      "label": "后视镜",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_1c0fc7aa43",
+      "label": "内后视镜",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_466173cb0a",
+      "label": "流媒体后视镜",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_fb229620a8",
+      "label": "电子后视镜",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_c62102e290",
+      "label": "星环散射体",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_850e56c165",
+      "label": "插座",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_2069ca691a",
+      "label": "后视辅助",
+      "superclass_id": "safety"
+    },
+    {
+      "id": "toolset_33faf9a0ad",
+      "label": "车外灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_c6d2e7f046",
+      "label": "车辆下电熄火",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_cd9473d548",
+      "label": "反向供电|对外供电",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_3aa18b2b78",
+      "label": "场景灯效",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_5d48f78bb0",
+      "label": "光感天幕",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_874ba34d6b",
+      "label": "星空顶",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_56967873ce",
+      "label": "天窗",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_1c65040eb0",
+      "label": "遮阳帘",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_d5888a1016",
+      "label": "车内脚部照明灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_fdd9969292",
+      "label": "阅读灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_0abd9af623",
+      "label": "后备箱（尾门）",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_6be491b76b",
+      "label": "提示音",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_ffa6996b36",
+      "label": "方向盘",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_44c8b4e893",
+      "label": "电动尾翼",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_3925413817",
+      "label": "雨刮",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_88c48ae75b",
+      "label": "座椅",
+      "superclass_id": "seat"
+    },
+    {
+      "id": "toolset_662cb31926",
+      "label": "移动中岛",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_91f49f9b8b",
+      "label": "自动寻车",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_e51bd167c5",
+      "label": "车辆模式(DriveSetting)",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_e7c3f80d43",
+      "label": "驱动模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_843f43b31c",
+      "label": "驾驶模式",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_0b571df24d",
+      "label": "加速模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_9774307764",
+      "label": "转向模式",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_b60d1c16d8",
+      "label": "维修模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_0c031087f9",
+      "label": "防风模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_79f28942e8",
+      "label": "辅助驾驶模式",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_25f4ae45dc",
+      "label": "悬架",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_14c9dd70e2",
+      "label": "制动踏板",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_385d53182d",
+      "label": "油门",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_470d4f95f5",
+      "label": "迎宾踏板",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_8b10428433",
+      "label": "情景模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_505e64c2a0",
+      "label": "音效",
+      "superclass_id": "media"
+    },
+    {
+      "id": "toolset_e4fd7a9b41",
+      "label": "幕布/光机",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_2d0c6750f8",
+      "label": "光场屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_f46835ea2b",
+      "label": "中控屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_24096186b4",
+      "label": "副驾屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_ed9b93c24d",
+      "label": "仪表屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_57176741ae",
+      "label": "吸顶屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_1be2958617",
+      "label": "通用屏幕设置",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_4f98dc474e",
+      "label": "扶手屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_ca414a75a2",
+      "label": "远端屏",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_7e15062bdd",
+      "label": "曲率光束",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_c657c81e6b",
+      "label": "相册",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_92f708e594",
+      "label": "礼让行人灯语",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_34c3d13664",
+      "label": "充电",
+      "superclass_id": "energy"
+    },
+    {
+      "id": "toolset_32eb30c960",
+      "label": "语音助手",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_6f67e21080",
+      "label": "摄像头",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_a054c77fa1",
+      "label": "车窗",
+      "superclass_id": "body"
+    },
+    {
+      "id": "toolset_dcc015b3b9",
+      "label": "无线连接",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_56d1ed82ad",
+      "label": "记忆驾驶偏好",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_3ecb8a9c14",
+      "label": "制动盘",
+      "superclass_id": "driving"
+    },
+    {
+      "id": "toolset_7ca9cda2e4",
+      "label": "钥匙感应开启后备箱",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_1a3e4c125b",
+      "label": "眩光提示灯语",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_e1effa151a",
+      "label": "屏幕清洁模式",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_6a8c01b239",
+      "label": "感谢灯语",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_80e89bbbc2",
+      "label": "示宽辅助投影",
+      "superclass_id": "safety"
+    },
+    {
+      "id": "toolset_67c30258b4",
+      "label": "屏保",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_c8cc9506aa",
+      "label": "车内灯",
+      "superclass_id": "lighting"
+    },
+    {
+      "id": "toolset_80bb6369da",
+      "label": "整车",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_58384eabcf",
+      "label": "地平线沉浸度",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_94f3894877",
+      "label": "保养",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_88173e68bf",
+      "label": "壁纸",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_06dfb846bd",
+      "label": "页面",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_7fa1334418",
+      "label": "识人",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_acf8122a48",
+      "label": "续航里程",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_2b370fd1f0",
+      "label": "小技能",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_f22d8571af",
+      "label": "用户感受类",
+      "superclass_id": "system"
+    },
+    {
+      "id": "toolset_c740945b64",
+      "label": "通用工具",
+      "superclass_id": "system"
+    }
+  ],
+  "tools": [
+    {
+      "id": "hud_switch",
+      "label": "控制HUD(抬头显示器)开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制HUD(抬头显示器)开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_switch"
+    },
+    {
+      "id": "hud_display_content",
+      "label": "控制HUD(抬头显示器)的显示内容切换,content可选值为[车速,多媒体,导航,性能,倒车影像],性能指的是性能界面；倒车影像:挂R档时显示车辆后方影像",
+      "description": "控制HUD(抬头显示器)的显示内容切换,content可选值为[车速,多媒体,导航,性能,倒车影像],性能指的是性能界面；倒车影像:挂R档时显示车辆后方影像",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_display_content"
+    },
+    {
+      "id": "hud_display_mode",
+      "label": "控制HUD(抬头显示器)的显示模式切换,mode可选值为[转向灯激活,转向补盲,雪地,AR增强,简易,标准,详细,极简,常亮,全部]",
+      "description": "控制HUD(抬头显示器)的显示模式切换,mode可选值为[转向灯激活,转向补盲,雪地,AR增强,简易,标准,详细,极简,常亮,全部]",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_display_mode"
+    },
+    {
+      "id": "hud_height",
+      "label": "控制HUD(抬头显示器)显示画面在挡风玻璃上的高度",
+      "description": "控制HUD(抬头显示器)显示画面在挡风玻璃上的高度",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_height"
+    },
+    {
+      "id": "hud_luminance",
+      "label": "控制HUD(抬头显示器)显示画面在挡风玻璃上的亮度",
+      "description": "控制HUD(抬头显示器)显示画面在挡风玻璃上的亮度",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_luminance"
+    },
+    {
+      "id": "hud_auto_height",
+      "label": "控制HUD(抬头显示器)自动高度调节功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制HUD(抬头显示器)自动高度调节功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_auto_height"
+    },
+    {
+      "id": "hud_auto_luminance",
+      "label": "控制HUD(抬头显示器)自动亮度调节功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制HUD(抬头显示器)自动亮度调节功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79d4c6ad2e",
+      "executor_id": "hud_auto_luminance"
+    },
+    {
+      "id": "ambient_light_switch",
+      "label": "控制氛围灯开关或氛围灯页面的开关",
+      "description": "控制氛围灯开关或氛围灯页面的开关",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_switch"
+    },
+    {
+      "id": "speaker_ambient_light_switch",
+      "label": "控制扬声器的氛围灯开关",
+      "description": "控制扬声器的氛围灯开关",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "speaker_ambient_light_switch"
+    },
+    {
+      "id": "ambient_light_luminance",
+      "label": "控制氛围灯亮度",
+      "description": "控制氛围灯亮度",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_luminance"
+    },
+    {
+      "id": "ambient_light_color",
+      "label": "控制氛围灯颜色,不传入参数则随机切换一种颜色",
+      "description": "控制氛围灯颜色,不传入参数则随机切换一种颜色",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_color"
+    },
+    {
+      "id": "ambient_light_effect_set",
+      "label": "控制氛围灯的基础效果,mode可选值为[呼吸,流水,静态,常亮,闪烁,同步,自动,渐变,时光,星空,点缀光,环绕光,辅助光,声场光],呼吸指显示效果会以呼吸的节奏闪烁和变换颜色,流水又称流动模式",
+      "description": "控制氛围灯的基础效果,mode可选值为[呼吸,流水,静态,常亮,闪烁,同步,自动,渐变,时光,星空,点缀光,环绕光,辅助光,声场光],呼吸指显示效果会以呼吸的节奏闪烁和变换颜色,流水又称流动模式",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_effect_set"
+    },
+    {
+      "id": "ambient_light_scene_sync",
+      "label": "控制氛围灯的场景联动,mode可选值为[音乐律动,车速随动,跟随驾驶,点火迎宾,解锁迎宾,开门预警联动,车门未关提醒,空调温度联动,语音联动];音乐律动指跟随播放的音乐进行律动;点火迎宾指车辆点火启动后会切换氛围灯到迎宾模式;解锁迎宾指车辆解锁后会切换氛围灯到迎宾模式;车门未关提醒指车门未关时通过闪烁氛围灯提醒用户;空调温度联动指氛围灯随空调温度变化而变化;语音联动指控制氛围灯的与智慧语音的联动,开启后智慧语音收音或播报时氛围灯会联动变换",
+      "description": "控制氛围灯的场景联动,mode可选值为[音乐律动,车速随动,跟随驾驶,点火迎宾,解锁迎宾,开门预警联动,车门未关提醒,空调温度联动,语音联动];音乐律动指跟随播放的音乐进行律动;点火迎宾指车辆点火启动后会切换氛围灯到迎宾模式;解锁迎宾指车辆解锁后会切换氛围灯到迎宾模式;车门未关提醒指车门未关时通过闪烁氛围灯提醒用户;空调温度联动指氛围灯随空调温度变化而变化;语音联动指控制氛围灯的与智慧语音的联动,开启后智慧语音收音或播报时氛围灯会联动变换",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_scene_sync"
+    },
+    {
+      "id": "ambient_light_followMusic_mode",
+      "label": "控制氛围灯氛围律动的工作模式,mode可选值为[宁静,柔和,热烈]",
+      "description": "控制氛围灯氛围律动的工作模式,mode可选值为[宁静,柔和,热烈]",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_followMusic_mode"
+    },
+    {
+      "id": "ambient_light_theme_set",
+      "label": "控制氛围灯的主题模式,mode可选值为[冬日暖色,夏日冷色,自定义,回家,极光星环,晨曦,月韵,篝火,迎宾,主题]",
+      "description": "控制氛围灯的主题模式,mode可选值为[冬日暖色,夏日冷色,自定义,回家,极光星环,晨曦,月韵,篝火,迎宾,主题]",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_theme_set"
+    },
+    {
+      "id": "ambient_light_welcome_effect_mode",
+      "label": "控制氛围灯迎宾模式的显示模式,是氛围灯迎宾模式的子功能,并非氛围灯迎宾模式的开关,mode可选值为[环拥,悸动,涟漪]",
+      "description": "控制氛围灯迎宾模式的显示模式,是氛围灯迎宾模式的子功能,并非氛围灯迎宾模式的开关,mode可选值为[环拥,悸动,涟漪]",
+      "toolset_id": "toolset_55c3b86fd3",
+      "executor_id": "ambient_light_welcome_effect_mode"
+    },
+    {
+      "id": "starBandLight_light_switch",
+      "label": "控制星带灯开关或星带灯页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制星带灯开关或星带灯页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_f16de8e64e",
+      "executor_id": "starBandLight_light_switch"
+    },
+    {
+      "id": "conditioner_switch",
+      "label": "控制空调开关",
+      "description": "控制空调开关",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_switch"
+    },
+    {
+      "id": "conditioner_child_lock_switch",
+      "label": "控制空调儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "description": "控制空调儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_child_lock_switch"
+    },
+    {
+      "id": "conditioner_vent_switch",
+      "label": "控制空调出风口开关",
+      "description": "控制空调出风口开关",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_vent_switch"
+    },
+    {
+      "id": "conditioner_mode",
+      "label": "控制空调的工作模式,mode可选值为[制热,制冷,强力制热,强力制冷,AC,自动,干燥,自动干燥,干燥除味,通风,除湿,除霜,前除霜,后除霜,最大前除霜,最大后除霜,自动除霜,外循环,内循环,自动循环,单人模式,单温区,双温区,三温区,四温区,智能温区,自动净化,净化,离子净化,离子净化提示,自动离子净化,水离子净化,除菌,常规除菌,强力除菌,光触媒除菌,节能,温度同步,一键杀菌,一键制冷,一键制热,一键通风,驻车通风]",
+      "description": "控制空调的工作模式,mode可选值为[制热,制冷,强力制热,强力制冷,AC,自动,干燥,自动干燥,干燥除味,通风,除湿,除霜,前除霜,后除霜,最大前除霜,最大后除霜,自动除霜,外循环,内循环,自动循环,单人模式,单温区,双温区,三温区,四温区,智能温区,自动净化,净化,离子净化,离子净化提示,自动离子净化,水离子净化,除菌,常规除菌,强力除菌,光触媒除菌,节能,温度同步,一键杀菌,一键制冷,一键制热,一键通风,驻车通风]",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_mode"
+    },
+    {
+      "id": "conditioner_wind_direction",
+      "label": "控制空调的吹风模式(风向),mode可选值为[向上吹,向下吹,向左吹,向右吹,最上,最下,最左,最右,吹脸,吹脚,除霜,吹窗,扫风,自由风,自定义,智能风,对直吹,对人吹,避直吹,对我吹,避人吹,随机,全部],多选时请用&连接,如mode=吹脸&吹脚",
+      "description": "控制空调的吹风模式(风向),mode可选值为[向上吹,向下吹,向左吹,向右吹,最上,最下,最左,最右,吹脸,吹脚,除霜,吹窗,扫风,自由风,自定义,智能风,对直吹,对人吹,避直吹,对我吹,避人吹,随机,全部],多选时请用&连接,如mode=吹脸&吹脚",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_wind_direction"
+    },
+    {
+      "id": "conditioner_temperature",
+      "label": "调节空调温度",
+      "description": "调节空调温度",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_temperature"
+    },
+    {
+      "id": "conditioner_speed",
+      "label": "调节空调风量(空调调节未显式或隐式提及温度、模式等属性时，默认调节风量属性)",
+      "description": "调节空调风量(空调调节未显式或隐式提及温度、模式等属性时，默认调节风量属性)",
+      "toolset_id": "toolset_0f48e53559",
+      "executor_id": "conditioner_speed"
+    },
+    {
+      "id": "child_lock",
+      "label": "控制儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "description": "控制儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "toolset_id": "toolset_8de8695c0f",
+      "executor_id": "child_lock"
+    },
+    {
+      "id": "panel_child_lock",
+      "label": "控制面板儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock,deviceType可选值为[车窗]",
+      "description": "控制面板儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock,deviceType可选值为[车窗]",
+      "toolset_id": "toolset_8de8695c0f",
+      "executor_id": "panel_child_lock"
+    },
+    {
+      "id": "button_back_light_switch",
+      "label": "控制按键背光灯的开关",
+      "description": "控制按键背光灯的开关",
+      "toolset_id": "toolset_e8bf3414c5",
+      "executor_id": "button_back_light_switch"
+    },
+    {
+      "id": "button_back_light_luminance",
+      "label": "控制按键背光灯的亮度,按键背光灯是指座舱内部实体按键下方或面板边缘设置LED光源",
+      "description": "控制按键背光灯的亮度,按键背光灯是指座舱内部实体按键下方或面板边缘设置LED光源",
+      "toolset_id": "toolset_e8bf3414c5",
+      "executor_id": "button_back_light_luminance"
+    },
+    {
+      "id": "charging_light_effect_switch",
+      "label": "控制充电灯效开关,充电灯效是指车辆充电时车辆的大灯或尾灯显示图案提醒他人车辆正在充电；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制充电灯效开关,充电灯效是指车辆充电时车辆的大灯或尾灯显示图案提醒他人车辆正在充电；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fe44a1e1de",
+      "executor_id": "charging_light_effect_switch"
+    },
+    {
+      "id": "charging_light_effect_mode",
+      "label": "控制充电灯效功能的显示模式,mode可选值为[星辉,游戏,守护]",
+      "description": "控制充电灯效功能的显示模式,mode可选值为[星辉,游戏,守护]",
+      "toolset_id": "toolset_fe44a1e1de",
+      "executor_id": "charging_light_effect_mode"
+    },
+    {
+      "id": "scheduled_charging_time",
+      "label": "控制预约充电功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制预约充电功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_3805acc421",
+      "executor_id": "scheduled_charging_time"
+    },
+    {
+      "id": "set_charging_time",
+      "label": "预约充电时间,start为开始时间,end为结束时间；如“从下午3点充电到下午五点”->start=下午3点,end=下午五点",
+      "description": "预约充电时间,start为开始时间,end为结束时间；如“从下午3点充电到下午五点”->start=下午3点,end=下午五点",
+      "toolset_id": "toolset_3805acc421",
+      "executor_id": "set_charging_time"
+    },
+    {
+      "id": "parking_light_effect_switch",
+      "label": "控制驻车灯效开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制驻车灯效开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5655469569",
+      "executor_id": "parking_light_effect_switch"
+    },
+    {
+      "id": "charging_port_switch",
+      "label": "控制充电口的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制充电口的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_2f51a998d2",
+      "executor_id": "charging_port_switch"
+    },
+    {
+      "id": "charging_port_auto_unlock",
+      "label": "控制自动解锁充电口功能的开关,自动解锁充电口是指充电完成后自动解锁充电口方便充电枪拔出；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制自动解锁充电口功能的开关,自动解锁充电口是指充电完成后自动解锁充电口方便充电枪拔出；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_2f51a998d2",
+      "executor_id": "charging_port_auto_unlock"
+    },
+    {
+      "id": "charging_port_induction",
+      "label": "控制感应充电口开关功能的开关,感应充电口是指车辆自动感应附近的充电桩；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制感应充电口开关功能的开关,感应充电口是指车辆自动感应附近的充电桩；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_2f51a998d2",
+      "executor_id": "charging_port_induction"
+    },
+    {
+      "id": "cupholder_mode",
+      "label": "控制杯托指定工作模式的开关,mode可选值为[制冷,制热]",
+      "description": "控制杯托指定工作模式的开关,mode可选值为[制冷,制热]",
+      "toolset_id": "toolset_e440a5a447",
+      "executor_id": "cupholder_mode"
+    },
+    {
+      "id": "door_switch",
+      "label": "控制车门开关,type是车门的类型,type可选值为[电动门,滑移门,电吸门,电弹门,自动门]",
+      "description": "控制车门开关,type是车门的类型,type可选值为[电动门,滑移门,电吸门,电弹门,自动门]",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_switch"
+    },
+    {
+      "id": "door_lock_switch",
+      "label": "控制车门锁的开关",
+      "description": "控制车门锁的开关",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_lock_switch"
+    },
+    {
+      "id": "door_childlock_switch",
+      "label": "控制车门儿童锁的开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "description": "控制车门儿童锁的开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_childlock_switch"
+    },
+    {
+      "id": "door_open_range",
+      "label": "调节车门的开合度",
+      "description": "调节车门的开合度",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_open_range"
+    },
+    {
+      "id": "door_speed",
+      "label": "调节车门开启和关闭时的速度",
+      "description": "调节车门开启和关闭时的速度",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_speed"
+    },
+    {
+      "id": "door_unlock_mode",
+      "label": "控制车门解锁模式开关,可以设置车门解锁时解锁哪些车门,mode可选值为[主驾,全部]",
+      "description": "控制车门解锁模式开关,可以设置车门解锁时解锁哪些车门,mode可选值为[主驾,全部]",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_unlock_mode"
+    },
+    {
+      "id": "kick_sliding_door_switch",
+      "label": "控制脚踢滑移门模式的开关,脚踢滑移门是指用通过车门下方传感器感应用户脚踢动作进行车门的开启；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制脚踢滑移门模式的开关,脚踢滑移门是指用通过车门下方传感器感应用户脚踢动作进行车门的开启；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "kick_sliding_door_switch"
+    },
+    {
+      "id": "remote_open_door_switch",
+      "label": "控制车门的隔空开启功能的开关，position可选值为[主副驾,后排]",
+      "description": "控制车门的隔空开启功能的开关，position可选值为[主副驾,后排]",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "remote_open_door_switch"
+    },
+    {
+      "id": "door_with_music_switch",
+      "label": "电动门移动音乐的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "电动门移动音乐的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "door_with_music_switch"
+    },
+    {
+      "id": "electric_car_door_switch",
+      "label": "控制电动车门的开关",
+      "description": "控制电动车门的开关",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "electric_car_door_switch"
+    },
+    {
+      "id": "car_door_electric_mode",
+      "label": "控制车门的电动模式开关",
+      "description": "控制车门的电动模式开关",
+      "toolset_id": "toolset_6de7516825",
+      "executor_id": "car_door_electric_mode"
+    },
+    {
+      "id": "energy_recover_switch",
+      "label": "控制车辆能量回收(动能回收)功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆能量回收(动能回收)功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_d0f292c7ff",
+      "executor_id": "energy_recover_switch"
+    },
+    {
+      "id": "energy_recover_gear",
+      "label": "调节车辆能量回收(动能回收)功能的强度档位，mode可选值为[弱,中,强]",
+      "description": "调节车辆能量回收(动能回收)功能的强度档位，mode可选值为[弱,中,强]",
+      "toolset_id": "toolset_d0f292c7ff",
+      "executor_id": "energy_recover_gear"
+    },
+    {
+      "id": "energy_recover_customize",
+      "label": "控制车辆能量回收(动能回收)功能的自定义模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆能量回收(动能回收)功能的自定义模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_d0f292c7ff",
+      "executor_id": "energy_recover_customize"
+    },
+    {
+      "id": "fuel_recharge_switch",
+      "label": "控制燃油补电功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制燃油补电功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_e5ac8e2f09",
+      "executor_id": "fuel_recharge_switch"
+    },
+    {
+      "id": "fuel_recharge_gear",
+      "label": "调节车辆燃油补电功能的强度档位",
+      "description": "调节车辆燃油补电功能的强度档位",
+      "toolset_id": "toolset_e5ac8e2f09",
+      "executor_id": "fuel_recharge_gear"
+    },
+    {
+      "id": "filter_port_switch",
+      "label": "控制加油口的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制加油口的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_272d4e77f7",
+      "executor_id": "filter_port_switch"
+    },
+    {
+      "id": "filter_port_lock_switch",
+      "label": "控制加油口的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制加油口的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_272d4e77f7",
+      "executor_id": "filter_port_lock_switch"
+    },
+    {
+      "id": "fragrance_switch",
+      "label": "控制车载香氛的开关",
+      "description": "控制车载香氛的开关",
+      "toolset_id": "toolset_f110773afa",
+      "executor_id": "fragrance_switch"
+    },
+    {
+      "id": "fragrance_density",
+      "label": "调节车载香氛的浓度,mode可选值为[淡雅,适中,浓郁]",
+      "description": "调节车载香氛的浓度,mode可选值为[淡雅,适中,浓郁]",
+      "toolset_id": "toolset_f110773afa",
+      "executor_id": "fragrance_density"
+    },
+    {
+      "id": "fragrance_type",
+      "label": "调节车载香氛的香型或味道,通过type指定香氛调整到已预置的浓度或味道,type可选值为[清新,芳草,苍梧,沧海,醒神,怡心,理气,远行,白茶,花园,薰衣草,蓝风铃,藿香,保加利亚玫瑰,玫瑰,天竺葵,栀子花,姜,沉静如珀,清雅若林,和畅似风,绯红密语,雪山观云,橘光霞灿,秘境二号,橙光破晓,桂花椿,木影,竹境,花韵,海静,风煦,茶悠,归居田园,华灯初上,熠熠星海]",
+      "description": "调节车载香氛的香型或味道,通过type指定香氛调整到已预置的浓度或味道,type可选值为[清新,芳草,苍梧,沧海,醒神,怡心,理气,远行,白茶,花园,薰衣草,蓝风铃,藿香,保加利亚玫瑰,玫瑰,天竺葵,栀子花,姜,沉静如珀,清雅若林,和畅似风,绯红密语,雪山观云,橘光霞灿,秘境二号,橙光破晓,桂花椿,木影,竹境,花韵,海静,风煦,茶悠,归居田园,华灯初上,熠熠星海]",
+      "toolset_id": "toolset_f110773afa",
+      "executor_id": "fragrance_type"
+    },
+    {
+      "id": "fragrance_random_change",
+      "label": "随机切换香氛味道",
+      "description": "随机切换香氛味道",
+      "toolset_id": "toolset_f110773afa",
+      "executor_id": "fragrance_random_change"
+    },
+    {
+      "id": "fridge_switch",
+      "label": "控制车载冷暖箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载冷暖箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_switch"
+    },
+    {
+      "id": "fridge_door_switch",
+      "label": "控制车载冷暖箱箱门的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载冷暖箱箱门的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_door_switch"
+    },
+    {
+      "id": "fridge_childlock_switch",
+      "label": "控制车载冷暖箱儿童锁的开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载冷暖箱儿童锁的开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_childlock_switch"
+    },
+    {
+      "id": "fridge_mode",
+      "label": "控制车载冷暖箱的工作模式的开关,mode可选值为[制冷,制热,急速制冷,保温,快捷,消毒,定时工作,离车后持续工作,香槟红酒,冰镇饮料].离车后持续工作是指车主离车后冷暖箱继续保持工作状态一段时间或不限时，即延时关闭",
+      "description": "控制车载冷暖箱的工作模式的开关,mode可选值为[制冷,制热,急速制冷,保温,快捷,消毒,定时工作,离车后持续工作,香槟红酒,冰镇饮料].离车后持续工作是指车主离车后冷暖箱继续保持工作状态一段时间或不限时，即延时关闭",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_mode"
+    },
+    {
+      "id": "fridge_continue_work_time",
+      "label": "调节车载冷暖箱在车主离车后持续工作的时长,value:time可选值为'不限时'或具体时长(如3小时);持续工作是指车主离车后冷暖箱继续保持工作状态",
+      "description": "调节车载冷暖箱在车主离车后持续工作的时长,value:time可选值为'不限时'或具体时长(如3小时);持续工作是指车主离车后冷暖箱继续保持工作状态",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_continue_work_time"
+    },
+    {
+      "id": "fridge_temperature",
+      "label": "控制车载冷暖箱的温度",
+      "description": "控制车载冷暖箱的温度",
+      "toolset_id": "toolset_69c59a1a8f",
+      "executor_id": "fridge_temperature"
+    },
+    {
+      "id": "glovebox_switch",
+      "label": "控制车载手套箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载手套箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_39f29503a9",
+      "executor_id": "glovebox_switch"
+    },
+    {
+      "id": "glovebox_lock_switch",
+      "label": "控制车载手套箱的电子锁（密码解锁）的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载手套箱的电子锁（密码解锁）的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_39f29503a9",
+      "executor_id": "glovebox_lock_switch"
+    },
+    {
+      "id": "glovebox_password",
+      "label": "控制车载手套箱的密码,操作动作option可选值为[设置,添加,重置,修改,删除]",
+      "description": "控制车载手套箱的密码,操作动作option可选值为[设置,添加,重置,修改,删除]",
+      "toolset_id": "toolset_39f29503a9",
+      "executor_id": "glovebox_password"
+    },
+    {
+      "id": "glovebox_password_page",
+      "label": "控制车载手套箱密码的页面拉起或关闭；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车载手套箱密码的页面拉起或关闭；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_39f29503a9",
+      "executor_id": "glovebox_password_page"
+    },
+    {
+      "id": "headlight_effect_switch",
+      "label": "控制大灯投影功能的开关,大灯投影功能是指利用车辆大灯在路面投影出图案的功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制大灯投影功能的开关,大灯投影功能是指利用车辆大灯在路面投影出图案的功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5fc69356a4",
+      "executor_id": "headlight_effect_switch"
+    },
+    {
+      "id": "headrest_sound_switch",
+      "label": "控制座椅头枕声音的开关(座椅头枕内部安装了一个音响设备)",
+      "description": "控制座椅头枕声音的开关(座椅头枕内部安装了一个音响设备)",
+      "toolset_id": "toolset_88d6d4eabe",
+      "executor_id": "headrest_sound_switch"
+    },
+    {
+      "id": "headrest_sound_gear",
+      "label": "调节座椅头枕声音的音量大小",
+      "description": "调节座椅头枕声音的音量大小",
+      "toolset_id": "toolset_88d6d4eabe",
+      "executor_id": "headrest_sound_gear"
+    },
+    {
+      "id": "headrest_mode",
+      "label": "调节座椅头枕(音效)的工作模式,mode可选值为[私享,专注,整车,驾享,共享,领航,分区,随机]",
+      "description": "调节座椅头枕(音效)的工作模式,mode可选值为[私享,专注,整车,驾享,共享,领航,分区,随机]",
+      "toolset_id": "toolset_88d6d4eabe",
+      "executor_id": "headrest_mode"
+    },
+    {
+      "id": "hood_switch",
+      "label": "控制车辆前备箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆前备箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dfd09a6401",
+      "executor_id": "hood_switch"
+    },
+    {
+      "id": "hood_lock_switch",
+      "label": "控制车辆前备箱的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆前备箱的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dfd09a6401",
+      "executor_id": "hood_lock_switch"
+    },
+    {
+      "id": "hood_open_range",
+      "label": "调节前备箱的开合度/高度",
+      "description": "调节前备箱的开合度/高度",
+      "toolset_id": "toolset_dfd09a6401",
+      "executor_id": "hood_open_range"
+    },
+    {
+      "id": "mirror_switch",
+      "label": "控制后视镜(外后视镜)的开关(开启即为展开,关闭即为折叠)，或者后视镜页面开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的开关(开启即为展开,关闭即为折叠)，或者后视镜页面开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_switch"
+    },
+    {
+      "id": "mirror_auto_fold_switch",
+      "label": "控制后视镜(外后视镜)的自动折叠功能的开关(锁车时自动折叠后视镜,解锁车辆时自动展开)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的自动折叠功能的开关(锁车时自动折叠后视镜,解锁车辆时自动展开)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_auto_fold_switch"
+    },
+    {
+      "id": "mirror_auto_flip_switch",
+      "label": "控制后视镜(外后视镜)的倒车自动翻转功能的开关(倒车时自动向下翻转后视镜,使得驾驶员更方便观察近距离路面)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的倒车自动翻转功能的开关(倒车时自动向下翻转后视镜,使得驾驶员更方便观察近距离路面)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_auto_flip_switch"
+    },
+    {
+      "id": "mirror_auto_mode_switch",
+      "label": "控制后视镜(外后视镜)的位置自动调节功能的开关(根据驾驶员眼睛高度等信息自动调整外后视镜姿态到最佳位置)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的位置自动调节功能的开关(根据驾驶员眼睛高度等信息自动调整外后视镜姿态到最佳位置)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_auto_mode_switch"
+    },
+    {
+      "id": "mirror_heating_switch",
+      "label": "控制后视镜(外后视镜)的加热功能的开关,可以有助于清除后视镜镜面上的水雾；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的加热功能的开关,可以有助于清除后视镜镜面上的水雾；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_heating_switch"
+    },
+    {
+      "id": "mirror_auto_heating_switch",
+      "label": "控制后视镜(外后视镜)的自动加热功能的开关,自动感知后视镜上是否有水雾来调节后视镜加热进行除雾的模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视镜(外后视镜)的自动加热功能的开关,自动感知后视镜上是否有水雾来调节后视镜加热进行除雾的模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_auto_heating_switch"
+    },
+    {
+      "id": "mirror_memory",
+      "label": "将后视镜(外后视镜)位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[记忆,恢复],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "description": "将后视镜(外后视镜)位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[记忆,恢复],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_memory"
+    },
+    {
+      "id": "mirror_vertical_position",
+      "label": "调节后视镜(外后视镜)的高度位置,即后视镜在垂直方向上的位置调节",
+      "description": "调节后视镜(外后视镜)的高度位置,即后视镜在垂直方向上的位置调节",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_vertical_position"
+    },
+    {
+      "id": "mirror_horizontal_position",
+      "label": "调节后视镜(外后视镜)的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back,in,out]分别表示往左、右、前、后、里、外调节;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节后视镜(外后视镜)的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back,in,out]分别表示往左、右、前、后、里、外调节;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_horizontal_position"
+    },
+    {
+      "id": "mirror_angle",
+      "label": "调节后视镜(外后视镜)的角度,即后视镜在垂直,水平,前后三种方向上的角度调节;direction取值范围为[up,down,left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节后视镜(外后视镜)的角度,即后视镜在垂直,水平,前后三种方向上的角度调节;direction取值范围为[up,down,left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_08d5eab575",
+      "executor_id": "mirror_angle"
+    },
+    {
+      "id": "inner_rearview_auto_dimming_switch",
+      "label": "控制内后视镜自动防眩目的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制内后视镜自动防眩目的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_1c0fc7aa43",
+      "executor_id": "inner_rearview_auto_dimming_switch"
+    },
+    {
+      "id": "inner_mirror_vertical_position",
+      "label": "调节内后视镜的高度位置,即后视镜在垂直方向上的位置调节",
+      "description": "调节内后视镜的高度位置,即后视镜在垂直方向上的位置调节",
+      "toolset_id": "toolset_1c0fc7aa43",
+      "executor_id": "inner_mirror_vertical_position"
+    },
+    {
+      "id": "inner_mirror_horizontal_position",
+      "label": "调节内后视镜的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节内后视镜的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_1c0fc7aa43",
+      "executor_id": "inner_mirror_horizontal_position"
+    },
+    {
+      "id": "inner_mirror_luminance",
+      "label": "调节内后视镜的亮度",
+      "description": "调节内后视镜的亮度",
+      "toolset_id": "toolset_1c0fc7aa43",
+      "executor_id": "inner_mirror_luminance"
+    },
+    {
+      "id": "streaming_rearview_mirror_switch",
+      "label": "控制流媒体后视镜的开关(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制流媒体后视镜的开关(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_switch"
+    },
+    {
+      "id": "streaming_rearview_mirror_auto_luminance",
+      "label": "控制流媒体后视镜的自动亮度开关(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像;自动亮度功能可以检测驾驶员视野光线情况自动调整后视镜屏幕亮度)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制流媒体后视镜的自动亮度开关(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像;自动亮度功能可以检测驾驶员视野光线情况自动调整后视镜屏幕亮度)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_auto_luminance"
+    },
+    {
+      "id": "streaming_rearview_mirror_luminance",
+      "label": "调节流媒体后视镜的亮度(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)",
+      "description": "调节流媒体后视镜的亮度(通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_luminance"
+    },
+    {
+      "id": "streaming_rearview_mirror_mode",
+      "label": "调节流媒体后视镜视角/显示画幅的显示模式,mode可选为[常规,广角,超广角](通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)",
+      "description": "调节流媒体后视镜视角/显示画幅的显示模式,mode可选为[常规,广角,超广角](通过摄像头和显示屏的结合,在舱内屏幕上显示后视影像)",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_mode"
+    },
+    {
+      "id": "streaming_rearview_mirror_size",
+      "label": "调节流媒体后视镜视角大小",
+      "description": "调节流媒体后视镜视角大小",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_size"
+    },
+    {
+      "id": "streaming_rearview_mirror_vertical_position",
+      "label": "调节流媒体后视镜的高度位置,即后视镜在垂直方向上的位置调节",
+      "description": "调节流媒体后视镜的高度位置,即后视镜在垂直方向上的位置调节",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_vertical_position"
+    },
+    {
+      "id": "streaming_rearview_mirror_horizontal_position",
+      "label": "调节流媒体后视镜的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节流媒体后视镜的水平位置,即后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_466173cb0a",
+      "executor_id": "streaming_rearview_mirror_horizontal_position"
+    },
+    {
+      "id": "electronic_rearview_mirror_switch",
+      "label": "控制电子(外)后视镜的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电子(外)后视镜的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_switch"
+    },
+    {
+      "id": "electronic_rearview_mirror_auto_enlarge",
+      "label": "控制电子(外)后视镜的倒车自动放大视野开关(倒车放大视野是指倒车时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电子(外)后视镜的倒车自动放大视野开关(倒车放大视野是指倒车时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_auto_enlarge"
+    },
+    {
+      "id": "electronic_rearview_mirror_turning_enlarge",
+      "label": "控制电子(外)后视镜的转弯自动放大视野开关(转弯放大视野是指车辆转弯时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电子(外)后视镜的转弯自动放大视野开关(转弯放大视野是指车辆转弯时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_turning_enlarge"
+    },
+    {
+      "id": "electronic_rearview_mirror_highway_enlarge",
+      "label": "控制电子(外)后视镜的高速自动放大视野开关(高速放大视野是指车辆进入高速时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电子(外)后视镜的高速自动放大视野开关(高速放大视野是指车辆进入高速时自动将屏幕上的画面放大)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_highway_enlarge"
+    },
+    {
+      "id": "electronic_rearview_mirror_auto_luminance",
+      "label": "控制电子(外)后视镜的自动亮度开关(自动亮度功能可以检测驾驶员视野光线情况自动调整电子后视镜屏幕亮度)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电子(外)后视镜的自动亮度开关(自动亮度功能可以检测驾驶员视野光线情况自动调整电子后视镜屏幕亮度)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_auto_luminance"
+    },
+    {
+      "id": "electronic_rearview_mirror_luminance",
+      "label": "调节电子(外)后视镜的亮度",
+      "description": "调节电子(外)后视镜的亮度",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_luminance"
+    },
+    {
+      "id": "electronic_rearview_mirror_mode",
+      "label": "调节电子(外)后视镜或后视镜的视角/显示画幅的显示模式,mode可选为[常规,广角,超广角]",
+      "description": "调节电子(外)后视镜或后视镜的视角/显示画幅的显示模式,mode可选为[常规,广角,超广角]",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_mode"
+    },
+    {
+      "id": "electronic_rearview_mirror_size",
+      "label": "调节电子(外)后视镜视角大小",
+      "description": "调节电子(外)后视镜视角大小",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_size"
+    },
+    {
+      "id": "electronic_rearview_mirror_vertical_position",
+      "label": "调节电子(外)后视镜的高度位置,即电子后视镜在垂直方向上的位置调节",
+      "description": "调节电子(外)后视镜的高度位置,即电子后视镜在垂直方向上的位置调节",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_vertical_position"
+    },
+    {
+      "id": "electronic_rearview_mirror_horizontal_position",
+      "label": "调节电子(外)后视镜的水平位置,即电子后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节电子(外)后视镜的水平位置,即电子后视镜在左右,前后两种水平方向上的位置调节;direction取值范围为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_fb229620a8",
+      "executor_id": "electronic_rearview_mirror_horizontal_position"
+    },
+    {
+      "id": "starring_scatter_switch",
+      "label": "控制星环散射体开关,打开后星环散射体设备会从中控台上升起；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制星环散射体开关,打开后星环散射体设备会从中控台上升起；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_c62102e290",
+      "executor_id": "starring_scatter_switch"
+    },
+    {
+      "id": "power_socket",
+      "label": "控制车内插座的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车内插座的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_850e56c165",
+      "executor_id": "power_socket"
+    },
+    {
+      "id": "mirror_assist_switch",
+      "label": "控制后视辅助功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后视辅助功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_2069ca691a",
+      "executor_id": "mirror_assist_switch"
+    },
+    {
+      "id": "all_out_car_light_switch",
+      "label": "一键控制所有车辆外部灯光的开关",
+      "description": "一键控制所有车辆外部灯光的开关",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "all_out_car_light_switch"
+    },
+    {
+      "id": "low_beam_switch",
+      "label": "控制近光灯(大灯)开关",
+      "description": "控制近光灯(大灯)开关",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_switch"
+    },
+    {
+      "id": "low_beam_welcome_mode",
+      "label": "控制近光灯(大灯)迎宾模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制近光灯(大灯)迎宾模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_welcome_mode"
+    },
+    {
+      "id": "low_beam_aurora_mode",
+      "label": "控制近光灯(大灯)的极光星环模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制近光灯(大灯)的极光星环模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_aurora_mode"
+    },
+    {
+      "id": "low_beam_height",
+      "label": "调节近光灯(大灯)高度",
+      "description": "调节近光灯(大灯)高度",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_height"
+    },
+    {
+      "id": "low_beam_delayclose_mode_switch",
+      "label": "控制近光灯(大灯)延时关闭模式的开关,近光灯延时关闭是指车主离车上锁后,近光灯保持一段时间的开启状态.近光灯延时关闭模式又称\"回家照明\",\"伴我回家\"等；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制近光灯(大灯)延时关闭模式的开关,近光灯延时关闭是指车主离车上锁后,近光灯保持一段时间的开启状态.近光灯延时关闭模式又称\"回家照明\",\"伴我回家\"等；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_delayclose_mode_switch"
+    },
+    {
+      "id": "low_beam_delayclose_time",
+      "label": "控制近光灯(大灯)延时关闭模式的延时时长,近光灯延时关闭是指车主离车上锁后,近光灯保持一段时间的开启状态；Value:time用于指定具体时长如‘5s’/‘5min’/‘5小时’等等.",
+      "description": "控制近光灯(大灯)延时关闭模式的延时时长,近光灯延时关闭是指车主离车上锁后,近光灯保持一段时间的开启状态；Value:time用于指定具体时长如‘5s’/‘5min’/‘5小时’等等.",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_delayclose_time"
+    },
+    {
+      "id": "low_beam_smart_mode",
+      "label": "控制近光灯(大灯)智能/自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制近光灯(大灯)智能/自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "low_beam_smart_mode"
+    },
+    {
+      "id": "high_beam_switch",
+      "label": "控制远光灯开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制远光灯开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "high_beam_switch"
+    },
+    {
+      "id": "high_beam_height",
+      "label": "调节远光灯高度",
+      "description": "调节远光灯高度",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "high_beam_height"
+    },
+    {
+      "id": "high_beam_smart_mode",
+      "label": "控制远光灯智能/自动模式/远近光灯自动切换的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制远光灯智能/自动模式/远近光灯自动切换的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "high_beam_smart_mode"
+    },
+    {
+      "id": "tail_light_switch",
+      "label": "控制尾灯开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制尾灯开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "tail_light_switch"
+    },
+    {
+      "id": "tail_light_mode",
+      "label": "控制尾灯显示画面的模式,mode可选值为[佳节华灯,爱我祖国,烟花绽放,生日快乐,爱心相伴,中式美学,宝贝关爱,双喜临门]",
+      "description": "控制尾灯显示画面的模式,mode可选值为[佳节华灯,爱我祖国,烟花绽放,生日快乐,爱心相伴,中式美学,宝贝关爱,双喜临门]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "tail_light_mode"
+    },
+    {
+      "id": "fog_lamp_switch",
+      "label": "控制全部雾灯开关,position可选值为[front,back,all]",
+      "description": "控制全部雾灯开关,position可选值为[front,back,all]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "fog_lamp_switch"
+    },
+    {
+      "id": "position_lamp_switch",
+      "label": "控制位置灯开关,位置灯别名\"示宽灯\",\"示廓灯\",position可选值为[front,back,all]分别控制前,后,全部位置灯,position参数需在用户明确指定时使用",
+      "description": "控制位置灯开关,位置灯别名\"示宽灯\",\"示廓灯\",position可选值为[front,back,all]分别控制前,后,全部位置灯,position参数需在用户明确指定时使用",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "position_lamp_switch"
+    },
+    {
+      "id": "position_lamp_auto_mode",
+      "label": "控制位置灯自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制位置灯自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "position_lamp_auto_mode"
+    },
+    {
+      "id": "position_lamp_mode",
+      "label": "控制位置灯模式,mode可选值为[势如破竹,卓然天成,步步高升,锦绣前程,一往无前],position可选值为[front,back,all]分别控制前,后,全部位置灯,position参数需在用户明确指定时使用",
+      "description": "控制位置灯模式,mode可选值为[势如破竹,卓然天成,步步高升,锦绣前程,一往无前],position可选值为[front,back,all]分别控制前,后,全部位置灯,position参数需在用户明确指定时使用",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "position_lamp_mode"
+    },
+    {
+      "id": "doubleflash_lamp_switch",
+      "label": "控制双闪灯开关,双闪灯又称危险警示灯；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制双闪灯开关,双闪灯又称危险警示灯；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "doubleflash_lamp_switch"
+    },
+    {
+      "id": "daytime_lamp_switch",
+      "label": "控制日间行车灯的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制日间行车灯的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "daytime_lamp_switch"
+    },
+    {
+      "id": "daytime_lamp_everBright",
+      "label": "控制日间行车灯的常亮模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制日间行车灯的常亮模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "daytime_lamp_everBright"
+    },
+    {
+      "id": "daytime_lamp_parking_shutdown",
+      "label": "控制日间行车灯的<驻车自动关闭>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制日间行车灯的<驻车自动关闭>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "daytime_lamp_parking_shutdown"
+    },
+    {
+      "id": "welcome_lamp_switch",
+      "label": "控制迎宾灯的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制迎宾灯的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "welcome_lamp_switch"
+    },
+    {
+      "id": "welcome_light_effect_switch",
+      "label": "控制迎宾灯效(迎宾灯语/迎宾灯光/车外灯光迎宾)的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制迎宾灯效(迎宾灯语/迎宾灯光/车外灯光迎宾)的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "welcome_light_effect_switch"
+    },
+    {
+      "id": "welcome_light_effect_mode",
+      "label": "控制迎宾灯效(迎宾灯语/车外灯光迎宾)的模式,mode可选值为[人间星河,时空隧道,智慧星环,鲲鹏展翼,龙腾盛世,醒狮采青,履迹星澜,鹏息迎辉,光阶凌云,序章,守护,瞬息,解锁迎宾]",
+      "description": "控制迎宾灯效(迎宾灯语/车外灯光迎宾)的模式,mode可选值为[人间星河,时空隧道,智慧星环,鲲鹏展翼,龙腾盛世,醒狮采青,履迹星澜,鹏息迎辉,光阶凌云,序章,守护,瞬息,解锁迎宾]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "welcome_light_effect_mode"
+    },
+    {
+      "id": "exterior_light_sensitivity",
+      "label": "调节自动车外灯感应灵敏度",
+      "description": "调节自动车外灯感应灵敏度",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "exterior_light_sensitivity"
+    },
+    {
+      "id": "exterior_light_sensitivity_mode",
+      "label": "调节自动车外灯感应灵敏度的模式,mode可选值为[快,慢,标准]",
+      "description": "调节自动车外灯感应灵敏度的模式,mode可选值为[快,慢,标准]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "exterior_light_sensitivity_mode"
+    },
+    {
+      "id": "lighting_carpet_switch",
+      "label": "控制照明光毯的开关.照明光毯功能:投射出一条和车辆等宽的智能光毯；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制照明光毯的开关.照明光毯功能:投射出一条和车辆等宽的智能光毯；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "lighting_carpet_switch"
+    },
+    {
+      "id": "turn_signal_switch",
+      "label": "控制转向灯的开关,position可选值为[left,right]",
+      "description": "控制转向灯的开关,position可选值为[left,right]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "turn_signal_switch"
+    },
+    {
+      "id": "automatic_turn_signal_switch",
+      "label": "控制“自动关闭转向灯”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制“自动关闭转向灯”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "automatic_turn_signal_switch"
+    },
+    {
+      "id": "car_side_project",
+      "label": "控制“车侧投影灯效”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制“车侧投影灯效”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "car_side_project"
+    },
+    {
+      "id": "rear_logo_light_switch",
+      "label": "控制车标灯开关,position可选值为[front,back,all]",
+      "description": "控制车标灯开关,position可选值为[front,back,all]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "rear_logo_light_switch"
+    },
+    {
+      "id": "car_license_plate_light_switch",
+      "label": "控制车牌灯开关, 车牌灯位于车辆牌照上方用于照亮本车牌照，position可选值为[front,back,all]",
+      "description": "控制车牌灯开关, 车牌灯位于车辆牌照上方用于照亮本车牌照，position可选值为[front,back,all]",
+      "toolset_id": "toolset_33faf9a0ad",
+      "executor_id": "car_license_plate_light_switch"
+    },
+    {
+      "id": "car_poweroff",
+      "label": "对车辆进行下电或熄火操作",
+      "description": "对车辆进行下电或熄火操作",
+      "toolset_id": "toolset_c6d2e7f046",
+      "executor_id": "car_poweroff"
+    },
+    {
+      "id": "reverse_charging_switch",
+      "label": "控制车辆反向供电功能(又称对外供电)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆反向供电功能(又称对外供电)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_cd9473d548",
+      "executor_id": "reverse_charging_switch"
+    },
+    {
+      "id": "reverse_charging_gear",
+      "label": "调节车辆反向供电功能(又称对外供电)的限值档位,限值是指对外放电时若车辆电量低于阈值就会停止对外放电",
+      "description": "调节车辆反向供电功能(又称对外供电)的限值档位,限值是指对外放电时若车辆电量低于阈值就会停止对外放电",
+      "toolset_id": "toolset_cd9473d548",
+      "executor_id": "reverse_charging_gear"
+    },
+    {
+      "id": "scenelight_effect_switch",
+      "label": "控制场景灯效功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制场景灯效功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_3aa18b2b78",
+      "executor_id": "scenelight_effect_switch"
+    },
+    {
+      "id": "skycurtain_switch",
+      "label": "控制光感天幕的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制光感天幕的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_switch"
+    },
+    {
+      "id": "skycurtain_one_touch_bright_switch",
+      "label": "控制光感天幕一键全亮的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制光感天幕一键全亮的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_one_touch_bright_switch"
+    },
+    {
+      "id": "skycurtain_one_touch_dark_switch",
+      "label": "控制光感天幕一键全黑的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制光感天幕一键全黑的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_one_touch_dark_switch"
+    },
+    {
+      "id": "etc_switch",
+      "label": "控制ETC的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制ETC的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "etc_switch"
+    },
+    {
+      "id": "mountain_mode_switch",
+      "label": "控制跑山模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制跑山模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "mountain_mode_switch"
+    },
+    {
+      "id": "cloud_comfort_bed_switch",
+      "label": "控制云享大床模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制云享大床模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "cloud_comfort_bed_switch"
+    },
+    {
+      "id": "in_out_dialogue_switch",
+      "label": "控制车内外对话模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车内外对话模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "in_out_dialogue_switch"
+    },
+    {
+      "id": "skycurtain_transmittance",
+      "label": "调节车辆光感天幕的透光度",
+      "description": "调节车辆光感天幕的透光度",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_transmittance"
+    },
+    {
+      "id": "skycurtain_auto_transmittance",
+      "label": "控制车辆光感天幕的透光度自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆光感天幕的透光度自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_auto_transmittance"
+    },
+    {
+      "id": "skycurtain_lockcar_dark",
+      "label": "控制车辆光感天幕的锁车自动调节透光度到最低的功能(又称锁车自动调暗)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆光感天幕的锁车自动调节透光度到最低的功能(又称锁车自动调暗)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_5d48f78bb0",
+      "executor_id": "skycurtain_lockcar_dark"
+    },
+    {
+      "id": "starrycanopy_switch",
+      "label": "控制车辆星空顶(又称星辉天幕/灵感星辉天幕)的开关或调节页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆星空顶(又称星辉天幕/灵感星辉天幕)的开关或调节页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_874ba34d6b",
+      "executor_id": "starrycanopy_switch"
+    },
+    {
+      "id": "starrycanopy_luminance",
+      "label": "调节车辆星空顶(又称星辉天幕/灵感星辉天幕)的亮度",
+      "description": "调节车辆星空顶(又称星辉天幕/灵感星辉天幕)的亮度",
+      "toolset_id": "toolset_874ba34d6b",
+      "executor_id": "starrycanopy_luminance"
+    },
+    {
+      "id": "starrycanopy_mode",
+      "label": "控制车辆星空顶(又称星辉天幕/灵感星辉天幕)的工作模式的开关,mode可选值为[璀璨星河,星耀祥瑞,吉星高照,旭日暖阳,流水,呼吸,静态,同步,自动]",
+      "description": "控制车辆星空顶(又称星辉天幕/灵感星辉天幕)的工作模式的开关,mode可选值为[璀璨星河,星耀祥瑞,吉星高照,旭日暖阳,流水,呼吸,静态,同步,自动]",
+      "toolset_id": "toolset_874ba34d6b",
+      "executor_id": "starrycanopy_mode"
+    },
+    {
+      "id": "sunroof_switch",
+      "label": "控制车辆天窗的开,关,暂停,翘起动作,switch可选值为[open,close,pause,turnup]其中'turnup'意思为'起翘'",
+      "description": "控制车辆天窗的开,关,暂停,翘起动作,switch可选值为[open,close,pause,turnup]其中'turnup'意思为'起翘'",
+      "toolset_id": "toolset_56967873ce",
+      "executor_id": "sunroof_switch"
+    },
+    {
+      "id": "sunroof_open_range",
+      "label": "调节天窗的开合度，打开天窗通风/透气可以将车窗开合度设置（set）为little)",
+      "description": "调节天窗的开合度，打开天窗通风/透气可以将车窗开合度设置（set）为little)",
+      "toolset_id": "toolset_56967873ce",
+      "executor_id": "sunroof_open_range"
+    },
+    {
+      "id": "shade_curtain_switch",
+      "label": "控制遮阳帘的开关;遮阳帘打开、落下、收起效果等同，即执行收起动作，收起状态即为不遮阳状态；遮阳帘关闭、展开、升起效果等同，即执行展开遮阳帘动作，展开状态即能够阻挡阳光;deviceType:遮阳帘类型,deviceType可选值为[遮阳帘,天窗遮阳帘,车窗遮阳帘,后挡风遮阳帘]",
+      "description": "控制遮阳帘的开关;遮阳帘打开、落下、收起效果等同，即执行收起动作，收起状态即为不遮阳状态；遮阳帘关闭、展开、升起效果等同，即执行展开遮阳帘动作，展开状态即能够阻挡阳光;deviceType:遮阳帘类型,deviceType可选值为[遮阳帘,天窗遮阳帘,车窗遮阳帘,后挡风遮阳帘]",
+      "toolset_id": "toolset_1c65040eb0",
+      "executor_id": "shade_curtain_switch"
+    },
+    {
+      "id": "shade_curtain_opener",
+      "label": "控制遮阳帘的开合度;deviceType:遮阳帘类型,deviceType可选值为[遮阳帘,天窗遮阳帘,车窗遮阳帘,后挡风遮阳帘]",
+      "description": "控制遮阳帘的开合度;deviceType:遮阳帘类型,deviceType可选值为[遮阳帘,天窗遮阳帘,车窗遮阳帘,后挡风遮阳帘]",
+      "toolset_id": "toolset_1c65040eb0",
+      "executor_id": "shade_curtain_opener"
+    },
+    {
+      "id": "shade_curtain_lockcar_autoclose_mode",
+      "label": "控制遮阳帘'锁车自动关闭'功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制遮阳帘'锁车自动关闭'功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_1c65040eb0",
+      "executor_id": "shade_curtain_lockcar_autoclose_mode"
+    },
+    {
+      "id": "one_key_shading",
+      "label": "控制<一键遮阳>功能的开关，<一键遮阳>：一键控制所有遮阳设备的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<一键遮阳>功能的开关，<一键遮阳>：一键控制所有遮阳设备的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_1c65040eb0",
+      "executor_id": "one_key_shading"
+    },
+    {
+      "id": "foot_light_switch",
+      "label": "控制车内脚部照明灯开关",
+      "description": "控制车内脚部照明灯开关",
+      "toolset_id": "toolset_d5888a1016",
+      "executor_id": "foot_light_switch"
+    },
+    {
+      "id": "reading_light_switch",
+      "label": "控制阅读灯开关",
+      "description": "控制阅读灯开关",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_switch"
+    },
+    {
+      "id": "reading_light_luminance",
+      "label": "控制阅读灯的亮度",
+      "description": "控制阅读灯的亮度",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_luminance"
+    },
+    {
+      "id": "reading_light_color_temperature",
+      "label": "控制阅读灯的色温",
+      "description": "控制阅读灯的色温",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_color_temperature"
+    },
+    {
+      "id": "reading_light_delayclose_mode",
+      "label": "控制阅读灯延时关闭模式的开关",
+      "description": "控制阅读灯延时关闭模式的开关",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_delayclose_mode"
+    },
+    {
+      "id": "reading_light_greet_mode",
+      "label": "控制阅读灯迎宾模式的开关",
+      "description": "控制阅读灯迎宾模式的开关",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_greet_mode"
+    },
+    {
+      "id": "reading_light_auto_mode",
+      "label": "控制阅读灯自动模式的开关,自动模式下阅读灯会监测车辆各种情况（如乘客上下车）进行自动的打开和关闭操作",
+      "description": "控制阅读灯自动模式的开关,自动模式下阅读灯会监测车辆各种情况（如乘客上下车）进行自动的打开和关闭操作",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_auto_mode"
+    },
+    {
+      "id": "reading_light_user_defined_mode",
+      "label": "控制阅读灯用户自定义模式的开关",
+      "description": "控制阅读灯用户自定义模式的开关",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_user_defined_mode"
+    },
+    {
+      "id": "reading_light_theme",
+      "label": "控制阅读灯的主题模式,mode可选值为[主题,舒适,清亮,清冷]",
+      "description": "控制阅读灯的主题模式,mode可选值为[主题,舒适,清亮,清冷]",
+      "toolset_id": "toolset_fdd9969292",
+      "executor_id": "reading_light_theme"
+    },
+    {
+      "id": "trunk_switch",
+      "label": "控制后备箱(又称尾门)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后备箱(又称尾门)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_0abd9af623",
+      "executor_id": "trunk_switch"
+    },
+    {
+      "id": "remote_open_trunk_switch",
+      "label": "控制后备箱(又称尾门)的隔空开启功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制后备箱(又称尾门)的隔空开启功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_0abd9af623",
+      "executor_id": "remote_open_trunk_switch"
+    },
+    {
+      "id": "trunk_lock_switch",
+      "label": "控制车辆后备箱的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆后备箱的电子锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_0abd9af623",
+      "executor_id": "trunk_lock_switch"
+    },
+    {
+      "id": "trunk_open_range",
+      "label": "调节后备箱的开合度/高度",
+      "description": "调节后备箱的开合度/高度",
+      "toolset_id": "toolset_0abd9af623",
+      "executor_id": "trunk_open_range"
+    },
+    {
+      "id": "noise_reduction",
+      "label": "控制<主动降噪>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<主动降噪>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "noise_reduction"
+    },
+    {
+      "id": "welcome_notice",
+      "label": "控制迎宾音的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制迎宾音的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "welcome_notice"
+    },
+    {
+      "id": "touch_notice",
+      "label": "控制触摸提示音的开关,触摸提示音又称触碰音,是用户点击屏幕时给出声音反馈的功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制触摸提示音的开关,触摸提示音又称触碰音,是用户点击屏幕时给出声音反馈的功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "touch_notice"
+    },
+    {
+      "id": "vsp_switch",
+      "label": "控制行人警示音功能的开关,行人警示音又称低速提示音,是指由于电动车辆运行时噪音较小,为避免其他道路使用者感知不到车辆存在,汽车主动发出的提示音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制行人警示音功能的开关,行人警示音又称低速提示音,是指由于电动车辆运行时噪音较小,为避免其他道路使用者感知不到车辆存在,汽车主动发出的提示音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "vsp_switch"
+    },
+    {
+      "id": "vsp_mode",
+      "label": "控制行人警示音功能的音效,音效mode可选值为[海洋,森林,星辰,微风,无尽,梦幻].行人警示音又称低速提示音,是指由于电动车辆运行时噪音较小,为避免其他道路使用者感知不到车辆存在,汽车主动发出的提示音",
+      "description": "控制行人警示音功能的音效,音效mode可选值为[海洋,森林,星辰,微风,无尽,梦幻].行人警示音又称低速提示音,是指由于电动车辆运行时噪音较小,为避免其他道路使用者感知不到车辆存在,汽车主动发出的提示音",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "vsp_mode"
+    },
+    {
+      "id": "car_lock_notice",
+      "label": "控制解锁,闭锁时提示音功能的开关,解闭锁提示音是指锁车时或解锁车发出声音提醒用户操作成功的功能,mode可选值为[解锁,闭锁,解闭锁],上锁即为闭锁",
+      "description": "控制解锁,闭锁时提示音功能的开关,解闭锁提示音是指锁车时或解锁车发出声音提醒用户操作成功的功能,mode可选值为[解锁,闭锁,解闭锁],上锁即为闭锁",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "car_lock_notice"
+    },
+    {
+      "id": "gear_shift_reminder_switch",
+      "label": "控制换挡提示音功能的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制换挡提示音功能的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "gear_shift_reminder_switch"
+    },
+    {
+      "id": "ring_tone_switch",
+      "label": "控制<来电提示音>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<来电提示音>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "ring_tone_switch"
+    },
+    {
+      "id": "incoming_call_read_notice",
+      "label": "控制<来电语音播报>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<来电语音播报>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "incoming_call_read_notice"
+    },
+    {
+      "id": "alarm_sound_switch",
+      "label": "控制报警音(警示音)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制报警音(警示音)的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "alarm_sound_switch"
+    },
+    {
+      "id": "seatbelt_warning_switch",
+      "label": "后座安全带未系告警音的开关,开关打开时,后排乘客未系安全带会发出告警音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "后座安全带未系告警音的开关,开关打开时,后排乘客未系安全带会发出告警音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "seatbelt_warning_switch"
+    },
+    {
+      "id": "volume_control",
+      "label": "调节各种音量大小（不能控制开关）,volumeType可选值为[报警音,音乐,媒体,导航,通话,闹钟,麦克风,来电提示音,伴奏,混响,人声,语音交互]。报警音别名[警示音]；导航音量是导航过程中的所有播报内容的音量包括路线/路况播报音；语音交互音量也就是语音助手(你就是语音助手)的音量",
+      "description": "调节各种音量大小（不能控制开关）,volumeType可选值为[报警音,音乐,媒体,导航,通话,闹钟,麦克风,来电提示音,伴奏,混响,人声,语音交互]。报警音别名[警示音]；导航音量是导航过程中的所有播报内容的音量包括路线/路况播报音；语音交互音量也就是语音助手(你就是语音助手)的音量",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "volume_control"
+    },
+    {
+      "id": "volume_mute",
+      "label": "静音",
+      "description": "静音",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "volume_mute"
+    },
+    {
+      "id": "volume_unmute",
+      "label": "取消静音",
+      "description": "取消静音",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "volume_unmute"
+    },
+    {
+      "id": "microphone_switch",
+      "label": "控制<车内麦克风>开关。",
+      "description": "控制<车内麦克风>开关。",
+      "toolset_id": "toolset_6be491b76b",
+      "executor_id": "microphone_switch"
+    },
+    {
+      "id": "wheel_switch",
+      "label": "控制方向盘开关，展开或收起；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制方向盘开关，展开或收起；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_switch"
+    },
+    {
+      "id": "wheel_warming_switch",
+      "label": "控制方向盘加热模式的开关，或者方向盘加热页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制方向盘加热模式的开关，或者方向盘加热页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_warming_switch"
+    },
+    {
+      "id": "wheel_warming_gear",
+      "label": "调节方向盘加热强度",
+      "description": "调节方向盘加热强度",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_warming_gear"
+    },
+    {
+      "id": "wheel_vertical_position",
+      "label": "调节方向盘的高度位置,即方向盘在垂直方向上的位置调节",
+      "description": "调节方向盘的高度位置,即方向盘在垂直方向上的位置调节",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_vertical_position"
+    },
+    {
+      "id": "wheel_horizontal_position",
+      "label": "调节方向盘的水平位置,即方向盘在左右,前后三种方向上的位置调节;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用;方向盘往前调会将方向盘远离驾驶员",
+      "description": "调节方向盘的水平位置,即方向盘在左右,前后三种方向上的位置调节;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用;方向盘往前调会将方向盘远离驾驶员",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_horizontal_position"
+    },
+    {
+      "id": "wheel_memory",
+      "label": "将方向盘位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[remember,recover],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "description": "将方向盘位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[remember,recover],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "wheel_memory"
+    },
+    {
+      "id": "steeringWheelButton_mode",
+      "label": "控制方向盘星号键工作模式,mode可选值为[长按,短按]",
+      "description": "控制方向盘星号键工作模式,mode可选值为[长按,短按]",
+      "toolset_id": "toolset_ffa6996b36",
+      "executor_id": "steeringWheelButton_mode"
+    },
+    {
+      "id": "spoiler_switch",
+      "label": "控制车辆电动尾翼的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆电动尾翼的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_44c8b4e893",
+      "executor_id": "spoiler_switch"
+    },
+    {
+      "id": "spoiler_mode",
+      "label": "控制车辆电动尾翼指定模式的开关,模式mode可选值为[运动,跟随车速]",
+      "description": "控制车辆电动尾翼指定模式的开关,模式mode可选值为[运动,跟随车速]",
+      "toolset_id": "toolset_44c8b4e893",
+      "executor_id": "spoiler_mode"
+    },
+    {
+      "id": "wiper_switch",
+      "label": "控制雨刮器开关,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "控制雨刮器开关,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_switch"
+    },
+    {
+      "id": "wiper_speed",
+      "label": "调节雨刮器的摆动速度,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "调节雨刮器的摆动速度,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_speed"
+    },
+    {
+      "id": "wiper_sensitivity",
+      "label": "调节雨刮器的自动模式下的感应灵敏度,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "调节雨刮器的自动模式下的感应灵敏度,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_sensitivity"
+    },
+    {
+      "id": "wiper_auto_mode",
+      "label": "控制雨刮器自动模式的开关,雨刮自动模式是指监测车窗是否有水或异物,自动开启或关闭雨刮器,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "控制雨刮器自动模式的开关,雨刮自动模式是指监测车窗是否有水或异物,自动开启或关闭雨刮器,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_auto_mode"
+    },
+    {
+      "id": "wiper_intermittent_mode",
+      "label": "控制雨刮器间歇模式的开关,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "控制雨刮器间歇模式的开关,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_intermittent_mode"
+    },
+    {
+      "id": "wiper_wash_switch",
+      "label": "控制车窗/雨刮洗涤器开关,洗涤器可以喷出玻璃水清洁雨刮及玻璃,position可选值为[front,back,all]选择控制的雨刮位置",
+      "description": "控制车窗/雨刮洗涤器开关,洗涤器可以喷出玻璃水清洁雨刮及玻璃,position可选值为[front,back,all]选择控制的雨刮位置",
+      "toolset_id": "toolset_3925413817",
+      "executor_id": "wiper_wash_switch"
+    },
+    {
+      "id": "intimate_seat_switch",
+      "label": "亲密双人位模式（简称贴贴模式/座椅邻靠模式）开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "亲密双人位模式（简称贴贴模式/座椅邻靠模式）开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "intimate_seat_switch"
+    },
+    {
+      "id": "four_seat_mode_switch",
+      "label": "控制大四座模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制大四座模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "four_seat_mode_switch"
+    },
+    {
+      "id": "seat_heater_switch",
+      "label": "控制座椅加热的开关或页面开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "控制座椅加热的开关或页面开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_heater_switch"
+    },
+    {
+      "id": "seat_heater_gear",
+      "label": "调节座椅加热强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "调节座椅加热强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_heater_gear"
+    },
+    {
+      "id": "seat_heater_sync",
+      "label": "座椅加热同步开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "座椅加热同步开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_heater_sync"
+    },
+    {
+      "id": "seat_ventilation_gear",
+      "label": "调节座椅通风强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "调节座椅通风强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_ventilation_gear"
+    },
+    {
+      "id": "seat_safe_mode_switch",
+      "label": "控制座椅安全模式的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "控制座椅安全模式的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_safe_mode_switch"
+    },
+    {
+      "id": "seat_ventilation_switch",
+      "label": "控制座椅通风的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "控制座椅通风的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_ventilation_switch"
+    },
+    {
+      "id": "seat_ventilation_sync",
+      "label": "座椅通风同步开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "座椅通风同步开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_ventilation_sync"
+    },
+    {
+      "id": "seat_massage_switch",
+      "label": "控制座椅按摩的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "控制座椅按摩的开关;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_massage_switch"
+    },
+    {
+      "id": "seat_massage_gear",
+      "label": "控制座椅按摩强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "控制座椅按摩强度;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_massage_gear"
+    },
+    {
+      "id": "seat_massage_mode",
+      "label": "设置座椅按摩模式(部位,不可调节工作强度),mode可选值为[波浪,猫步,蝶形,蛇形,伸展,滚动,舒缓,脉冲,推拿,敲击,热石理疗,腿部,颈部,肩部,腰部,上背部,全背部,下背部,臀部(坐部),腰背,腰臀,肩颈,全身,随机];座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "设置座椅按摩模式(部位,不可调节工作强度),mode可选值为[波浪,猫步,蝶形,蛇形,伸展,滚动,舒缓,脉冲,推拿,敲击,热石理疗,腿部,颈部,肩部,腰部,上背部,全背部,下背部,臀部(坐部),腰背,腰臀,肩颈,全身,随机];座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_massage_mode"
+    },
+    {
+      "id": "seat_vertical_position",
+      "label": "调节座椅或座椅部件的高度位置,即在垂直方向上的位置调节;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未特别指定座椅类型时无需传入此参数;",
+      "description": "调节座椅或座椅部件的高度位置,即在垂直方向上的位置调节;座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未特别指定座椅类型时无需传入此参数;",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_vertical_position"
+    },
+    {
+      "id": "seat_horizontal_position",
+      "label": "调节座椅或座椅部件的水平位置,即在左右,前后两种方向上的水平位置调节,direction可选值为[left,right,front,back];座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未特别指定座椅类型时无需传入此参数;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用；向后调可以增大乘客乘坐空间，向前调可以减小乘客乘坐空间。",
+      "description": "调节座椅或座椅部件的水平位置,即在左右,前后两种方向上的水平位置调节,direction可选值为[left,right,front,back];座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未特别指定座椅类型时无需传入此参数;若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用；向后调可以增大乘客乘坐空间，向前调可以减小乘客乘坐空间。",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_horizontal_position"
+    },
+    {
+      "id": "seat_angle",
+      "label": "调节座椅或座椅部件的角度位置，座椅靠背角度往后越大越接近于躺平/躺下/放倒状态；座椅靠背角度往前越小越接近于直立状态；座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节座椅或座椅部件的角度位置，座椅靠背角度往后越大越接近于躺平/躺下/放倒状态；座椅靠背角度往前越小越接近于直立状态；座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_angle"
+    },
+    {
+      "id": "seat_length",
+      "label": "调节座椅或座椅部件的长度，座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节座椅或座椅部件的长度，座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_length"
+    },
+    {
+      "id": "seat_switch",
+      "label": "展开,折叠(关闭)或暂停座椅,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未提及座椅类型时无需传入此参数",
+      "description": "展开,折叠(关闭)或暂停座椅,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],当未提及座椅类型时无需传入此参数",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_switch"
+    },
+    {
+      "id": "seat_greet_guest_switch",
+      "label": "座椅迎宾开关,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "座椅迎宾开关,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_greet_guest_switch"
+    },
+    {
+      "id": "seat_memory",
+      "label": "将座椅位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[remember,recover],座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "description": "将座椅位置姿态进行记忆或恢复到已经记忆的状态,action可选值为[remember,recover],座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅],index用来指定位置姿态在记忆系统里保存的序号(如1/2/3等)",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_memory"
+    },
+    {
+      "id": "seat_recover_default",
+      "label": "将座椅或座椅部件的位置姿态恢复到默认位置,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "将座椅或座椅部件的位置姿态恢复到默认位置,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_recover_default"
+    },
+    {
+      "id": "seat_auto_memory_switch",
+      "label": "座椅姿态自动记忆开关,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "座椅姿态自动记忆开关,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_auto_memory_switch"
+    },
+    {
+      "id": "seat_memory_clear",
+      "label": "清除座椅记忆，座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "清除座椅记忆，座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_memory_clear"
+    },
+    {
+      "id": "seat_childlock_switch",
+      "label": "座椅儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "description": "座椅儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock,座椅类型seatType可选值为[零重力座椅,女王座椅,舒享座椅]",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_childlock_switch"
+    },
+    {
+      "id": "seat_zero_gravity_mode",
+      "label": "控制座椅进入零重力模式,零重力模式是指通过座椅模拟失重状态来减轻身体压力,提升舒适度.",
+      "description": "控制座椅进入零重力模式,零重力模式是指通过座椅模拟失重状态来减轻身体压力,提升舒适度.",
+      "toolset_id": "toolset_88c48ae75b",
+      "executor_id": "seat_zero_gravity_mode"
+    },
+    {
+      "id": "island_vertical_position",
+      "label": "调节\"移动中岛\"的高度位置,即在垂直方向上进行位置调节",
+      "description": "调节\"移动中岛\"的高度位置,即在垂直方向上进行位置调节",
+      "toolset_id": "toolset_662cb31926",
+      "executor_id": "island_vertical_position"
+    },
+    {
+      "id": "island_horizontal_position",
+      "label": "调节“移动中岛”的水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节“移动中岛”的水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_662cb31926",
+      "executor_id": "island_horizontal_position"
+    },
+    {
+      "id": "island_mode",
+      "label": "\"移动中岛\"的模式设置,mode可选值为[礼让前排,礼让后排,备用位置一,备用位置二]",
+      "description": "\"移动中岛\"的模式设置,mode可选值为[礼让前排,礼让后排,备用位置一,备用位置二]",
+      "toolset_id": "toolset_662cb31926",
+      "executor_id": "island_mode"
+    },
+    {
+      "id": "autofindcar_switch",
+      "label": "控制自动寻车/智慧寻车功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制自动寻车/智慧寻车功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_91f49f9b8b",
+      "executor_id": "autofindcar_switch"
+    },
+    {
+      "id": "findcar_mode",
+      "label": "控制<寻车方式>的模式开关，寻车方式mode可选值为[仅闪灯,闪灯且鸣笛]",
+      "description": "控制<寻车方式>的模式开关，寻车方式mode可选值为[仅闪灯,闪灯且鸣笛]",
+      "toolset_id": "toolset_91f49f9b8b",
+      "executor_id": "findcar_mode"
+    },
+    {
+      "id": "car_crabwalk_mode",
+      "label": "控制车辆蟹行功能的开关,蟹行功能是指车辆进入横移模式方便用户侧向停车；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆蟹行功能的开关,蟹行功能是指车辆进入横移模式方便用户侧向停车；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_e51bd167c5",
+      "executor_id": "car_crabwalk_mode"
+    },
+    {
+      "id": "car_motor_mode",
+      "label": "控制切换车辆的驱动模式,mode可选值为[经济,标准,运动]",
+      "description": "控制切换车辆的驱动模式,mode可选值为[经济,标准,运动]",
+      "toolset_id": "toolset_e7c3f80d43",
+      "executor_id": "car_motor_mode"
+    },
+    {
+      "id": "car_comfortable_braking_mode",
+      "label": "控制车辆舒适制动功能的开关,舒适制动是指刹停车辆时智能主动调节刹车力矩,解决刹停车辆\"点头\"带来的突兀感和晕车感；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆舒适制动功能的开关,舒适制动是指刹停车辆时智能主动调节刹车力矩,解决刹停车辆\"点头\"带来的突兀感和晕车感；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_comfortable_braking_mode"
+    },
+    {
+      "id": "car_autoHold_mode",
+      "label": "控制车辆自动驻车功能的开关,自动驻车是一种自动刹车的功能,能够在车辆短暂停驶时(如等红灯或坡道停车)自动保持刹车状态,无需驾驶者长时间踩住刹车踏板；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆自动驻车功能的开关,自动驻车是一种自动刹车的功能,能够在车辆短暂停驶时(如等红灯或坡道停车)自动保持刹车状态,无需驾驶者长时间踩住刹车踏板；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_autoHold_mode"
+    },
+    {
+      "id": "car_sport_mode",
+      "label": "控制车辆驾驶模式运动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆驾驶模式运动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_sport_mode"
+    },
+    {
+      "id": "car_comfortable_mode",
+      "label": "控制车辆舒适驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆舒适驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_comfortable_mode"
+    },
+    {
+      "id": "car_normal_mode",
+      "label": "控制车辆普通驾驶模式的开关,普通模式是指车辆各驾驶参数恢复到均衡状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆普通驾驶模式的开关,普通模式是指车辆各驾驶参数恢复到均衡状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_normal_mode"
+    },
+    {
+      "id": "car_trailer_mode",
+      "label": "控制车辆拖车模式的开关,拖车模式是指车辆本身被别人拖走时，为了保护变速箱和电控系统而进入的一种特殊状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆拖车模式的开关,拖车模式是指车辆本身被别人拖走时，为了保护变速箱和电控系统而进入的一种特殊状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_trailer_mode"
+    },
+    {
+      "id": "hill_descent_mode",
+      "label": "控制车辆陡坡缓降模式的开关；开启后，下坡时无需刹车仍可平缓通行。未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆陡坡缓降模式的开关；开启后，下坡时无需刹车仍可平缓通行。未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "hill_descent_mode"
+    },
+    {
+      "id": "car_onePedal_mode",
+      "label": "控制车辆单踏板模式的开关,单踏板模式指的是驾驶者可以通过一个加速踏板控制车辆的加速和减速,踩下加速踏板即加速,抬起加速踏板则是刹车；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆单踏板模式的开关,单踏板模式指的是驾驶者可以通过一个加速踏板控制车辆的加速和减速,踩下加速踏板即加速,抬起加速踏板则是刹车；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_onePedal_mode"
+    },
+    {
+      "id": "autoHold_mode",
+      "label": "控制车辆自动驻车功能的工作模式,mode可选值为[深踩触发,自动激活]",
+      "description": "控制车辆自动驻车功能的工作模式,mode可选值为[深踩触发,自动激活]",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "autoHold_mode"
+    },
+    {
+      "id": "car_roadAssist_mode",
+      "label": "控制车辆路面辅助模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆路面辅助模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_roadAssist_mode"
+    },
+    {
+      "id": "car_curveAssist_switch",
+      "label": "控制车辆弯道辅助模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆弯道辅助模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_curveAssist_switch"
+    },
+    {
+      "id": "car_curveAssist_mode",
+      "label": "控制车辆弯道辅助功能的工作模式,工作模式mode可选值为[激进,智能,稳健]",
+      "description": "控制车辆弯道辅助功能的工作模式,工作模式mode可选值为[激进,智能,稳健]",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_curveAssist_mode"
+    },
+    {
+      "id": "car_wetRoad_mode",
+      "label": "控制车辆湿滑路面场景辅助模式的开关,湿滑路面场景辅助模式指的是一种专为应对雨天低摩擦路况而设计的驾驶模式,旨在提高行驶的安全性和稳定性；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆湿滑路面场景辅助模式的开关,湿滑路面场景辅助模式指的是一种专为应对雨天低摩擦路况而设计的驾驶模式,旨在提高行驶的安全性和稳定性；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_wetRoad_mode"
+    },
+    {
+      "id": "car_snowRoad_mode",
+      "label": "控制车辆雪天路面场景辅助模式的开关,雪天路面场景辅助模式指的是一种专为应对雪天低摩擦路况而设计的驾驶模式,旨在提高行驶的安全性和稳定性；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆雪天路面场景辅助模式的开关,雪天路面场景辅助模式指的是一种专为应对雪天低摩擦路况而设计的驾驶模式,旨在提高行驶的安全性和稳定性；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_snowRoad_mode"
+    },
+    {
+      "id": "car_offRadEscape_mode",
+      "label": "控制车辆越野/越野脱困模式的开关,越野脱困模式指的是一种专为应对当车辆陷入泥地,沙地,雪地等状况,其可通过特殊模式提高牵引力与驱动力；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆越野/越野脱困模式的开关,越野脱困模式指的是一种专为应对当车辆陷入泥地,沙地,雪地等状况,其可通过特殊模式提高牵引力与驱动力；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_offRadEscape_mode"
+    },
+    {
+      "id": "car_racing_mode",
+      "label": "控制车辆竞速模式的开关,竞速模式指的是将车辆各方面驾驶参数调整到适合竞速的状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆竞速模式的开关,竞速模式指的是将车辆各方面驾驶参数调整到适合竞速的状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_racing_mode"
+    },
+    {
+      "id": "car_sportPlus_mode",
+      "label": "控制车辆运动+模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆运动+模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_sportPlus_mode"
+    },
+    {
+      "id": "car_slowDownDrive_mode",
+      "label": "控制车辆<减速缓行>模式的开关,<减速缓行>:松开加速踏板后将快速减速并保持低速缓行，帮助更高效的能量回收；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆<减速缓行>模式的开关,<减速缓行>:松开加速踏板后将快速减速并保持低速缓行，帮助更高效的能量回收；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_slowDownDrive_mode"
+    },
+    {
+      "id": "car_assistPass_mode",
+      "label": "控制车辆辅助通过模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆辅助通过模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_assistPass_mode"
+    },
+    {
+      "id": "car_stabilitySystem_switch",
+      "label": "控制<车身稳定性系统>的开关，<车身稳定性系统>:简称ESP，监控行驶状态，辅助车身保持稳定；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<车身稳定性系统>的开关，<车身稳定性系统>:简称ESP，监控行驶状态，辅助车身保持稳定；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_stabilitySystem_switch"
+    },
+    {
+      "id": "car_motionSicknessRelief_mode",
+      "label": "控制车辆晕车舒缓模式的开关,晕车舒缓是指通过优化动力输出和底盘调校；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆晕车舒缓模式的开关,晕车舒缓是指通过优化动力输出和底盘调校；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_motionSicknessRelief_mode"
+    },
+    {
+      "id": "car_energySaving_mode",
+      "label": "控制车辆整车的节能驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆整车的节能驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_energySaving_mode"
+    },
+    {
+      "id": "car_custom_mode",
+      "label": "控制车辆自定义驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆自定义驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_custom_mode"
+    },
+    {
+      "id": "car_autoAdjust_mode",
+      "label": "控制车辆自适应驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆自适应驾驶模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_autoAdjust_mode"
+    },
+    {
+      "id": "car_auto_mode",
+      "label": "控制车辆的自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆的自动模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_auto_mode"
+    },
+    {
+      "id": "car_towing_mode",
+      "label": "控制车辆拖挂模式的开关,拖挂模式指的是车辆拖挂摩托艇,冲锋舟等物体；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆拖挂模式的开关,拖挂模式指的是车辆拖挂摩托艇,冲锋舟等物体；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "car_towing_mode"
+    },
+    {
+      "id": "electric_park_mode",
+      "label": "控制车辆电子手刹/电子驻车的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆电子手刹/电子驻车的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "electric_park_mode"
+    },
+    {
+      "id": "default_energy_saving_mode",
+      "label": "控制车辆默认节能模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆默认节能模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "default_energy_saving_mode"
+    },
+    {
+      "id": "fuel_priority_mode",
+      "label": "控制车辆燃油优先模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆燃油优先模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "fuel_priority_mode"
+    },
+    {
+      "id": "ev_priority_mode",
+      "label": "控制车辆纯电优先（又称纯电增强模式）模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆纯电优先（又称纯电增强模式）模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "ev_priority_mode"
+    },
+    {
+      "id": "smart_range_extended_mode",
+      "label": "控制车辆智能增程模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆智能增程模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "smart_range_extended_mode"
+    },
+    {
+      "id": "force_ev_mode",
+      "label": "控制车辆强制纯电模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆强制纯电模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "force_ev_mode"
+    },
+    {
+      "id": "hybrid_mode",
+      "label": "控制车辆油电混合模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆油电混合模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "hybrid_mode"
+    },
+    {
+      "id": "force_charging_mode",
+      "label": "控制车辆强制发电模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆强制发电模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_843f43b31c",
+      "executor_id": "force_charging_mode"
+    },
+    {
+      "id": "car_accelerate_mode",
+      "label": "控制车辆各种加速模式的开关,加速模式mode的可选值为[柔和,标准,强劲,弹射,快,运动,经济]",
+      "description": "控制车辆各种加速模式的开关,加速模式mode的可选值为[柔和,标准,强劲,弹射,快,运动,经济]",
+      "toolset_id": "toolset_0b571df24d",
+      "executor_id": "car_accelerate_mode"
+    },
+    {
+      "id": "car_steering_mode",
+      "label": "控制车辆各种转向模式的开关,转向模式mode的可选值为[柔和,舒适,标准,运动]",
+      "description": "控制车辆各种转向模式的开关,转向模式mode的可选值为[柔和,舒适,标准,运动]",
+      "toolset_id": "toolset_9774307764",
+      "executor_id": "car_steering_mode"
+    },
+    {
+      "id": "extreme_steering_switch",
+      "label": "控制<极致转向>开关；<极致转向>:开启后车辆调头可减少转弯半径。未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<极致转向>开关；<极致转向>:开启后车辆调头可减少转弯半径。未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_9774307764",
+      "executor_id": "extreme_steering_switch"
+    },
+    {
+      "id": "agile_steering_switch",
+      "label": "控制敏捷转向开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制敏捷转向开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_9774307764",
+      "executor_id": "agile_steering_switch"
+    },
+    {
+      "id": "repair_switch",
+      "label": "控制维修模式的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制维修模式的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_b60d1c16d8",
+      "executor_id": "repair_switch"
+    },
+    {
+      "id": "wiper_repair_switch",
+      "label": "控制雨刮维修模式的开关,position可选值为[front,back,all]",
+      "description": "控制雨刮维修模式的开关,position可选值为[front,back,all]",
+      "toolset_id": "toolset_b60d1c16d8",
+      "executor_id": "wiper_repair_switch"
+    },
+    {
+      "id": "suspension_repair_switch",
+      "label": "控制悬架维修模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制悬架维修模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_b60d1c16d8",
+      "executor_id": "suspension_repair_switch"
+    },
+    {
+      "id": "cut_high_voltage_repair_switch",
+      "label": "控制断高压维修模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制断高压维修模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_b60d1c16d8",
+      "executor_id": "cut_high_voltage_repair_switch"
+    },
+    {
+      "id": "tire_service_switch",
+      "label": "控制轮胎维修模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制轮胎维修模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_b60d1c16d8",
+      "executor_id": "tire_service_switch"
+    },
+    {
+      "id": "wind_proof_mode",
+      "label": "控制车辆防风模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆防风模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_0c031087f9",
+      "executor_id": "wind_proof_mode"
+    },
+    {
+      "id": "adas_switch",
+      "label": "控制adas模式的开关,adas模式是指辅助驾驶功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制adas模式的开关,adas模式是指辅助驾驶功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "adas_switch"
+    },
+    {
+      "id": "ica_switch",
+      "label": "控制ica模式的开关,ica模式是指车道巡航辅助功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制ica模式的开关,ica模式是指车道巡航辅助功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "ica_switch"
+    },
+    {
+      "id": "acc_switch",
+      "label": "控制acc模式的开关,acc模式是指自适应巡航功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制acc模式的开关,acc模式是指自适应巡航功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "acc_switch"
+    },
+    {
+      "id": "dbaw_switch",
+      "label": "控制dbaw模式的开关,dbaw模式是指驾驶盲区预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制dbaw模式的开关,dbaw模式是指驾驶盲区预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "dbaw_switch"
+    },
+    {
+      "id": "fcarw_switch",
+      "label": "控制fcarw模式的开关,fcarw模式是指前防撞雷达预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制fcarw模式的开关,fcarw模式是指前防撞雷达预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "fcarw_switch"
+    },
+    {
+      "id": "dow_switch",
+      "label": "控制dow模式的开关,dow模式是指开门预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制dow模式的开关,dow模式是指开门预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "dow_switch"
+    },
+    {
+      "id": "fcw_switch",
+      "label": "控制fcw模式的开关,fcw模式是指碰撞预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制fcw模式的开关,fcw模式是指碰撞预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "fcw_switch"
+    },
+    {
+      "id": "aeb_switch",
+      "label": "控制aeb模式的开关,aeb模式是指自动紧急刹车功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制aeb模式的开关,aeb模式是指自动紧急刹车功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "aeb_switch"
+    },
+    {
+      "id": "smart_turn_switch",
+      "label": "控制智能辅助调头开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制智能辅助调头开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "smart_turn_switch"
+    },
+    {
+      "id": "ldw_switch",
+      "label": "控制ldw模式的开关,ldw模式是指车道偏离预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制ldw模式的开关,ldw模式是指车道偏离预警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "ldw_switch"
+    },
+    {
+      "id": "sla_switch",
+      "label": "控制sla模式的开关,sla模式是指限速报警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制sla模式的开关,sla模式是指限速报警功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "sla_switch"
+    },
+    {
+      "id": "apa_switch",
+      "label": "控制apa模式的开关,apa模式是指辅助泊车功能,即泊入车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制apa模式的开关,apa模式是指辅助泊车功能,即泊入车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "apa_switch"
+    },
+    {
+      "id": "outpouring_switch",
+      "label": "控制自动泊出模式的开关,自动泊出模式是指车辆自主泊出所在停车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制自动泊出模式的开关,自动泊出模式是指车辆自主泊出所在停车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "outpouring_switch"
+    },
+    {
+      "id": "avm_switch",
+      "label": "控制avm功能的开关,avm功能是指车辆周围的360环视影像；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制avm功能的开关,avm功能是指车辆周围的360环视影像；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "avm_switch"
+    },
+    {
+      "id": "avm_view_mode",
+      "label": "控制avm功能的显示模式的开关,显示模式mode可选值为[3D,2D].avm模式是指车辆周围的360环视影像",
+      "description": "控制avm功能的显示模式的开关,显示模式mode可选值为[3D,2D].avm模式是指车辆周围的360环视影像",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "avm_view_mode"
+    },
+    {
+      "id": "autopilot_switch",
+      "label": "控制自动驾驶(智能驾驶)模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制自动驾驶(智能驾驶)模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "autopilot_switch"
+    },
+    {
+      "id": "backTracking_switch",
+      "label": "控制倒车循迹功能的开关,倒车循迹是指倒车时在中控屏显示倒车的轨迹预测；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制倒车循迹功能的开关,倒车循迹是指倒车时在中控屏显示倒车的轨迹预测；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "backTracking_switch"
+    },
+    {
+      "id": "rpa_switch",
+      "label": "控制rpa功能的开关,rpa是指使用遥控的方式将车辆泊入车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制rpa功能的开关,rpa是指使用遥控的方式将车辆泊入车位；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "rpa_switch"
+    },
+    {
+      "id": "rpa_out_switch",
+      "label": "控制rpaOut功能的开关,rpaOut是指使用遥控的方式将车辆从车位泊出；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制rpaOut功能的开关,rpaOut是指使用遥控的方式将车辆从车位泊出；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "rpa_out_switch"
+    },
+    {
+      "id": "easy_steering_switch",
+      "label": "控制便捷转弯功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制便捷转弯功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_79f28942e8",
+      "executor_id": "easy_steering_switch"
+    },
+    {
+      "id": "suspension_hardness",
+      "label": "调节悬架硬度,软硬模式mode可选值为[常规,运动,舒适,软,较软,较硬,硬]",
+      "description": "调节悬架硬度,软硬模式mode可选值为[常规,运动,舒适,软,较软,较硬,硬]",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_hardness"
+    },
+    {
+      "id": "suspension_damping",
+      "label": "调节悬架阻尼系数,阻尼模式mode可选值为[软,中,硬]",
+      "description": "调节悬架阻尼系数,阻尼模式mode可选值为[软,中,硬]",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_damping"
+    },
+    {
+      "id": "suspension_stiffness",
+      "label": "调节悬架刚度,刚度模式mode可选值为[软,中,硬]",
+      "description": "调节悬架刚度,刚度模式mode可选值为[软,中,硬]",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_stiffness"
+    },
+    {
+      "id": "suspension_height_auto",
+      "label": "控制车身悬架高度自适应调节开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车身悬架高度自适应调节开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_height_auto"
+    },
+    {
+      "id": "suspension_height_followSpeed",
+      "label": "控制车身悬架高度“随车速调节”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车身悬架高度“随车速调节”功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_height_followSpeed"
+    },
+    {
+      "id": "suspension_height",
+      "label": "调节悬架高度",
+      "description": "调节悬架高度",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_height"
+    },
+    {
+      "id": "suspension_welcome_mode",
+      "label": "调节悬架迎宾模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "调节悬架迎宾模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "suspension_welcome_mode"
+    },
+    {
+      "id": "oneKey_leveling_switch",
+      "label": "控制一键调平的开关.<一键调平>:一键调节悬架高度/角度等使得车身与地面平行；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制一键调平的开关.<一键调平>:一键调节悬架高度/角度等使得车身与地面平行；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_25f4ae45dc",
+      "executor_id": "oneKey_leveling_switch"
+    },
+    {
+      "id": "brake_pedal_mode",
+      "label": "控制制动踏板的各种工作模式的开关,模式mode的可选值为[舒适,标准,灵敏,运动]",
+      "description": "控制制动踏板的各种工作模式的开关,模式mode的可选值为[舒适,标准,灵敏,运动]",
+      "toolset_id": "toolset_14c9dd70e2",
+      "executor_id": "brake_pedal_mode"
+    },
+    {
+      "id": "accelerator_sensitivity",
+      "label": "控制油门的灵敏度",
+      "description": "控制油门的灵敏度",
+      "toolset_id": "toolset_385d53182d",
+      "executor_id": "accelerator_sensitivity"
+    },
+    {
+      "id": "door_sill_step_switch",
+      "label": "控制迎宾踏板的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制迎宾踏板的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_470d4f95f5",
+      "executor_id": "door_sill_step_switch"
+    },
+    {
+      "id": "door_sill_step_mode",
+      "label": "控制迎宾踏板的各种工作模式的开关,模式mode的可选值为[保持关闭,自动开启,临时开启]",
+      "description": "控制迎宾踏板的各种工作模式的开关,模式mode的可选值为[保持关闭,自动开启,临时开启]",
+      "toolset_id": "toolset_470d4f95f5",
+      "executor_id": "door_sill_step_mode"
+    },
+    {
+      "id": "wind_proof_mode__8b10428433",
+      "label": "控制<车辆防风>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<车辆防风>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "wind_proof_mode"
+    },
+    {
+      "id": "whisper_mode",
+      "label": "控制<耳语模式>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<耳语模式>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "whisper_mode"
+    },
+    {
+      "id": "sing_all_the_way",
+      "label": "控制<一路唱享>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<一路唱享>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "sing_all_the_way"
+    },
+    {
+      "id": "sing_without_microphone",
+      "label": "控制<免麦K歌>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<免麦K歌>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "sing_without_microphone"
+    },
+    {
+      "id": "internal_circulation_linkage_window_lifting",
+      "label": "控制<内循环联动升窗>功能的开关。<内循环联动升窗>：车辆开启内循环模式时，系统自动将车窗升起(关闭车窗)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<内循环联动升窗>功能的开关。<内循环联动升窗>：车辆开启内循环模式时，系统自动将车窗升起(关闭车窗)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "internal_circulation_linkage_window_lifting"
+    },
+    {
+      "id": "smart_parking",
+      "label": "控制智慧停车功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制智慧停车功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "smart_parking"
+    },
+    {
+      "id": "ultra_mode",
+      "label": "控制极速模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制极速模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "ultra_mode"
+    },
+    {
+      "id": "volume_follow_speed",
+      "label": "控制音量随速功能开关,音量随速是指音量音量跟随车速变化而变化；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制音量随速功能开关,音量随速是指音量音量跟随车速变化而变化；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "volume_follow_speed"
+    },
+    {
+      "id": "volume_follow_speed_gear",
+      "label": "控制音量随速功能的档位强度",
+      "description": "控制音量随速功能的档位强度",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "volume_follow_speed_gear"
+    },
+    {
+      "id": "car_unlockWhenApproach",
+      "label": "控制近车自动解锁开关,近车自动解锁是指当检测到车主接近车辆时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制近车自动解锁开关,近车自动解锁是指当检测到车主接近车辆时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_unlockWhenApproach"
+    },
+    {
+      "id": "in_car_ventilation_switch",
+      "label": "控制上车通风的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制上车通风的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "in_car_ventilation_switch"
+    },
+    {
+      "id": "time_ventilation_switch",
+      "label": "控制定时通风的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制定时通风的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "time_ventilation_switch"
+    },
+    {
+      "id": "car_lockWhenLeave",
+      "label": "控制离车自动上锁/闭锁开关,离车自动上锁是指当检测到车主远离车辆时自动上锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制离车自动上锁/闭锁开关,离车自动上锁是指当检测到车主远离车辆时自动上锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_lockWhenLeave"
+    },
+    {
+      "id": "car_mainDriveUnlockProtection",
+      "label": "控制主驾解锁保护功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制主驾解锁保护功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_mainDriveUnlockProtection"
+    },
+    {
+      "id": "car_lockWhenDrive",
+      "label": "控制行车自动上锁/闭锁开关,行车自动上锁是指当检测到车辆开始行驶时自动上锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制行车自动上锁/闭锁开关,行车自动上锁是指当检测到车辆开始行驶时自动上锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_lockWhenDrive"
+    },
+    {
+      "id": "car_unlockWhenPark",
+      "label": "控制驻车自动解锁/开锁开关,驻车自动解锁是指当检测到车辆驻车时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制驻车自动解锁/开锁开关,驻车自动解锁是指当检测到车辆驻车时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_unlockWhenPark"
+    },
+    {
+      "id": "car_unlockWhenParkGear",
+      "label": "控制挂P档自动解锁/开锁开关,驻车自动解锁是指当检测到车辆档位切换到P档时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制挂P档自动解锁/开锁开关,驻车自动解锁是指当检测到车辆档位切换到P档时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_unlockWhenParkGear"
+    },
+    {
+      "id": "car_unlockWhenEngineOff",
+      "label": "控制熄火自动解锁/开锁开关,熄火自动解锁是指当检测到车辆熄火时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制熄火自动解锁/开锁开关,熄火自动解锁是指当检测到车辆熄火时自动解锁车辆；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_unlockWhenEngineOff"
+    },
+    {
+      "id": "reset_sub_mileage",
+      "label": "重置小计里程",
+      "description": "重置小计里程",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "reset_sub_mileage"
+    },
+    {
+      "id": "car_mainDriveDoorAutoMode",
+      "label": "控制主驾车门自动模式开关,主驾车门自动模式自动感应场景进行开合；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制主驾车门自动模式开关,主驾车门自动模式自动感应场景进行开合；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_mainDriveDoorAutoMode"
+    },
+    {
+      "id": "car_senseDistanceUnlock",
+      "label": "控制距离感应解闭锁模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制距离感应解闭锁模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_senseDistanceUnlock"
+    },
+    {
+      "id": "window_close_when_leave_and_lock_car",
+      "label": "控制车窗的离车上锁自动关窗模式开关,离车上锁自动关窗是指车主离车并上锁车辆后自动关闭所有车窗；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车窗的离车上锁自动关窗模式开关,离车上锁自动关窗是指车主离车并上锁车辆后自动关闭所有车窗；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "window_close_when_leave_and_lock_car"
+    },
+    {
+      "id": "window_close_when_rain",
+      "label": "控制车窗的雨天自动关窗模式开关,雨天自动关窗是指检测到下雨时自动关闭所有车窗；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车窗的雨天自动关窗模式开关,雨天自动关窗是指检测到下雨时自动关闭所有车窗；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "window_close_when_rain"
+    },
+    {
+      "id": "belt_pre_tightening",
+      "label": "控制安全带预收紧模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制安全带预收紧模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "belt_pre_tightening"
+    },
+    {
+      "id": "car_easyBoardAlight",
+      "label": "控制便捷上下车开关,便捷上下车又称舒适进出模式，开启后会在上下车时自动调节车身高度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制便捷上下车开关,便捷上下车又称舒适进出模式，开启后会在上下车时自动调节车身高度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_easyBoardAlight"
+    },
+    {
+      "id": "car_batteryReserve",
+      "label": "控制阈值保电功能开关,阈值保电(保电阈值)功能是指当车辆电量低于一定阈值时进入保电模式；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制阈值保电功能开关,阈值保电(保电阈值)功能是指当车辆电量低于一定阈值时进入保电模式；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_batteryReserve"
+    },
+    {
+      "id": "car_batteryReserve_threshold",
+      "label": "调节阈值保电功能的阈值",
+      "description": "调节阈值保电功能的阈值",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_batteryReserve_threshold"
+    },
+    {
+      "id": "meditation_switch",
+      "label": "冥想模式的开关",
+      "description": "冥想模式的开关",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "meditation_switch"
+    },
+    {
+      "id": "rest_switch",
+      "label": "小憩模式的开关",
+      "description": "小憩模式的开关",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "rest_switch"
+    },
+    {
+      "id": "rest_duration",
+      "label": "小憩模式的时长控制,value用来设定小憩模式的时长，value:time可选值为'不限时'或具体时长(如3小时);",
+      "description": "小憩模式的时长控制,value用来设定小憩模式的时长，value:time可选值为'不限时'或具体时长(如3小时);",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "rest_duration"
+    },
+    {
+      "id": "delay_rest_ring",
+      "label": "延迟闹钟,当闹钟响起,用户想延时xx分钟后再响铃;Value:time为延时时长",
+      "description": "延迟闹钟,当闹钟响起,用户想延时xx分钟后再响铃;Value:time为延时时长",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "delay_rest_ring"
+    },
+    {
+      "id": "guard_switch",
+      "label": "哨兵模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "哨兵模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "guard_switch"
+    },
+    {
+      "id": "pet_switch",
+      "label": "宠物模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "宠物模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "pet_switch"
+    },
+    {
+      "id": "accident_free_switch",
+      "label": "事故无忧模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "事故无忧模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "accident_free_switch"
+    },
+    {
+      "id": "baby_mode",
+      "label": "宝宝(带娃)模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "宝宝(带娃)模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "baby_mode"
+    },
+    {
+      "id": "lower_media_volume_when_navigating",
+      "label": "导航压低媒体音开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "导航压低媒体音开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "lower_media_volume_when_navigating"
+    },
+    {
+      "id": "lower_media_volume_when_reversing",
+      "label": "控制<倒车时压低媒体音>的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<倒车时压低媒体音>的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "lower_media_volume_when_reversing"
+    },
+    {
+      "id": "refreshing_switch",
+      "label": "提神醒脑模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "提神醒脑模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "refreshing_switch"
+    },
+    {
+      "id": "short_leave_switch",
+      "label": "控制短暂离车模式开关，即短暂离车时不下电的模式；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制短暂离车模式开关，即短暂离车时不下电的模式；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "short_leave_switch"
+    },
+    {
+      "id": "meeting_switch",
+      "label": "会议模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "会议模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "meeting_switch"
+    },
+    {
+      "id": "karaoke_switch",
+      "label": "嗨歌（Karaoke）模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "嗨歌（Karaoke）模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "karaoke_switch"
+    },
+    {
+      "id": "movie_mode",
+      "label": "观影模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "观影模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "movie_mode"
+    },
+    {
+      "id": "care_in_car_switch",
+      "label": "车内关怀模式开关，无动词时请跳转页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "车内关怀模式开关，无动词时请跳转页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "care_in_car_switch"
+    },
+    {
+      "id": "car_wash_mode",
+      "label": "常规/人工/手动洗车模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "常规/人工/手动洗车模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "car_wash_mode"
+    },
+    {
+      "id": "conveyor_wash_switch",
+      "label": "传送带洗车模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "传送带洗车模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "conveyor_wash_switch"
+    },
+    {
+      "id": "leave_vehicle_live_object_detection_switch",
+      "label": "控制离车活物遗留检测提醒的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制离车活物遗留检测提醒的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "leave_vehicle_live_object_detection_switch"
+    },
+    {
+      "id": "convenient_load_and_unload_switch",
+      "label": "控制便捷装卸的开关.<便捷装卸>:打开后备箱时自动快速调节车身高度到便捷装载,卸载货物的状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制便捷装卸的开关.<便捷装卸>:打开后备箱时自动快速调节车身高度到便捷装载,卸载货物的状态；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "convenient_load_and_unload_switch"
+    },
+    {
+      "id": "fireplace_mode",
+      "label": "壁炉模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "壁炉模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "fireplace_mode"
+    },
+    {
+      "id": "privacy_mode",
+      "label": "控制隐私模式开关，隐私模式mode可选值为[普通,车内,超级]三种隐私模式",
+      "description": "控制隐私模式开关，隐私模式mode可选值为[普通,车内,超级]三种隐私模式",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "privacy_mode"
+    },
+    {
+      "id": "sound_privacy",
+      "label": "控制<隐私声盾>功能开关。<隐私声盾>：智能屏蔽后排声音，使得前排无法听到后排声音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<隐私声盾>功能开关。<隐私声盾>：智能屏蔽后排声音，使得前排无法听到后排声音；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "sound_privacy"
+    },
+    {
+      "id": "camping_mode",
+      "label": "露营模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "露营模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "camping_mode"
+    },
+    {
+      "id": "lower_vol_when_door_open_switch",
+      "label": "控制开门降音开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制开门降音开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "lower_vol_when_door_open_switch"
+    },
+    {
+      "id": "cabin_sleep_switch",
+      "label": "车内睡眠模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "车内睡眠模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "cabin_sleep_switch"
+    },
+    {
+      "id": "external_sound_switch",
+      "label": "控制车外音响开关,车外音响是指将车辆多媒体音频输出通道切换到车外音箱上进行外放；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车外音响开关,车外音响是指将车辆多媒体音频输出通道切换到车外音箱上进行外放；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "external_sound_switch"
+    },
+    {
+      "id": "external_ventilation_switch",
+      "label": "对外送风模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "对外送风模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "external_ventilation_switch"
+    },
+    {
+      "id": "forest_bathing_switch",
+      "label": "沐光森林模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "沐光森林模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "forest_bathing_switch"
+    },
+    {
+      "id": "waiting_mode",
+      "label": "等人模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "等人模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "waiting_mode"
+    },
+    {
+      "id": "bed_mode",
+      "label": "控制前舱/后舱大床模式的开关,position可选值为[front,back]",
+      "description": "控制前舱/后舱大床模式的开关,position可选值为[front,back]",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "bed_mode"
+    },
+    {
+      "id": "constant_temp_cabin_switch",
+      "label": "恒温座舱模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "恒温座舱模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "constant_temp_cabin_switch"
+    },
+    {
+      "id": "climate_hold_after_exit",
+      "label": "控制离车温度保持模式（别名温度保持）开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制离车温度保持模式（别名温度保持）开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "climate_hold_after_exit"
+    },
+    {
+      "id": "gesture_recognition_switch",
+      "label": "手势识别开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "手势识别开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "gesture_recognition_switch"
+    },
+    {
+      "id": "fatigue_monitoring_switch",
+      "label": "疲劳监测开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "疲劳监测开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "fatigue_monitoring_switch"
+    },
+    {
+      "id": "distraction_monitoring_switch",
+      "label": "分神监测开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "分神监测开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "distraction_monitoring_switch"
+    },
+    {
+      "id": "power_saving_switch",
+      "label": "省电/节能模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "省电/节能模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "power_saving_switch"
+    },
+    {
+      "id": "ultra_power_saving_switch",
+      "label": "超级省电/极致节能模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "超级省电/极致节能模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "ultra_power_saving_switch"
+    },
+    {
+      "id": "zen_calm_mode",
+      "label": "禅静模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "禅静模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "zen_calm_mode"
+    },
+    {
+      "id": "tailGas_monitoring_switch",
+      "label": "尾气监测模式开关,尾气检测又称燃油监测；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "尾气监测模式开关,尾气检测又称燃油监测；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "tailGas_monitoring_switch"
+    },
+    {
+      "id": "jack_switch",
+      "label": "千斤顶模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "千斤顶模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "jack_switch"
+    },
+    {
+      "id": "outing_switch",
+      "label": "郊游模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "郊游模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "outing_switch"
+    },
+    {
+      "id": "window_luminance_lock_car_auto_adjust_switch",
+      "label": "控制车窗亮度锁车自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车窗亮度锁车自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "window_luminance_lock_car_auto_adjust_switch"
+    },
+    {
+      "id": "window_transmittance_lock_car_auto_adjust_switch",
+      "label": "控制车窗透光度锁车自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车窗透光度锁车自动调节功能开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "window_transmittance_lock_car_auto_adjust_switch"
+    },
+    {
+      "id": "locking_with_vehicle_speed_switch",
+      "label": "控制随车速上锁的开关,指车速高于某个阈值时车辆自动上锁；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制随车速上锁的开关,指车速高于某个阈值时车辆自动上锁；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "locking_with_vehicle_speed_switch"
+    },
+    {
+      "id": "feed_back_to_voice_assistant",
+      "label": "反馈问题,或者进行语音提单",
+      "description": "反馈问题,或者进行语音提单",
+      "toolset_id": "toolset_8b10428433",
+      "executor_id": "feed_back_to_voice_assistant"
+    },
+    {
+      "id": "sound_effect_mode",
+      "label": "设置音效的模式,mode可选值为[自动,手动,智能,影院,空谷幽涧,纯臻人声,奢享剧院,尊享悦耳,时空旅行,ktv,浴室,录音棚,自定义,经典,流行,柔和,爵士,摇滚,传统,澎湃,默认,超重低音,自然原声]",
+      "description": "设置音效的模式,mode可选值为[自动,手动,智能,影院,空谷幽涧,纯臻人声,奢享剧院,尊享悦耳,时空旅行,ktv,浴室,录音棚,自定义,经典,流行,柔和,爵士,摇滚,传统,澎湃,默认,超重低音,自然原声]",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "sound_effect_mode"
+    },
+    {
+      "id": "next_sound_effect",
+      "label": "切换下一个音效",
+      "description": "切换下一个音效",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "next_sound_effect"
+    },
+    {
+      "id": "previous_sound_effect",
+      "label": "切换上一个音效",
+      "description": "切换上一个音效",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "previous_sound_effect"
+    },
+    {
+      "id": "random_sound_effect",
+      "label": "随机切换音效",
+      "description": "随机切换音效",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "random_sound_effect"
+    },
+    {
+      "id": "surround_sound_switch",
+      "label": "车载音响环绕音开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "车载音响环绕音开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "surround_sound_switch"
+    },
+    {
+      "id": "surround_sound_mode",
+      "label": "控制车载环绕音的音效模式,mode可选值为[柔和,动感,原声,音乐厅,影院,沉浸环绕]",
+      "description": "控制车载环绕音的音效模式,mode可选值为[柔和,动感,原声,音乐厅,影院,沉浸环绕]",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "surround_sound_mode"
+    },
+    {
+      "id": "karaoke_sound_mode",
+      "label": "控制k歌的音效模式,mode可选值为[音乐节,录音棚,纯臻人声]",
+      "description": "控制k歌的音效模式,mode可选值为[音乐节,录音棚,纯臻人声]",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "karaoke_sound_mode"
+    },
+    {
+      "id": "engine_effect_switch",
+      "label": "控制声浪模拟的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制声浪模拟的总开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "engine_effect_switch"
+    },
+    {
+      "id": "engine_effect_mode",
+      "label": "控制声浪模拟的工作模式,工作模式mode可选值为[超跑,量子,无尽,燃擎动力,空谷幽涧]",
+      "description": "控制声浪模拟的工作模式,工作模式mode可选值为[超跑,量子,无尽,燃擎动力,空谷幽涧]",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "engine_effect_mode"
+    },
+    {
+      "id": "sound_field_mode",
+      "label": "音场/声场模式调节,mode可选值为[主驾,副驾,前排,全车,智能,手动,立体声,自定义]",
+      "description": "音场/声场模式调节,mode可选值为[主驾,副驾,前排,全车,智能,手动,立体声,自定义]",
+      "toolset_id": "toolset_505e64c2a0",
+      "executor_id": "sound_field_mode"
+    },
+    {
+      "id": "curtain_switch",
+      "label": "控制投影幕布（简称幕布）的开关,(车辆在二排搭在了整套投影设备,包含投影幕布和投影光机两个组件)幕布有两个状态,关闭态会卷起收纳于车辆顶部;开启态会展开垂直悬挂于二排前面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制投影幕布（简称幕布）的开关,(车辆在二排搭在了整套投影设备,包含投影幕布和投影光机两个组件)幕布有两个状态,关闭态会卷起收纳于车辆顶部;开启态会展开垂直悬挂于二排前面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "curtain_switch"
+    },
+    {
+      "id": "curtain_mode",
+      "label": "控制投影幕布（简称幕布）的工作模式，工作模式mode可选值为[悬停,屏风]",
+      "description": "控制投影幕布（简称幕布）的工作模式，工作模式mode可选值为[悬停,屏风]",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "curtain_mode"
+    },
+    {
+      "id": "projector_switch",
+      "label": "控制投影光机的开关,(车辆在二排搭在了整套投影设备,包含投影幕布和投影光机两个组件)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制投影光机的开关,(车辆在二排搭在了整套投影设备,包含投影幕布和投影光机两个组件)；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "projector_switch"
+    },
+    {
+      "id": "projector_screen_luminance",
+      "label": "调节投影光机的投影出的画面亮度",
+      "description": "调节投影光机的投影出的画面亮度",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "projector_screen_luminance"
+    },
+    {
+      "id": "projector_screen_size",
+      "label": "调节投影光机的投影出的画幅大小",
+      "description": "调节投影光机的投影出的画幅大小",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "projector_screen_size"
+    },
+    {
+      "id": "projector_screen_vertical_position",
+      "label": "调节投影光机的投影出的画幅高度位置,即在垂直方向上进行位置调节",
+      "description": "调节投影光机的投影出的画幅高度位置,即在垂直方向上进行位置调节",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "projector_screen_vertical_position"
+    },
+    {
+      "id": "projector_screen_horizontal_position",
+      "label": "调节投影光机的投影出的画幅水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节投影光机的投影出的画幅水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_e4fd7a9b41",
+      "executor_id": "projector_screen_horizontal_position"
+    },
+    {
+      "id": "xScene_screen_switch",
+      "label": "控制光场屏的开关,光场屏是指安装在座椅后侧供后排乘客观看的屏幕",
+      "description": "控制光场屏的开关,光场屏是指安装在座椅后侧供后排乘客观看的屏幕",
+      "toolset_id": "toolset_2d0c6750f8",
+      "executor_id": "xScene_screen_switch"
+    },
+    {
+      "id": "xScene_screen_size",
+      "label": "调节光场屏的画幅大小",
+      "description": "调节光场屏的画幅大小",
+      "toolset_id": "toolset_2d0c6750f8",
+      "executor_id": "xScene_screen_size"
+    },
+    {
+      "id": "xScene_screen_vertical_position",
+      "label": "调节光场屏的画幅高度位置,即在垂直方向上进行位置调节",
+      "description": "调节光场屏的画幅高度位置,即在垂直方向上进行位置调节",
+      "toolset_id": "toolset_2d0c6750f8",
+      "executor_id": "xScene_screen_vertical_position"
+    },
+    {
+      "id": "xScene_screen_horizontal_position",
+      "label": "调节光场屏的画幅水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "description": "调节光场屏的画幅水平位置,即在左右,前后两种方向上进行位置调节,direction可选值为[left,right,front,back];若用户表述类似调大/调小/设置到则使用function参数，若指定调节方向则可使用direction参数，function与direction可以同时使用或独立使用",
+      "toolset_id": "toolset_2d0c6750f8",
+      "executor_id": "xScene_screen_horizontal_position"
+    },
+    {
+      "id": "central_screen_switch",
+      "label": "控制中控屏的开关,中控屏是位于车辆一排中间的屏幕；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制中控屏的开关,中控屏是位于车辆一排中间的屏幕；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_f46835ea2b",
+      "executor_id": "central_screen_switch"
+    },
+    {
+      "id": "central_screen_luminance",
+      "label": "控制中控屏的亮度",
+      "description": "控制中控屏的亮度",
+      "toolset_id": "toolset_f46835ea2b",
+      "executor_id": "central_screen_luminance"
+    },
+    {
+      "id": "central_screen_auto_luminance",
+      "label": "控制中控屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制中控屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_f46835ea2b",
+      "executor_id": "central_screen_auto_luminance"
+    },
+    {
+      "id": "central_screen_display_mode",
+      "label": "控制中控屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "description": "控制中控屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "toolset_id": "toolset_f46835ea2b",
+      "executor_id": "central_screen_display_mode"
+    },
+    {
+      "id": "passenger_screen_switch",
+      "label": "控制副驾屏的开关,副驾屏是位于车辆一排副驾正前方的屏幕；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制副驾屏的开关,副驾屏是位于车辆一排副驾正前方的屏幕；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_24096186b4",
+      "executor_id": "passenger_screen_switch"
+    },
+    {
+      "id": "passenger_screen_luminance",
+      "label": "控制副驾屏的亮度",
+      "description": "控制副驾屏的亮度",
+      "toolset_id": "toolset_24096186b4",
+      "executor_id": "passenger_screen_luminance"
+    },
+    {
+      "id": "passenger_screen_auto_luminance",
+      "label": "控制副驾屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制副驾屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_24096186b4",
+      "executor_id": "passenger_screen_auto_luminance"
+    },
+    {
+      "id": "passenger_screen_display_mode",
+      "label": "控制副驾屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "description": "控制副驾屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "toolset_id": "toolset_24096186b4",
+      "executor_id": "passenger_screen_display_mode"
+    },
+    {
+      "id": "dashboard_screen_switch",
+      "label": "控制仪表屏的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制仪表屏的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ed9b93c24d",
+      "executor_id": "dashboard_screen_switch"
+    },
+    {
+      "id": "dashboard_screen_luminance",
+      "label": "控制仪表屏的亮度",
+      "description": "控制仪表屏的亮度",
+      "toolset_id": "toolset_ed9b93c24d",
+      "executor_id": "dashboard_screen_luminance"
+    },
+    {
+      "id": "dashboard_screen_auto_luminance",
+      "label": "控制仪表屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制仪表屏的自动亮度模式开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ed9b93c24d",
+      "executor_id": "dashboard_screen_auto_luminance"
+    },
+    {
+      "id": "dashboard_screen_display_mode",
+      "label": "控制仪表屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "description": "控制仪表屏的显示模式,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "toolset_id": "toolset_ed9b93c24d",
+      "executor_id": "dashboard_screen_display_mode"
+    },
+    {
+      "id": "top_screen_switch",
+      "label": "控制吸顶屏的开关，打开：由吸顶状态变为落下状态；关闭：吸顶状态；休眠即为关闭；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制吸顶屏的开关，打开：由吸顶状态变为落下状态；关闭：吸顶状态；休眠即为关闭；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_57176741ae",
+      "executor_id": "top_screen_switch"
+    },
+    {
+      "id": "top_screen_mode",
+      "label": "控制吸顶屏的显示模式，mode可选值为[近景,远景]",
+      "description": "控制吸顶屏的显示模式，mode可选值为[近景,远景]",
+      "toolset_id": "toolset_57176741ae",
+      "executor_id": "top_screen_mode"
+    },
+    {
+      "id": "top_screen_luminance",
+      "label": "控制吸顶屏的亮度",
+      "description": "控制吸顶屏的亮度",
+      "toolset_id": "toolset_57176741ae",
+      "executor_id": "top_screen_luminance"
+    },
+    {
+      "id": "top_screen_auto_luminance",
+      "label": "控制吸顶屏的自动亮度模式的开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制吸顶屏的自动亮度模式的开关,自动亮度模式是指屏幕感应所处环境的光线情况自动的调节自身显示亮度；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_57176741ae",
+      "executor_id": "top_screen_auto_luminance"
+    },
+    {
+      "id": "top_screen_angle",
+      "label": "控制吸顶屏的角度",
+      "description": "控制吸顶屏的角度",
+      "toolset_id": "toolset_57176741ae",
+      "executor_id": "top_screen_angle"
+    },
+    {
+      "id": "screen_display_mode",
+      "label": "控制所有屏的显示模式,未指定屏幕具体类型时使用本工具控制所有屏幕,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "description": "控制所有屏的显示模式,未指定屏幕具体类型时使用本工具控制所有屏幕,显示模式mode可选值为[浅色,深色,自动]其中浅色模式适合白天使用,深色模式适合夜间使用,自动模式也称自适应模式",
+      "toolset_id": "toolset_1be2958617",
+      "executor_id": "screen_display_mode"
+    },
+    {
+      "id": "armrest_screen_switch",
+      "label": "控制扶手屏的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制扶手屏的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_4f98dc474e",
+      "executor_id": "armrest_screen_switch"
+    },
+    {
+      "id": "armrest_screen_luminance",
+      "label": "控制扶手屏的亮度",
+      "description": "控制扶手屏的亮度",
+      "toolset_id": "toolset_4f98dc474e",
+      "executor_id": "armrest_screen_luminance"
+    },
+    {
+      "id": "armrest_button_child_lock",
+      "label": "控制扶手屏/扶手屏按键的儿童锁功能开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "description": "控制扶手屏/扶手屏按键的儿童锁功能开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "toolset_id": "toolset_4f98dc474e",
+      "executor_id": "armrest_button_child_lock"
+    },
+    {
+      "id": "remote_screen_switch",
+      "label": "远端屏开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "远端屏开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ca414a75a2",
+      "executor_id": "remote_screen_switch"
+    },
+    {
+      "id": "remote_screen_card_switch",
+      "label": "控制远端屏卡片开关,远端屏卡片是指远端屏界面上；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制远端屏卡片开关,远端屏卡片是指远端屏界面上；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ca414a75a2",
+      "executor_id": "remote_screen_card_switch"
+    },
+    {
+      "id": "remote_screen_map_switch",
+      "label": "远端屏小地图开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "远端屏小地图开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ca414a75a2",
+      "executor_id": "remote_screen_map_switch"
+    },
+    {
+      "id": "remote_screen_luminance",
+      "label": "调节远端屏亮度",
+      "description": "调节远端屏亮度",
+      "toolset_id": "toolset_ca414a75a2",
+      "executor_id": "remote_screen_luminance"
+    },
+    {
+      "id": "remote_screen_auto_luminance",
+      "label": "控制远端屏的自动亮度模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制远端屏的自动亮度模式开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_ca414a75a2",
+      "executor_id": "remote_screen_auto_luminance"
+    },
+    {
+      "id": "curvature_Beam_switch",
+      "label": "控制曲率光束的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制曲率光束的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_7e15062bdd",
+      "executor_id": "curvature_Beam_switch"
+    },
+    {
+      "id": "album_auto_carousel_switch",
+      "label": "相册自动轮播开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "相册自动轮播开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_c657c81e6b",
+      "executor_id": "album_auto_carousel_switch"
+    },
+    {
+      "id": "pedestrian_yield_switch",
+      "label": "礼让行人灯语开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "礼让行人灯语开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_92f708e594",
+      "executor_id": "pedestrian_yield_switch"
+    },
+    {
+      "id": "charging_switch",
+      "label": "车辆充电开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "车辆充电开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "charging_switch"
+    },
+    {
+      "id": "charging_protection",
+      "label": "调节车辆<充电保护>的开关。<充电保护>：保护电池以防过充；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "调节车辆<充电保护>的开关。<充电保护>：保护电池以防过充；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "charging_protection"
+    },
+    {
+      "id": "charging_limit",
+      "label": "调节车辆充电限值功能的开关,充电限值指车辆充到限值时停止充电；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "调节车辆充电限值功能的开关,充电限值指车辆充到限值时停止充电；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "charging_limit"
+    },
+    {
+      "id": "charging_gear",
+      "label": "调节车辆充电限值功能的阈值,充电限值指车辆充到限值时停止充电",
+      "description": "调节车辆充电限值功能的阈值,充电限值指车辆充到限值时停止充电",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "charging_gear"
+    },
+    {
+      "id": "charging_warm_switch",
+      "label": "控制导航充电预热的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制导航充电预热的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "charging_warm_switch"
+    },
+    {
+      "id": "battery_warming_switch",
+      "label": "控制电池保温的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制电池保温的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "battery_warming_switch"
+    },
+    {
+      "id": "wireless_charging_switch",
+      "label": "控制无线充电的开关",
+      "description": "控制无线充电的开关",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "wireless_charging_switch"
+    },
+    {
+      "id": "electricity_limit_switch",
+      "label": "控制交流充电电流限值功能开关或页面开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制交流充电电流限值功能开关或页面开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "electricity_limit_switch"
+    },
+    {
+      "id": "electricity_limit_set",
+      "label": "调节交流充电电流限值的大小",
+      "description": "调节交流充电电流限值的大小",
+      "toolset_id": "toolset_34c3d13664",
+      "executor_id": "electricity_limit_set"
+    },
+    {
+      "id": "voice_assistant_page",
+      "label": "打开/关闭语音助手（智慧助手）设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "打开/关闭语音助手（智慧助手）设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "voice_assistant_page"
+    },
+    {
+      "id": "voice_call_switch",
+      "label": "控制<语音控制拨打电话>功能开关，<语音控制拨打电话>：又称“去电语音控制”是指允许使用语音进行拨打电话操作；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<语音控制拨打电话>功能开关，<语音控制拨打电话>：又称“去电语音控制”是指允许使用语音进行拨打电话操作；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "voice_call_switch"
+    },
+    {
+      "id": "smart_listen_switch",
+      "label": "智慧聆听的开关,智慧聆听是指打开语音助手的持续聆听功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "智慧聆听的开关,智慧聆听是指打开语音助手的持续聆听功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "smart_listen_switch"
+    },
+    {
+      "id": "wakeup_free_mode_switch",
+      "label": "智慧免唤醒的开关,智慧免唤醒是指无需唤醒语音助手应用即可下发指令给语音助手；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "智慧免唤醒的开关,智慧免唤醒是指无需唤醒语音助手应用即可下发指令给语音助手；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "wakeup_free_mode_switch"
+    },
+    {
+      "id": "wake_up_switch",
+      "label": "语音助手的唤醒开关,开关打开后会开启语音助手的语音唤醒功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "语音助手的唤醒开关,开关打开后会开启语音助手的语音唤醒功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "wake_up_switch"
+    },
+    {
+      "id": "listening_duration",
+      "label": "调节车载对话聆听时间持续工作的时长,Value:time为持续工作的时间",
+      "description": "调节车载对话聆听时间持续工作的时长,Value:time为持续工作的时间",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "listening_duration"
+    },
+    {
+      "id": "customized_response_for_voice_assistant",
+      "label": "设置语音助手的自定义应答语；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "设置语音助手的自定义应答语；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "customized_response_for_voice_assistant"
+    },
+    {
+      "id": "customized_wakeup_for_voice_assistant",
+      "label": "控制语音助手的自定义唤醒词功能的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制语音助手的自定义唤醒词功能的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "customized_wakeup_for_voice_assistant"
+    },
+    {
+      "id": "voice_zone_setting",
+      "label": "设置语音助手的音区",
+      "description": "设置语音助手的音区",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "voice_zone_setting"
+    },
+    {
+      "id": "voice_zone_lock",
+      "label": "控制<音区锁定>功能开关。<音区锁定>：一个音区唤醒语音助手后，其他音区声音不再进行收音，直到其他音区再次唤醒；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<音区锁定>功能开关。<音区锁定>：一个音区唤醒语音助手后，其他音区声音不再进行收音，直到其他音区再次唤醒；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "voice_zone_lock"
+    },
+    {
+      "id": "dialect_recognition",
+      "label": "设置语音识别（识别用户说的话）支持的方言类型, 如广东话，四川话，普通话等等",
+      "description": "设置语音识别（识别用户说的话）支持的方言类型, 如广东话，四川话，普通话等等",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "dialect_recognition"
+    },
+    {
+      "id": "assistant_tone_switch",
+      "label": "控制语音助手的播报音色。tone可选值为[少女,童声,男声,女声]",
+      "description": "控制语音助手的播报音色。tone可选值为[少女,童声,男声,女声]",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "assistant_tone_switch"
+    },
+    {
+      "id": "assistant_tone_restore",
+      "label": "将语音助手的播报音色恢复到默认音色",
+      "description": "将语音助手的播报音色恢复到默认音色",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "assistant_tone_restore"
+    },
+    {
+      "id": "check_assistant_help",
+      "label": "查看语音助手帮助，介绍语音助手的功能和特点",
+      "description": "查看语音助手帮助，介绍语音助手的功能和特点",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "check_assistant_help"
+    },
+    {
+      "id": "assistant_improvement_record",
+      "label": "控制<语音助手改进计划>功能的开关。<语音助手改进计划>：允许系统收集有限用户信息改进语音助手功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<语音助手改进计划>功能的开关。<语音助手改进计划>：允许系统收集有限用户信息改进语音助手功能；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "assistant_improvement_record"
+    },
+    {
+      "id": "assistant_suggestion",
+      "label": "控制<小艺建议>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<小艺建议>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "assistant_suggestion"
+    },
+    {
+      "id": "location_service",
+      "label": "控制<定位服务>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<定位服务>功能的开关。；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "location_service"
+    },
+    {
+      "id": "chat_mode",
+      "label": "控制<聊天模式>功能的开关。<聊天模式>：语音助手切换到聊天模式，不再仅执行指令；当用户明确表达想聊天时也可使用；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<聊天模式>功能的开关。<聊天模式>：语音助手切换到聊天模式，不再仅执行指令；当用户明确表达想聊天时也可使用；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_32eb30c960",
+      "executor_id": "chat_mode"
+    },
+    {
+      "id": "dms_switch",
+      "label": "控制<DMS>开关。<DMS>：Driver Monitoring System,中文为驾驶员监控系统；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<DMS>开关。<DMS>：Driver Monitoring System,中文为驾驶员监控系统；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "dms_switch"
+    },
+    {
+      "id": "cms_switch",
+      "label": "控制<CMS>开关。<CMS>：摄像头监控系统；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<CMS>开关。<CMS>：摄像头监控系统；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "cms_switch"
+    },
+    {
+      "id": "camera_switch",
+      "label": "摄像头的开关",
+      "description": "摄像头的开关",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "camera_switch"
+    },
+    {
+      "id": "emergency_recording_switch",
+      "label": "控制紧急录制视频的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制紧急录制视频的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "emergency_recording_switch"
+    },
+    {
+      "id": "take_video",
+      "label": "控制摄像头录像开关,可以通过参数type控制对车内/车外/前置/后置摄像头进行录像，type可选值为[前置,后置,车内,车外]",
+      "description": "控制摄像头录像开关,可以通过参数type控制对车内/车外/前置/后置摄像头进行录像，type可选值为[前置,后置,车内,车外]",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "take_video"
+    },
+    {
+      "id": "take_photo",
+      "label": "使用摄像头进行拍照,可以通过参数type控制对车内或车外进行拍照，type可选值为[车内,车外]",
+      "description": "使用摄像头进行拍照,可以通过参数type控制对车内或车外进行拍照，type可选值为[车内,车外]",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "take_photo"
+    },
+    {
+      "id": "take_self_photo",
+      "label": "自拍,cameraType可选值为[前置,后置,车内,车外]",
+      "description": "自拍,cameraType可选值为[前置,后置,车内,车外]",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "take_self_photo"
+    },
+    {
+      "id": "change_camera",
+      "label": "切换摄像头,cameraType可选值为[前置,后置,车内,车外]",
+      "description": "切换摄像头,cameraType可选值为[前置,后置,车内,车外]",
+      "toolset_id": "toolset_6f67e21080",
+      "executor_id": "change_camera"
+    },
+    {
+      "id": "window_switch",
+      "label": "调节车窗开关（降下/放下即打开，升起/抬起即关闭）",
+      "description": "调节车窗开关（降下/放下即打开，升起/抬起即关闭）",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_switch"
+    },
+    {
+      "id": "window_privacy_mode",
+      "label": "调节车窗隐私模式开关",
+      "description": "调节车窗隐私模式开关",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_privacy_mode"
+    },
+    {
+      "id": "window_child_lock_switch",
+      "label": "调节车窗儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "description": "调节车窗儿童锁开关，儿童锁的“启用、开启”请使用switch=lock，儿童锁的“取消”请使用switch=unlock",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_child_lock_switch"
+    },
+    {
+      "id": "window_luminance",
+      "label": "调节车窗亮度",
+      "description": "调节车窗亮度",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_luminance"
+    },
+    {
+      "id": "window_transmittance",
+      "label": "调节车窗(隐私窗)透明度，透光度越低，则车窗视觉上呈现越黑",
+      "description": "调节车窗(隐私窗)透明度，透光度越低，则车窗视觉上呈现越黑",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_transmittance"
+    },
+    {
+      "id": "window_height",
+      "label": "调节车窗高度(在显示提及高度属性、隐形提及高度属性如“调高车窗”、“调低车窗”时使用)",
+      "description": "调节车窗高度(在显示提及高度属性、隐形提及高度属性如“调高车窗”、“调低车窗”时使用)",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_height"
+    },
+    {
+      "id": "window_opener",
+      "label": "调节车窗开合度(车窗调节没有显式并且没有隐式提及高度、透明度等属性时，默认调节开合度，如“车窗调大”、“车窗调小”等；打开车窗通风/透气可以将车窗开合度设置（set）为little)，关闭车窗通风即为关闭车窗",
+      "description": "调节车窗开合度(车窗调节没有显式并且没有隐式提及高度、透明度等属性时，默认调节开合度，如“车窗调大”、“车窗调小”等；打开车窗通风/透气可以将车窗开合度设置（set）为little)，关闭车窗通风即为关闭车窗",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_opener"
+    },
+    {
+      "id": "window_auto_luminance_switch",
+      "label": "控制(隐私)车窗自动亮度调节功能的开关",
+      "description": "控制(隐私)车窗自动亮度调节功能的开关",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_auto_luminance_switch"
+    },
+    {
+      "id": "window_auto_transmittance_switch",
+      "label": "控制(隐私)车窗自动透光度调节功能的开关",
+      "description": "控制(隐私)车窗自动透光度调节功能的开关",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_auto_transmittance_switch"
+    },
+    {
+      "id": "window_transmittance_sync_switch",
+      "label": "控制车窗透光度同步功能的开关",
+      "description": "控制车窗透光度同步功能的开关",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_transmittance_sync_switch"
+    },
+    {
+      "id": "window_greet_mode",
+      "label": "控制四门车窗迎宾功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制四门车窗迎宾功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_a054c77fa1",
+      "executor_id": "window_greet_mode"
+    },
+    {
+      "id": "super_terminal_switch",
+      "label": "超级终端开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "超级终端开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "super_terminal_switch"
+    },
+    {
+      "id": "changlian_switch",
+      "label": "畅连通信的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "畅连通信的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "changlian_switch"
+    },
+    {
+      "id": "huawei_share_switch",
+      "label": "华为分享的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "华为分享的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "huawei_share_switch"
+    },
+    {
+      "id": "hotspot_switch",
+      "label": "控制热点的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制热点的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "hotspot_switch"
+    },
+    {
+      "id": "hotspot_mode",
+      "label": "控制热点各个模式的开关,mode可选值为[共享,隐私]",
+      "description": "控制热点各个模式的开关,mode可选值为[共享,隐私]",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "hotspot_mode"
+    },
+    {
+      "id": "mobile_network_switch",
+      "label": "移动网络开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "移动网络开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "mobile_network_switch"
+    },
+    {
+      "id": "wlan_switch",
+      "label": "控制车内wlan的开关,deviceType可选值为[仪表屏,中控屏,副驾屏,吸顶屏,幕布屏]",
+      "description": "控制车内wlan的开关,deviceType可选值为[仪表屏,中控屏,副驾屏,吸顶屏,幕布屏]",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "wlan_switch"
+    },
+    {
+      "id": "check_wlan",
+      "label": "查看wlan的状态",
+      "description": "查看wlan的状态",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "check_wlan"
+    },
+    {
+      "id": "bluetooth_switch",
+      "label": "控制蓝牙的开关,deviceType可选值为[仪表屏,中控屏,副驾屏,吸顶屏,幕布屏]",
+      "description": "控制蓝牙的开关,deviceType可选值为[仪表屏,中控屏,副驾屏,吸顶屏,幕布屏]",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "bluetooth_switch"
+    },
+    {
+      "id": "check_bluetooth",
+      "label": "蓝牙状态查询",
+      "description": "蓝牙状态查询",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "check_bluetooth"
+    },
+    {
+      "id": "bluetooth_key_sensitivity",
+      "label": "蓝牙钥匙灵敏度调节,mode可选值为[常规,便捷]",
+      "description": "蓝牙钥匙灵敏度调节,mode可选值为[常规,便捷]",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "bluetooth_key_sensitivity"
+    },
+    {
+      "id": "bluetooth_key_mode",
+      "label": "控制蓝牙钥匙的各工作场景的开关,mode可选值为[车外解闭锁,车内车外解闭锁,接近照明]",
+      "description": "控制蓝牙钥匙的各工作场景的开关,mode可选值为[车外解闭锁,车内车外解闭锁,接近照明]",
+      "toolset_id": "toolset_dcc015b3b9",
+      "executor_id": "bluetooth_key_mode"
+    },
+    {
+      "id": "memorize_drive_preference_switch",
+      "label": "控制<记住用户驾驶偏好>的开关,打开时会在驾驶过程中记住用户的驾驶偏好；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<记住用户驾驶偏好>的开关,打开时会在驾驶过程中记住用户的驾驶偏好；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_56d1ed82ad",
+      "executor_id": "memorize_drive_preference_switch"
+    },
+    {
+      "id": "wipe_brk_mode",
+      "label": "控制车辆制动盘擦拭模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆制动盘擦拭模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_3ecb8a9c14",
+      "executor_id": "wipe_brk_mode"
+    },
+    {
+      "id": "handfree_trunk_open_switch",
+      "label": "控制钥匙感应开启后备箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制钥匙感应开启后备箱的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_7ca9cda2e4",
+      "executor_id": "handfree_trunk_open_switch"
+    },
+    {
+      "id": "dazzle_warn_lamp_signal_switch",
+      "label": "控制眩光提示灯语的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制眩光提示灯语的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_1a3e4c125b",
+      "executor_id": "dazzle_warn_lamp_signal_switch"
+    },
+    {
+      "id": "screen_cleaning_switch",
+      "label": "控制屏幕清洁模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制屏幕清洁模式的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_e1effa151a",
+      "executor_id": "screen_cleaning_switch"
+    },
+    {
+      "id": "thanks_lamp_signal_switch",
+      "label": "控制感谢灯语的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制感谢灯语的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_6a8c01b239",
+      "executor_id": "thanks_lamp_signal_switch"
+    },
+    {
+      "id": "width_indication_auxiliary_project_switch",
+      "label": "控制示宽辅助投影的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制示宽辅助投影的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_80e89bbbc2",
+      "executor_id": "width_indication_auxiliary_project_switch"
+    },
+    {
+      "id": "screen_saver_switch",
+      "label": "控制车辆屏保的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆屏保的开关或设置页面；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_67c30258b4",
+      "executor_id": "screen_saver_switch"
+    },
+    {
+      "id": "all_in_car_light_switch",
+      "label": "一键控制车内全部灯光的开关",
+      "description": "一键控制车内全部灯光的开关",
+      "toolset_id": "toolset_c8cc9506aa",
+      "executor_id": "all_in_car_light_switch"
+    },
+    {
+      "id": "eco_light_switch",
+      "label": "控制ECO指示灯的开关",
+      "description": "控制ECO指示灯的开关",
+      "toolset_id": "toolset_c8cc9506aa",
+      "executor_id": "eco_light_switch"
+    },
+    {
+      "id": "inside_welcome_light_switch",
+      "label": "控制车内灯光迎宾开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车内灯光迎宾开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_c8cc9506aa",
+      "executor_id": "inside_welcome_light_switch"
+    },
+    {
+      "id": "vehicle_lock_switch",
+      "label": "控制整车车锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制整车车锁的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_80bb6369da",
+      "executor_id": "vehicle_lock_switch"
+    },
+    {
+      "id": "reset_horizon_switch",
+      "label": "重置地平线沉浸度",
+      "description": "重置地平线沉浸度",
+      "toolset_id": "toolset_58384eabcf",
+      "executor_id": "reset_horizon_switch"
+    },
+    {
+      "id": "check_maintain",
+      "label": "查询距离下次保养还有多久",
+      "description": "查询距离下次保养还有多久",
+      "toolset_id": "toolset_94f3894877",
+      "executor_id": "check_maintain"
+    },
+    {
+      "id": "wallpaper_switch",
+      "label": "控制壁纸的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制壁纸的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_88173e68bf",
+      "executor_id": "wallpaper_switch"
+    },
+    {
+      "id": "wallpaper_mode",
+      "label": "控制壁纸的显示模式,mode可选值为[桌面,3D]",
+      "description": "控制壁纸的显示模式,mode可选值为[桌面,3D]",
+      "toolset_id": "toolset_88173e68bf",
+      "executor_id": "wallpaper_mode"
+    },
+    {
+      "id": "theme_mode_page",
+      "label": "跳转到主题风格设置页面，供用户手动选择目标主题；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "跳转到主题风格设置页面，供用户手动选择目标主题；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "theme_mode_page"
+    },
+    {
+      "id": "drive_page",
+      "label": "控制驾驶页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制驾驶页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "drive_page"
+    },
+    {
+      "id": "car_control_page",
+      "label": "控制车辆控制页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆控制页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "car_control_page"
+    },
+    {
+      "id": "light_page",
+      "label": "控制灯光控制页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制灯光控制页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "light_page"
+    },
+    {
+      "id": "system_page",
+      "label": "控制系统设置页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制系统设置页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "system_page"
+    },
+    {
+      "id": "connect_page",
+      "label": "控制连接页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制连接页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "connect_page"
+    },
+    {
+      "id": "display_page",
+      "label": "控制显示页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制显示页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "display_page"
+    },
+    {
+      "id": "sound_page",
+      "label": "控制声音页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制声音页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "sound_page"
+    },
+    {
+      "id": "energy_page",
+      "label": "控制能量页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制能量页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "energy_page"
+    },
+    {
+      "id": "energy_curve_page",
+      "label": "控制能量消耗曲线页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制能量消耗曲线页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "energy_curve_page"
+    },
+    {
+      "id": "time_page",
+      "label": "控制时间页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制时间页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "time_page"
+    },
+    {
+      "id": "steering_custom_button_page",
+      "label": "控制方向盘自定义按键页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制方向盘自定义按键页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_06dfb846bd",
+      "executor_id": "steering_custom_button_page"
+    },
+    {
+      "id": "smart_recognition_people",
+      "label": "控制智慧识人功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制智慧识人功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "smart_recognition_people"
+    },
+    {
+      "id": "face_recognition",
+      "label": "控制<人脸识别>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<人脸识别>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "face_recognition"
+    },
+    {
+      "id": "voiceprint_recognition",
+      "label": "控制<声纹识别>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制<声纹识别>功能的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "voiceprint_recognition"
+    },
+    {
+      "id": "voiceprint_operation",
+      "label": "控制系统管理的<声纹>，可以进行的操作operation可选值为[注册,修改,搜索,删除]",
+      "description": "控制系统管理的<声纹>，可以进行的操作operation可选值为[注册,修改,搜索,删除]",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "voiceprint_operation"
+    },
+    {
+      "id": "register_person",
+      "label": "向系统注册/录入用户信息;如用户表达\"认识一下我\",\"我们认识一下\",\"录入副驾信息\"等情况时使用本工具录入用户信息",
+      "description": "向系统注册/录入用户信息;如用户表达\"认识一下我\",\"我们认识一下\",\"录入副驾信息\"等情况时使用本工具录入用户信息",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "register_person"
+    },
+    {
+      "id": "check_registered_person",
+      "label": "向系统[查询]已经录入的用户信息",
+      "description": "向系统[查询]已经录入的用户信息",
+      "toolset_id": "toolset_7fa1334418",
+      "executor_id": "check_registered_person"
+    },
+    {
+      "id": "car_range_page",
+      "label": "控制车辆续航里程页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制车辆续航里程页面的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_acf8122a48",
+      "executor_id": "car_range_page"
+    },
+    {
+      "id": "car_range_display_unit",
+      "label": "控制车辆续航里程显示的单位,单位rangeUnit可选值为[英里,公里]，若用户未指定单位无需使用rangeUnit参数",
+      "description": "控制车辆续航里程显示的单位,单位rangeUnit可选值为[英里,公里]，若用户未指定单位无需使用rangeUnit参数",
+      "toolset_id": "toolset_acf8122a48",
+      "executor_id": "car_range_display_unit"
+    },
+    {
+      "id": "car_range_mode",
+      "label": "控制车辆续航里程的计算标准,计算标准mode可选值为[CLTC,WLTC]，若用户未指定mode无需使用mode参数",
+      "description": "控制车辆续航里程的计算标准,计算标准mode可选值为[CLTC,WLTC]，若用户未指定mode无需使用mode参数",
+      "toolset_id": "toolset_acf8122a48",
+      "executor_id": "car_range_mode"
+    },
+    {
+      "id": "check_system_language",
+      "label": "查看当前系统语言",
+      "description": "查看当前系统语言",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "check_system_language"
+    },
+    {
+      "id": "change_system_language",
+      "label": "更换当前系统显示界面的语言,languageName可选值为[中文,英文]",
+      "description": "更换当前系统显示界面的语言,languageName可选值为[中文,英文]",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "change_system_language"
+    },
+    {
+      "id": "time_zone",
+      "label": "设置或更换当前系统显示时间的时区",
+      "description": "设置或更换当前系统显示时间的时区",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "time_zone"
+    },
+    {
+      "id": "time_layout",
+      "label": "控制时间的显示格式，layout可选值为[12,24]，只能在12小时和24小时制之间切换；关闭24小时制即为切换到12小时制，反之亦然",
+      "description": "控制时间的显示格式，layout可选值为[12,24]，只能在12小时和24小时制之间切换；关闭24小时制即为切换到12小时制，反之亦然",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "time_layout"
+    },
+    {
+      "id": "restore_factory_setting",
+      "label": "恢复出厂设置。车辆所有参数恢复至出厂时的状态，请谨慎使用。",
+      "description": "恢复出厂设置。车辆所有参数恢复至出厂时的状态，请谨慎使用。",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "restore_factory_setting"
+    },
+    {
+      "id": "screen_shot",
+      "label": "截屏",
+      "description": "截屏",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "screen_shot"
+    },
+    {
+      "id": "record_switch",
+      "label": "控制录音的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "description": "控制录音的开关；未指明打开或关闭时可以拉起本功能的设置页面",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "record_switch"
+    },
+    {
+      "id": "account_operation",
+      "label": "操作系统账号，operation可选值为[登录,登出,切换,查看]",
+      "description": "操作系统账号，operation可选值为[登录,登出,切换,查看]",
+      "toolset_id": "toolset_2b370fd1f0",
+      "executor_id": "account_operation"
+    },
+    {
+      "id": "user_feel",
+      "label": "当用户表达自身并且【未指定对手件】的感受，如冷、热、闷、吵、不舒服、亮、暗、难闻共八种自身感受时可使用此工具，系统将会综合车辆所有对手件的工作状态给出合适的操作。表达其他感受可以直接调用相关工具解决用户问题。feel可选值为[hot,cold,stuffy,noisy,uncomfortable,bright,dark,smelly]，程度degree可选值为[low,high]，low表示程度“有点/有些”，high表示程度“很/太/非常”。bodyPart可选值为[头,颈,肩,手,背,腰,臀,腿,脚]",
+      "description": "当用户表达自身并且【未指定对手件】的感受，如冷、热、闷、吵、不舒服、亮、暗、难闻共八种自身感受时可使用此工具，系统将会综合车辆所有对手件的工作状态给出合适的操作。表达其他感受可以直接调用相关工具解决用户问题。feel可选值为[hot,cold,stuffy,noisy,uncomfortable,bright,dark,smelly]，程度degree可选值为[low,high]，low表示程度“有点/有些”，high表示程度“很/太/非常”。bodyPart可选值为[头,颈,肩,手,背,腰,臀,腿,脚]",
+      "toolset_id": "toolset_f22d8571af",
+      "executor_id": "user_feel"
+    },
+    {
+      "id": "confirm",
+      "label": "部分车控操作涉及乘客人身安全问题，需要进行二次确认时，用户表达“确认”意图时使用，如“确认”/“是的”/“需要”等",
+      "description": "部分车控操作涉及乘客人身安全问题，需要进行二次确认时，用户表达“确认”意图时使用，如“确认”/“是的”/“需要”等",
+      "toolset_id": "toolset_c740945b64",
+      "executor_id": "confirm"
+    },
+    {
+      "id": "deny",
+      "label": "部分车控操作涉及乘客人身安全问题，需要进行二次确认时，用户表达“否认”意图时使用，如“取消”/“不要”/“不需要”等",
+      "description": "部分车控操作涉及乘客人身安全问题，需要进行二次确认时，用户表达“否认”意图时使用，如“取消”/“不要”/“不需要”等",
+      "toolset_id": "toolset_c740945b64",
+      "executor_id": "deny"
+    },
+    {
+      "id": "reject",
+      "label": "高优先级工具均无法解决用户需求，拒绝响应用户请求",
+      "description": "高优先级工具均无法解决用户需求，拒绝响应用户请求",
+      "toolset_id": "toolset_c740945b64",
+      "executor_id": "reject"
+    },
+    {
+      "id": "notify_user_msg",
+      "label": "使用语音播报工具播报音频追问用户,msg为需要播报的音频",
+      "description": "使用语音播报工具播报音频追问用户,msg为需要播报的音频",
+      "toolset_id": "toolset_c740945b64",
+      "executor_id": "notify_user_msg"
+    }
+  ]
+}

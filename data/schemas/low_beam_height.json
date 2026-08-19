@@ -1,0 +1,34 @@
+{
+  "tool_id": "low_beam_height",
+  "x-executor-tool-id": "low_beam_height",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "low_beam_height(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

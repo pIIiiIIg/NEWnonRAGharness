@@ -1,0 +1,73 @@
+{
+  "tool_id": "conditioner_wind_direction",
+  "x-executor-tool-id": "conditioner_wind_direction",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "向上吹",
+        "向下吹",
+        "向左吹",
+        "向右吹",
+        "最上",
+        "最下",
+        "最左",
+        "最右",
+        "吹脸",
+        "吹脚",
+        "除霜",
+        "吹窗",
+        "扫风",
+        "自由风",
+        "自定义",
+        "智能风",
+        "对直吹",
+        "对人吹",
+        "避直吹",
+        "对我吹",
+        "避人吹",
+        "随机",
+        "全部"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "conditioner_wind_direction(switch:Switch,mode:str,position:Optional[Position]=None)"
+}

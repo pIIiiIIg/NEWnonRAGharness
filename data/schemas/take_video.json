@@ -1,0 +1,31 @@
+{
+  "tool_id": "take_video",
+  "x-executor-tool-id": "take_video",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "前置",
+        "后置",
+        "车内",
+        "车外"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "take_video(switch:Switch,type:Optional[str]=None)"
+}

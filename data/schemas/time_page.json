@@ -1,0 +1,22 @@
+{
+  "tool_id": "time_page",
+  "x-executor-tool-id": "time_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "time_page(switch:Switch)"
+}

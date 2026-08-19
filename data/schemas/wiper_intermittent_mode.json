@@ -1,0 +1,30 @@
+{
+  "tool_id": "wiper_intermittent_mode",
+  "x-executor-tool-id": "wiper_intermittent_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wiper_intermittent_mode(switch:Switch,position:Optional[str]=None)"
+}

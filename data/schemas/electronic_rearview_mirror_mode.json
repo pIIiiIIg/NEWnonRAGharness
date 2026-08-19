@@ -1,0 +1,30 @@
+{
+  "tool_id": "electronic_rearview_mirror_mode",
+  "x-executor-tool-id": "electronic_rearview_mirror_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "常规",
+        "广角",
+        "超广角"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "electronic_rearview_mirror_mode(switch:Switch,mode:str)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "incoming_call_read_notice",
+  "x-executor-tool-id": "incoming_call_read_notice",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "incoming_call_read_notice(switch:Switch)"
+}

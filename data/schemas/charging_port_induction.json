@@ -1,0 +1,22 @@
+{
+  "tool_id": "charging_port_induction",
+  "x-executor-tool-id": "charging_port_induction",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "charging_port_induction(switch:Switch)"
+}

@@ -1,0 +1,36 @@
+{
+  "tool_id": "ambient_light_scene_sync",
+  "x-executor-tool-id": "ambient_light_scene_sync",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "音乐律动",
+        "车速随动",
+        "跟随驾驶",
+        "点火迎宾",
+        "解锁迎宾",
+        "开门预警联动",
+        "车门未关提醒",
+        "空调温度联动",
+        "语音联动"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ambient_light_scene_sync(switch:Switch,mode:str)"
+}

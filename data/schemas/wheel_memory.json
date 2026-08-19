@@ -1,0 +1,20 @@
+{
+  "tool_id": "wheel_memory",
+  "x-executor-tool-id": "wheel_memory",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "remember",
+        "recover"
+      ]
+    },
+    "index": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wheel_memory(action:str,index:Optional[str]=None)"
+}

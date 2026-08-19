@@ -1,0 +1,17 @@
+{
+  "tool_id": "time_layout",
+  "x-executor-tool-id": "time_layout",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "type": "string",
+      "enum": [
+        "12",
+        "24"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "time_layout(layout:str)"
+}

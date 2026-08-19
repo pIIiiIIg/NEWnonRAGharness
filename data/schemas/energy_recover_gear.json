@@ -1,0 +1,34 @@
+{
+  "tool_id": "energy_recover_gear",
+  "x-executor-tool-id": "energy_recover_gear",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "energy_recover_gear(function:Function,mode:Optional[str]=None,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

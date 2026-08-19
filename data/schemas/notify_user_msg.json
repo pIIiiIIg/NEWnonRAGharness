@@ -1,0 +1,9 @@
+{
+  "tool_id": "notify_user_msg",
+  "x-executor-tool-id": "notify_user_msg",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "notify_user_msg(msg:str)"
+}

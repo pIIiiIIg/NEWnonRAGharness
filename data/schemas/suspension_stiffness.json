@@ -1,0 +1,26 @@
+{
+  "tool_id": "suspension_stiffness",
+  "x-executor-tool-id": "suspension_stiffness",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "软",
+        "中",
+        "硬"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "suspension_stiffness(function:Function,mode:Optional[str]=None)"
+}

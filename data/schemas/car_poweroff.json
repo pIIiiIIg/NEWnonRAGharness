@@ -1,0 +1,9 @@
+{
+  "tool_id": "car_poweroff",
+  "x-executor-tool-id": "car_poweroff",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "car_poweroff()"
+}

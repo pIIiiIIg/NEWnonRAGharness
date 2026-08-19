@@ -1,0 +1,22 @@
+{
+  "tool_id": "daytime_lamp_everBright",
+  "x-executor-tool-id": "daytime_lamp_everBright",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "daytime_lamp_everBright(switch:Switch)"
+}

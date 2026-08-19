@@ -1,0 +1,9 @@
+{
+  "tool_id": "check_maintain",
+  "x-executor-tool-id": "check_maintain",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "check_maintain()"
+}

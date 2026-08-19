@@ -1,0 +1,22 @@
+{
+  "tool_id": "sound_privacy",
+  "x-executor-tool-id": "sound_privacy",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sound_privacy(switch:Switch)"
+}

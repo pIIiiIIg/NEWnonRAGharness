@@ -1,0 +1,22 @@
+{
+  "tool_id": "low_beam_welcome_mode",
+  "x-executor-tool-id": "low_beam_welcome_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "low_beam_welcome_mode(switch:Switch)"
+}

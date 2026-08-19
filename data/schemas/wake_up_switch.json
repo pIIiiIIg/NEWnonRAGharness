@@ -1,0 +1,22 @@
+{
+  "tool_id": "wake_up_switch",
+  "x-executor-tool-id": "wake_up_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wake_up_switch(switch:Switch)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "inner_rearview_auto_dimming_switch",
+  "x-executor-tool-id": "inner_rearview_auto_dimming_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "inner_rearview_auto_dimming_switch(switch:Switch)"
+}

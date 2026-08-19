@@ -1,0 +1,66 @@
+{
+  "tool_id": "shade_curtain_opener",
+  "x-executor-tool-id": "shade_curtain_opener",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "deviceType": {
+      "type": "string",
+      "enum": [
+        "遮阳帘",
+        "天窗遮阳帘",
+        "车窗遮阳帘",
+        "后挡风遮阳帘"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "shade_curtain_opener(function:Function,deviceType:str,position:Optional[Position]=None,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

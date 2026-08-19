@@ -1,0 +1,22 @@
+{
+  "tool_id": "door_sill_step_switch",
+  "x-executor-tool-id": "door_sill_step_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "door_sill_step_switch(switch:Switch)"
+}

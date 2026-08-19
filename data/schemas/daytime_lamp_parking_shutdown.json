@@ -1,0 +1,22 @@
+{
+  "tool_id": "daytime_lamp_parking_shutdown",
+  "x-executor-tool-id": "daytime_lamp_parking_shutdown",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "daytime_lamp_parking_shutdown(switch:Switch)"
+}

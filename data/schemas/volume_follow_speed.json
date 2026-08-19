@@ -1,0 +1,22 @@
+{
+  "tool_id": "volume_follow_speed",
+  "x-executor-tool-id": "volume_follow_speed",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "volume_follow_speed(switch:Switch)"
+}

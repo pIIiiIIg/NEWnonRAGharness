@@ -1,0 +1,22 @@
+{
+  "tool_id": "ev_priority_mode",
+  "x-executor-tool-id": "ev_priority_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ev_priority_mode(switch:Switch)"
+}

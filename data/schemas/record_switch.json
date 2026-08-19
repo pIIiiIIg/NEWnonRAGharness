@@ -1,0 +1,22 @@
+{
+  "tool_id": "record_switch",
+  "x-executor-tool-id": "record_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "record_switch(switch:Switch)"
+}

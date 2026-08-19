@@ -1,0 +1,17 @@
+{
+  "tool_id": "bluetooth_key_sensitivity",
+  "x-executor-tool-id": "bluetooth_key_sensitivity",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "常规",
+        "便捷"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "bluetooth_key_sensitivity(mode:str)"
+}

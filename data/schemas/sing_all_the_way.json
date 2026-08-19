@@ -1,0 +1,22 @@
+{
+  "tool_id": "sing_all_the_way",
+  "x-executor-tool-id": "sing_all_the_way",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sing_all_the_way(switch:Switch)"
+}

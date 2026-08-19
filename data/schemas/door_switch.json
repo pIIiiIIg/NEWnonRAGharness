@@ -1,0 +1,55 @@
+{
+  "tool_id": "door_switch",
+  "x-executor-tool-id": "door_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "电动门",
+        "滑移门",
+        "电吸门",
+        "电弹门",
+        "自动门"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "door_switch(switch:Switch,position:Optional[Position]=None,type:Optional[str]=None)"
+}

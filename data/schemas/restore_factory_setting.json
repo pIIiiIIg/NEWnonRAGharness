@@ -1,0 +1,9 @@
+{
+  "tool_id": "restore_factory_setting",
+  "x-executor-tool-id": "restore_factory_setting",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "restore_factory_setting()"
+}

@@ -1,0 +1,87 @@
+{
+  "tool_id": "fragrance_type",
+  "x-executor-tool-id": "fragrance_type",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "清新",
+        "淡雅",
+        "芳草",
+        "苍梧",
+        "沧海",
+        "醒神",
+        "怡心",
+        "理气",
+        "远行",
+        "白茶",
+        "花园",
+        "薰衣草",
+        "蓝风铃",
+        "藿香",
+        "保加利亚玫瑰",
+        "玫瑰",
+        "天竺葵",
+        "栀子花",
+        "姜",
+        "沉静如珀",
+        "清雅若林",
+        "和畅似风",
+        "绯红密语",
+        "雪山观云",
+        "橘光霞灿",
+        "秘境二号",
+        "橙光破晓",
+        "桂花椿",
+        "木影",
+        "竹境",
+        "花韵",
+        "海静",
+        "风煦",
+        "茶悠",
+        "归居田园",
+        "华灯初上",
+        "熠熠星海"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "fragrance_type(switch:Switch,position:Optional[Position]=None,type:Optional[str]=None)"
+}

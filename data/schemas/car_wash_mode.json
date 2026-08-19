@@ -1,0 +1,22 @@
+{
+  "tool_id": "car_wash_mode",
+  "x-executor-tool-id": "car_wash_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_wash_mode(switch:Switch)"
+}

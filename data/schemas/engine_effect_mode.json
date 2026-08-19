@@ -1,0 +1,20 @@
+{
+  "tool_id": "engine_effect_mode",
+  "x-executor-tool-id": "engine_effect_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "超跑",
+        "量子",
+        "无尽",
+        "燃擎动力",
+        "空谷幽涧"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "engine_effect_mode(mode:str)"
+}

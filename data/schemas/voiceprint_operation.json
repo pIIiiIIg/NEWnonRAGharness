@@ -1,0 +1,19 @@
+{
+  "tool_id": "voiceprint_operation",
+  "x-executor-tool-id": "voiceprint_operation",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": [
+        "注册",
+        "修改",
+        "搜索",
+        "删除"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "voiceprint_operation(operation:str)"
+}

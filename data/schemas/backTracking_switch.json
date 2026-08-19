@@ -1,0 +1,22 @@
+{
+  "tool_id": "backTracking_switch",
+  "x-executor-tool-id": "backTracking_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "backTracking_switch(switch:Switch)"
+}

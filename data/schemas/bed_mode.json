@@ -1,0 +1,29 @@
+{
+  "tool_id": "bed_mode",
+  "x-executor-tool-id": "bed_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "bed_mode(switch:Switch,position:Optional[str]=None)"
+}

@@ -1,0 +1,19 @@
+{
+  "tool_id": "sunroof_switch",
+  "x-executor-tool-id": "sunroof_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "pause",
+        "turnup"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sunroof_switch(switch:str)"
+}

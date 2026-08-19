@@ -1,0 +1,22 @@
+{
+  "tool_id": "zen_calm_mode",
+  "x-executor-tool-id": "zen_calm_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "zen_calm_mode(switch:Switch)"
+}

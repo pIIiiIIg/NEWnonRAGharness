@@ -1,0 +1,22 @@
+{
+  "tool_id": "car_curveAssist_switch",
+  "x-executor-tool-id": "car_curveAssist_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_curveAssist_switch(switch:Switch)"
+}

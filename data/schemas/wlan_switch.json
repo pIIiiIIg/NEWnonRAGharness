@@ -1,0 +1,55 @@
+{
+  "tool_id": "wlan_switch",
+  "x-executor-tool-id": "wlan_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "deviceType": {
+      "type": "string",
+      "enum": [
+        "仪表屏",
+        "中控屏",
+        "副驾屏",
+        "吸顶屏",
+        "幕布屏"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "wlan_switch(switch:Switch,deviceType:Optional[str]=None,position:Optional[Position]=None)"
+}

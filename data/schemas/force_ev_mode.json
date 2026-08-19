@@ -1,0 +1,22 @@
+{
+  "tool_id": "force_ev_mode",
+  "x-executor-tool-id": "force_ev_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "force_ev_mode(switch:Switch)"
+}

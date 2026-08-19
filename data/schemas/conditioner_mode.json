@@ -1,0 +1,93 @@
+{
+  "tool_id": "conditioner_mode",
+  "x-executor-tool-id": "conditioner_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "制热",
+        "制冷",
+        "强力制热",
+        "强力制冷",
+        "AC",
+        "自动",
+        "干燥",
+        "自动干燥",
+        "干燥除味",
+        "通风",
+        "除湿",
+        "除霜",
+        "前除霜",
+        "后除霜",
+        "最大前除霜",
+        "最大后除霜",
+        "自动除霜",
+        "外循环",
+        "内循环",
+        "自动循环",
+        "单人模式",
+        "单温区",
+        "双温区",
+        "三温区",
+        "四温区",
+        "智能温区",
+        "自动净化",
+        "净化",
+        "离子净化",
+        "离子净化提示",
+        "自动离子净化",
+        "水离子净化",
+        "除菌",
+        "常规除菌",
+        "强力除菌",
+        "光触媒除菌",
+        "节能",
+        "温度同步",
+        "一键杀菌",
+        "一键制冷",
+        "一键制热",
+        "一键通风",
+        "驻车通风"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "conditioner_mode(switch:Switch,mode:str,position:Optional[Position]=None)"
+}

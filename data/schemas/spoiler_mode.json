@@ -1,0 +1,29 @@
+{
+  "tool_id": "spoiler_mode",
+  "x-executor-tool-id": "spoiler_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "运动",
+        "跟随车速"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "spoiler_mode(switch:Switch,mode:str)"
+}

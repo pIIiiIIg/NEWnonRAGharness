@@ -1,0 +1,19 @@
+{
+  "tool_id": "change_camera",
+  "x-executor-tool-id": "change_camera",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "cameraType": {
+      "type": "string",
+      "enum": [
+        "前置",
+        "后置",
+        "车内",
+        "车外"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "change_camera(cameraType:Optional[str]=None)"
+}

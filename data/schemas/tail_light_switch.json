@@ -1,0 +1,22 @@
+{
+  "tool_id": "tail_light_switch",
+  "x-executor-tool-id": "tail_light_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "tail_light_switch(switch:Switch)"
+}

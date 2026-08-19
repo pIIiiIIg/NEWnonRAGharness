@@ -1,0 +1,9 @@
+{
+  "tool_id": "check_wlan",
+  "x-executor-tool-id": "check_wlan",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "check_wlan()"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "assistant_suggestion",
+  "x-executor-tool-id": "assistant_suggestion",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "assistant_suggestion(switch:Switch)"
+}

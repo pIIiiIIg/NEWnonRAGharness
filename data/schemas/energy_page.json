@@ -1,0 +1,22 @@
+{
+  "tool_id": "energy_page",
+  "x-executor-tool-id": "energy_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "energy_page(switch:Switch)"
+}

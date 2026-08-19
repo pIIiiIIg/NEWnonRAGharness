@@ -1,0 +1,22 @@
+{
+  "tool_id": "scheduled_charging_time",
+  "x-executor-tool-id": "scheduled_charging_time",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "scheduled_charging_time(switch:Switch)"
+}

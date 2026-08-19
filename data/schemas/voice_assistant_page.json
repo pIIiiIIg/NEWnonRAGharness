@@ -1,0 +1,22 @@
+{
+  "tool_id": "voice_assistant_page",
+  "x-executor-tool-id": "voice_assistant_page",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "voice_assistant_page(switch:Switch)"
+}

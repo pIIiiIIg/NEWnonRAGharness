@@ -1,0 +1,22 @@
+{
+  "tool_id": "energy_recover_switch",
+  "x-executor-tool-id": "energy_recover_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "energy_recover_switch(switch:Switch)"
+}

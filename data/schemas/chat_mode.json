@@ -1,0 +1,22 @@
+{
+  "tool_id": "chat_mode",
+  "x-executor-tool-id": "chat_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "chat_mode(switch:Switch)"
+}

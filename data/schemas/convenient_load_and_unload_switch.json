@@ -1,0 +1,22 @@
+{
+  "tool_id": "convenient_load_and_unload_switch",
+  "x-executor-tool-id": "convenient_load_and_unload_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "convenient_load_and_unload_switch(switch:Switch)"
+}

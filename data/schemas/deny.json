@@ -1,0 +1,9 @@
+{
+  "tool_id": "deny",
+  "x-executor-tool-id": "deny",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "deny()"
+}

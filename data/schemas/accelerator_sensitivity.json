@@ -1,0 +1,34 @@
+{
+  "tool_id": "accelerator_sensitivity",
+  "x-executor-tool-id": "accelerator_sensitivity",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "function": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "set"
+      ]
+    },
+    "value": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "level",
+        "percent",
+        "celsius",
+        "fahrenheit",
+        "angle",
+        "multiple",
+        "ampere",
+        "volt"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "accelerator_sensitivity(function:Function,value:Optional[Value]=None,unit:Optional[Unit]=None)"
+}

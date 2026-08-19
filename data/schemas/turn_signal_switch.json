@@ -1,0 +1,29 @@
+{
+  "tool_id": "turn_signal_switch",
+  "x-executor-tool-id": "turn_signal_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "left",
+        "right"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "turn_signal_switch(switch:Switch,position:Optional[str]=None)"
+}

@@ -1,0 +1,31 @@
+{
+  "tool_id": "reading_light_theme",
+  "x-executor-tool-id": "reading_light_theme",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "主题",
+        "舒适",
+        "清亮",
+        "清冷"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "reading_light_theme(switch:Switch,mode:str)"
+}

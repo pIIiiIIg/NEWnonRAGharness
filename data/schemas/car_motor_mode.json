@@ -1,0 +1,30 @@
+{
+  "tool_id": "car_motor_mode",
+  "x-executor-tool-id": "car_motor_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "经济",
+        "标准",
+        "运动"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_motor_mode(switch:Switch,mode:Optional[str]=None)"
+}

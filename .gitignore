@@ -1,0 +1,34 @@
+# Secrets and local configuration
+.env
+*.key
+*.pem
+config.json
+certs/
+
+# Models, datasets, media, and runtime output
+models/
+data/*
+!data/DATA_INTEGRITY.json
+!data/tool_taxonomy.json
+!data/schema_index.json
+!data/schemas/
+!data/schemas/*.json
+eval/private/
+eval/results/
+logs/
+*.bin
+*.pt
+*.safetensors
+*.wav
+*.log
+spk_emb.txt
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/

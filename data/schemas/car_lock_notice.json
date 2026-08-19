@@ -1,0 +1,30 @@
+{
+  "tool_id": "car_lock_notice",
+  "x-executor-tool-id": "car_lock_notice",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "解锁",
+        "闭锁",
+        "解闭锁"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "car_lock_notice(switch:Switch,mode:str)"
+}

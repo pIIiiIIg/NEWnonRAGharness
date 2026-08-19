@@ -1,0 +1,51 @@
+{
+  "tool_id": "sound_effect_mode",
+  "x-executor-tool-id": "sound_effect_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "自动",
+        "手动",
+        "智能",
+        "影院",
+        "空谷幽涧",
+        "纯臻人声",
+        "奢享剧院",
+        "尊享悦耳",
+        "时空旅行",
+        "ktv",
+        "音乐节",
+        "浴室",
+        "录音棚",
+        "自定义",
+        "经典",
+        "流行",
+        "柔和",
+        "爵士",
+        "摇滚",
+        "传统",
+        "澎湃",
+        "默认",
+        "超重低音",
+        "自然原声"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sound_effect_mode(switch:Switch,mode:str)"
+}

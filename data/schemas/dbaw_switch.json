@@ -1,0 +1,22 @@
+{
+  "tool_id": "dbaw_switch",
+  "x-executor-tool-id": "dbaw_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "dbaw_switch(switch:Switch)"
+}

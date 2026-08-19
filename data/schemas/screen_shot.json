@@ -1,0 +1,9 @@
+{
+  "tool_id": "screen_shot",
+  "x-executor-tool-id": "screen_shot",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "screen_shot()"
+}

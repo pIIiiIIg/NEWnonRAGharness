@@ -1,0 +1,9 @@
+{
+  "tool_id": "time_zone",
+  "x-executor-tool-id": "time_zone",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "time_zone()"
+}

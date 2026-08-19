@@ -1,0 +1,35 @@
+{
+  "tool_id": "sound_field_mode",
+  "x-executor-tool-id": "sound_field_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "主驾",
+        "副驾",
+        "前排",
+        "全车",
+        "智能",
+        "手动",
+        "立体声",
+        "自定义"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sound_field_mode(switch:Switch,mode:str)"
+}

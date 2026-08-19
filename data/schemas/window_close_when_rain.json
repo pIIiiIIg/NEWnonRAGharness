@@ -1,0 +1,22 @@
+{
+  "tool_id": "window_close_when_rain",
+  "x-executor-tool-id": "window_close_when_rain",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "window_close_when_rain(switch:Switch)"
+}

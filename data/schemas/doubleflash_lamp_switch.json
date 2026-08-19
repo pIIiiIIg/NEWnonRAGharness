@@ -1,0 +1,22 @@
+{
+  "tool_id": "doubleflash_lamp_switch",
+  "x-executor-tool-id": "doubleflash_lamp_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "doubleflash_lamp_switch(switch:Switch)"
+}

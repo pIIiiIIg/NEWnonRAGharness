@@ -1,0 +1,30 @@
+{
+  "tool_id": "privacy_mode",
+  "x-executor-tool-id": "privacy_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "普通",
+        "车内",
+        "超级"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "privacy_mode(switch:Switch,mode:optional[str]=None)"
+}

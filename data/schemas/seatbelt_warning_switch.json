@@ -1,0 +1,22 @@
+{
+  "tool_id": "seatbelt_warning_switch",
+  "x-executor-tool-id": "seatbelt_warning_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "seatbelt_warning_switch(switch:Switch)"
+}

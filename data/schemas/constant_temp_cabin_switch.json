@@ -1,0 +1,22 @@
+{
+  "tool_id": "constant_temp_cabin_switch",
+  "x-executor-tool-id": "constant_temp_cabin_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "constant_temp_cabin_switch(switch:Switch)"
+}

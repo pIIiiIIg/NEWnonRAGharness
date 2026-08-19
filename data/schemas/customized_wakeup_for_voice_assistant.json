@@ -1,0 +1,22 @@
+{
+  "tool_id": "customized_wakeup_for_voice_assistant",
+  "x-executor-tool-id": "customized_wakeup_for_voice_assistant",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "customized_wakeup_for_voice_assistant(switch:Switch)"
+}

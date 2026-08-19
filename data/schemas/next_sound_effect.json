@@ -1,0 +1,9 @@
+{
+  "tool_id": "next_sound_effect",
+  "x-executor-tool-id": "next_sound_effect",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "next_sound_effect()"
+}

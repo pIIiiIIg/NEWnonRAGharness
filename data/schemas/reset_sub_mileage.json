@@ -1,0 +1,9 @@
+{
+  "tool_id": "reset_sub_mileage",
+  "x-executor-tool-id": "reset_sub_mileage",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "reset_sub_mileage()"
+}

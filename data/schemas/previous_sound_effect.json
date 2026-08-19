@@ -1,0 +1,9 @@
+{
+  "tool_id": "previous_sound_effect",
+  "x-executor-tool-id": "previous_sound_effect",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "previous_sound_effect()"
+}

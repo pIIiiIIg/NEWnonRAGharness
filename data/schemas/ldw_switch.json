@@ -1,0 +1,22 @@
+{
+  "tool_id": "ldw_switch",
+  "x-executor-tool-id": "ldw_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ldw_switch(switch:Switch)"
+}

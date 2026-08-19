@@ -1,0 +1,22 @@
+{
+  "tool_id": "movie_mode",
+  "x-executor-tool-id": "movie_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "movie_mode(switch:Switch)"
+}

@@ -1,0 +1,29 @@
+{
+  "tool_id": "avm_view_mode",
+  "x-executor-tool-id": "avm_view_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "3D",
+        "2D"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "avm_view_mode(switch:Switch,mode:str)"
+}

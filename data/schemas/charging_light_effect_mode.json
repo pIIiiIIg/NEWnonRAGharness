@@ -1,0 +1,30 @@
+{
+  "tool_id": "charging_light_effect_mode",
+  "x-executor-tool-id": "charging_light_effect_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "星辉",
+        "游戏",
+        "守护"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "charging_light_effect_mode(switch:Switch,mode:str)"
+}

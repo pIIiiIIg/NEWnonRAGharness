@@ -1,0 +1,22 @@
+{
+  "tool_id": "touch_notice",
+  "x-executor-tool-id": "touch_notice",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "touch_notice(switch:Switch)"
+}

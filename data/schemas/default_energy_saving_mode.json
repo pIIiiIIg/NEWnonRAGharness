@@ -1,0 +1,22 @@
+{
+  "tool_id": "default_energy_saving_mode",
+  "x-executor-tool-id": "default_energy_saving_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "default_energy_saving_mode(switch:Switch)"
+}

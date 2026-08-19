@@ -1,0 +1,22 @@
+{
+  "tool_id": "sing_without_microphone",
+  "x-executor-tool-id": "sing_without_microphone",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "sing_without_microphone(switch:Switch)"
+}

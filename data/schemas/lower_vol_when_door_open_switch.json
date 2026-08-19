@@ -1,0 +1,22 @@
+{
+  "tool_id": "lower_vol_when_door_open_switch",
+  "x-executor-tool-id": "lower_vol_when_door_open_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "lower_vol_when_door_open_switch(switch:Switch)"
+}

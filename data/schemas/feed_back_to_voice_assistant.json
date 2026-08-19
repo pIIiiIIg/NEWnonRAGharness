@@ -1,0 +1,9 @@
+{
+  "tool_id": "feed_back_to_voice_assistant",
+  "x-executor-tool-id": "feed_back_to_voice_assistant",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "feed_back_to_voice_assistant()"
+}

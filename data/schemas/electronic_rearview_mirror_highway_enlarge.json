@@ -1,0 +1,22 @@
+{
+  "tool_id": "electronic_rearview_mirror_highway_enlarge",
+  "x-executor-tool-id": "electronic_rearview_mirror_highway_enlarge",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "electronic_rearview_mirror_highway_enlarge(switch:Switch)"
+}

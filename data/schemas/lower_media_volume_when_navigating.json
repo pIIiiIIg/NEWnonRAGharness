@@ -1,0 +1,22 @@
+{
+  "tool_id": "lower_media_volume_when_navigating",
+  "x-executor-tool-id": "lower_media_volume_when_navigating",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "lower_media_volume_when_navigating(switch:Switch)"
+}

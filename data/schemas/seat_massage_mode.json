@@ -1,0 +1,82 @@
+{
+  "tool_id": "seat_massage_mode",
+  "x-executor-tool-id": "seat_massage_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "波浪",
+        "猫步",
+        "蝶形",
+        "蛇形",
+        "伸展",
+        "滚动",
+        "舒缓",
+        "脉冲",
+        "推拿",
+        "敲击",
+        "热石理疗",
+        "腿部",
+        "颈部",
+        "肩部",
+        "腰部",
+        "上背部",
+        "全背部",
+        "下背部",
+        "臀部",
+        "腰背",
+        "腰臀",
+        "肩颈",
+        "全身",
+        "随机"
+      ]
+    },
+    "position": {
+      "type": "string",
+      "enum": [
+        "driver",
+        "copilot",
+        "firstRow",
+        "secondRowLeft",
+        "secondRowRight",
+        "secondRow",
+        "thirdRowLeft",
+        "thirdRowRight",
+        "thirdRow",
+        "front",
+        "back",
+        "left",
+        "right",
+        "backRight",
+        "backLeft",
+        "frontTwoRows",
+        "backTwoRows",
+        "all"
+      ]
+    },
+    "seatType": {
+      "type": "string",
+      "enum": [
+        "零重力座椅",
+        "女王座椅",
+        "舒享座椅"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "seat_massage_mode(switch:Switch,mode:str,position:Optional[Position]=None,seatType:Optional[str]=None)"
+}

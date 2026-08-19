@@ -1,0 +1,22 @@
+{
+  "tool_id": "hud_auto_luminance",
+  "x-executor-tool-id": "hud_auto_luminance",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "hud_auto_luminance(switch:Switch)；未指明打开或关闭时可以拉起本功能的设置页面"
+}

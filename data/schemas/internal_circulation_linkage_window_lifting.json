@@ -1,0 +1,22 @@
+{
+  "tool_id": "internal_circulation_linkage_window_lifting",
+  "x-executor-tool-id": "internal_circulation_linkage_window_lifting",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "internal_circulation_linkage_window_lifting(switch:Switch)"
+}

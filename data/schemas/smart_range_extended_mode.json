@@ -1,0 +1,22 @@
+{
+  "tool_id": "smart_range_extended_mode",
+  "x-executor-tool-id": "smart_range_extended_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "smart_range_extended_mode(switch:Switch)"
+}

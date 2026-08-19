@@ -1,0 +1,32 @@
+{
+  "tool_id": "hud_display_content",
+  "x-executor-tool-id": "hud_display_content",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "enum": [
+        "车速",
+        "多媒体",
+        "导航",
+        "性能",
+        "倒车影像"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "hud_display_content(switch:Switch,content:str)"
+}

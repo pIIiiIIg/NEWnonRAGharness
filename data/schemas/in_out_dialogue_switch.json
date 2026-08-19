@@ -1,0 +1,22 @@
+{
+  "tool_id": "in_out_dialogue_switch",
+  "x-executor-tool-id": "in_out_dialogue_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "in_out_dialogue_switch(switch:Switch)"
+}

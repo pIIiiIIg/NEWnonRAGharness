@@ -1,0 +1,13 @@
+{
+  "tool_id": "ambient_light_color",
+  "x-executor-tool-id": "ambient_light_color",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "color": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "ambient_light_color(color:Optional[str]=None)"
+}

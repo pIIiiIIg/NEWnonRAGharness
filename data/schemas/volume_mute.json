@@ -1,0 +1,27 @@
+{
+  "tool_id": "volume_mute",
+  "x-executor-tool-id": "volume_mute",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "volumeType": {
+      "type": "string",
+      "enum": [
+        "报警音",
+        "音乐",
+        "媒体",
+        "导航",
+        "通话",
+        "闹钟",
+        "麦克风",
+        "来电提示音",
+        "伴奏",
+        "混响",
+        "人声",
+        "语音交互"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "volume_mute(volumeType:Optional[str]=None)"
+}

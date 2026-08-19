@@ -1,0 +1,22 @@
+{
+  "tool_id": "noise_reduction",
+  "x-executor-tool-id": "noise_reduction",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "noise_reduction(switch:Switch)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "assistant_improvement_record",
+  "x-executor-tool-id": "assistant_improvement_record",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "assistant_improvement_record(switch:Switch)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "charging_protection",
+  "x-executor-tool-id": "charging_protection",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "charging_protection(switch:Switch)"
+}

@@ -1,0 +1,30 @@
+{
+  "tool_id": "door_sill_step_mode",
+  "x-executor-tool-id": "door_sill_step_mode",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "保持关闭",
+        "自动开启",
+        "临时开启"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "door_sill_step_mode(switch:Switch,mode:str)"
+}

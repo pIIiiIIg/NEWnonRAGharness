@@ -1,0 +1,9 @@
+{
+  "tool_id": "random_sound_effect",
+  "x-executor-tool-id": "random_sound_effect",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "x-tool-detail": "random_sound_effect()"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "easy_steering_switch",
+  "x-executor-tool-id": "easy_steering_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "easy_steering_switch(switch:Switch)"
+}

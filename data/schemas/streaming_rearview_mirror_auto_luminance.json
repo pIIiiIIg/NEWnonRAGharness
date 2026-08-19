@@ -1,0 +1,22 @@
+{
+  "tool_id": "streaming_rearview_mirror_auto_luminance",
+  "x-executor-tool-id": "streaming_rearview_mirror_auto_luminance",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "streaming_rearview_mirror_auto_luminance(switch:Switch)"
+}

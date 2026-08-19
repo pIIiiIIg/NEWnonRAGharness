@@ -1,0 +1,22 @@
+{
+  "tool_id": "width_indication_auxiliary_project_switch",
+  "x-executor-tool-id": "width_indication_auxiliary_project_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "width_indication_auxiliary_project_switch(switch:Switch)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "mobile_network_switch",
+  "x-executor-tool-id": "mobile_network_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "mobile_network_switch(switch:Switch)"
+}

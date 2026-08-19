@@ -1,0 +1,17 @@
+{
+  "tool_id": "change_system_language",
+  "x-executor-tool-id": "change_system_language",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "languageName": {
+      "type": "string",
+      "enum": [
+        "中文",
+        "英文"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "change_system_language(languageName:str)"
+}

@@ -1,0 +1,19 @@
+{
+  "tool_id": "take_self_photo",
+  "x-executor-tool-id": "take_self_photo",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "cameraType": {
+      "type": "string",
+      "enum": [
+        "前置",
+        "后置",
+        "车内",
+        "车外"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "take_self_photo(cameraType:Optional[str]=None)"
+}

@@ -1,0 +1,22 @@
+{
+  "tool_id": "suspension_height_followSpeed",
+  "x-executor-tool-id": "suspension_height_followSpeed",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "suspension_height_followSpeed(switch:Switch)"
+}

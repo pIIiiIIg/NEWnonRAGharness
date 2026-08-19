@@ -1,0 +1,22 @@
+{
+  "tool_id": "time_ventilation_switch",
+  "x-executor-tool-id": "time_ventilation_switch",
+  "schema_status": "canonical",
+  "type": "object",
+  "properties": {
+    "switch": {
+      "type": "string",
+      "enum": [
+        "open",
+        "close",
+        "lock",
+        "unlock",
+        "pause",
+        "openSettingPage",
+        "closeSettingPage"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "x-tool-detail": "time_ventilation_switch(switch:Switch)"
+}
