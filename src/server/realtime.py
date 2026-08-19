@@ -106,6 +106,11 @@ class RealtimeSession:
         if text and text != self._last_text:
             self._last_text = text
             await self.emit("transcript.partial", {"text": text})
+            speculate = getattr(self.classifier, "submit_partial", None)
+            if speculate and self.turn_id:
+                outcome = speculate(self.turn_id, text)
+                if inspect.isawaitable(outcome):
+                    await outcome
         if state.is_turn_end:
             await self.commit(text or self._last_text, reason="soulx")
 
@@ -128,7 +133,13 @@ class RealtimeSession:
         context_parts: list[str] = []
         try:
             started = time.perf_counter()
-            result = await classify(self.classifier, transcript)
+            finalize = getattr(self.classifier, "finalize", None)
+            if finalize and self.turn_id:
+                result = finalize(self.turn_id, transcript, self._turn_ended_at)
+                if inspect.isawaitable(result):
+                    result = await result
+            else:
+                result = await classify(self.classifier, transcript)
             result_payload = payload(result)
             result_payload.setdefault(
                 "latency_ms", round((time.perf_counter() - started) * 1000, 1)
@@ -228,6 +239,11 @@ class RealtimeSession:
 
     async def interrupt(self, reason: str = "client") -> None:
         await self.text_model.cancel()
+        cancel_speculation = getattr(self.classifier, "cancel", None)
+        if cancel_speculation:
+            outcome = cancel_speculation()
+            if inspect.isawaitable(outcome):
+                await outcome
         if self._processing and not self._processing.done():
             self._processing.cancel()
             await asyncio.gather(self._processing, return_exceptions=True)

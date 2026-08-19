@@ -13,11 +13,12 @@ import httpx
 from agenda.engine import AgendaTask, TaskAgenda, ToolReceipt
 from context.assembler import ContextAssembler
 from intent.interfaces import ParallelPlan
-from intent.parallel_planner import ParallelIntentPlanner
 from intent.taxonomy import StaticTaxonomy
 from routing.enhancement import EnhancementFlags, TaskEnhancer
 from routing.param_compiler import ParameterCompiler
 from routing.schema_store import LazySchemaStore
+
+from .classifier_factory import build_parallel_classifier
 
 
 def data_directory() -> Path:
@@ -68,12 +69,7 @@ def build_classifier() -> Any:
             "canonical 546-tool taxonomy is required; "
             "set NONRAG_ALLOW_INCOMPLETE_DATA=1 only for isolated tests"
         )
-    mode = os.getenv("INTENT_CLASSIFIER", "prompt").strip().lower()
-    if mode != "prompt":
-        raise ValueError(
-            "parallel non-split planning currently requires INTENT_CLASSIFIER=prompt"
-        )
-    return ParallelIntentPlanner(taxonomy, OpenAICompletion())
+    return build_parallel_classifier(taxonomy, OpenAICompletion())
 
 
 class HttpToolExecutor:

@@ -37,6 +37,11 @@ class ClassificationPath:
     decisions: tuple[LevelDecision, ...]
     needs_clarification: bool = False
     reason: str | None = None
+    source: str = "unknown"
+    fallback_reason: str | None = None
+    wall_latency_ms: float | None = None
+    eos_visible_latency_ms: float | None = None
+    speculative_reused: bool = False
 
     @property
     def tool_id(self) -> str | None:
@@ -73,6 +78,11 @@ class ParallelPlan:
     tasks: tuple[PlannedTask, ...]
     needs_clarification: bool = False
     reason: str | None = None
+    source: str = "unknown"
+    fallback_reason: str | None = None
+    wall_latency_ms: float | None = None
+    eos_visible_latency_ms: float | None = None
+    speculative_reused: bool = False
 
     @property
     def decisions(self) -> tuple[LevelDecision, ...]:
