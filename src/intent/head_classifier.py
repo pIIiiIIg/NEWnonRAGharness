@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import urllib.request
 from typing import Any
 
@@ -23,11 +24,13 @@ class QwenIntentHeadClassifier:
         *,
         timeout_seconds: float = 2.0,
         min_confidence: float = 0.55,
+        require_distributions: bool = True,
     ) -> None:
         self.taxonomy = taxonomy
         self.endpoint = endpoint
         self.timeout_seconds = timeout_seconds
         self.min_confidence = min_confidence
+        self.require_distributions = require_distributions
 
     def _request(self, query: str) -> dict[str, Any]:
         request = urllib.request.Request(
@@ -62,8 +65,42 @@ class QwenIntentHeadClassifier:
                 raise IntentHeadSidecarError(
                     f"sidecar escaped {level.value} candidates: {selected}"
                 )
+            posteriors = self._numeric_distribution(row.get("posteriors"))
+            logits = self._numeric_distribution(row.get("logits"), probability=False)
+            if logits and not posteriors:
+                peak = max(logits.values())
+                normalizer = sum(math.exp(value - peak) for value in logits.values())
+                posteriors = {
+                    key: math.exp(value - peak) / normalizer
+                    for key, value in logits.items()
+                }
+            if self.require_distributions and not posteriors:
+                raise IntentHeadSidecarError(
+                    f"missing complete {level.value} posterior/logits"
+                )
+            if posteriors:
+                if set(posteriors) != allowed:
+                    raise IntentHeadSidecarError(
+                        f"incomplete {level.value} posterior: expected {len(allowed)}, "
+                        f"received {len(posteriors)}"
+                    )
+                total = sum(posteriors.values())
+                if not 0.999 <= total <= 1.001:
+                    raise IntentHeadSidecarError(
+                        f"{level.value} posterior must sum to one"
+                    )
+                confidence = posteriors[selected]
             decisions.append(
-                LevelDecision(level, selected, confidence, len(allowed), latency_ms, row)
+                LevelDecision(
+                    level,
+                    selected,
+                    confidence,
+                    len(allowed),
+                    latency_ms,
+                    row,
+                    tuple(sorted(posteriors.items())),
+                    tuple(sorted(logits.items())),
+                )
             )
             if level is IntentLevel.L0 and selected != "tool":
                 break
@@ -77,3 +114,24 @@ class QwenIntentHeadClassifier:
             needs_clarification=low is not None,
             reason=f"low_confidence:{low.level.value}" if low else None,
         )
+
+    @staticmethod
+    def _numeric_distribution(
+        value: Any, *, probability: bool = True
+    ) -> dict[str, float]:
+        if value is None:
+            return {}
+        if isinstance(value, list):
+            try:
+                value = {str(row["id"]): row["value"] for row in value}
+            except (KeyError, TypeError) as exc:
+                raise IntentHeadSidecarError("malformed distribution") from exc
+        if not isinstance(value, dict):
+            raise IntentHeadSidecarError("distribution must be an object")
+        try:
+            result = {str(key): float(item) for key, item in value.items()}
+        except (TypeError, ValueError) as exc:
+            raise IntentHeadSidecarError("distribution must be numeric") from exc
+        if probability and any(not 0 <= item <= 1 for item in result.values()):
+            raise IntentHeadSidecarError("posterior probability outside [0,1]")
+        return result

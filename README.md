@@ -16,6 +16,14 @@ The runtime never invokes BM25, vector search, card retrieval, or top-k tool
 selection. Candidate sets are deterministic children of a versioned static
 taxonomy.
 
+`NONRAG_AGENDA_STRATEGY=parallel|serial` keeps both execution contracts in one
+branch. Parallel performs one whole-query plan and never calls the splitter;
+serial splits conservatively and classifies each task-local query in order.
+Hybrid Head execution uses `NonRAGDecisionFrontier`: complete calibrated
+posteriors define a capped static authorization set, then candidate-only
+CMTF/router scoring and tool-specific typed parameter compilation run. See
+`docs/cmtf-math.md`.
+
 ## Data integrity
 
 The canonical source is `/home/work/w30083650/car_control_tools.json`: 546

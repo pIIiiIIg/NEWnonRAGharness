@@ -29,6 +29,12 @@ class LevelDecision:
     candidate_count: int
     latency_ms: float
     raw: dict[str, Any] = field(default_factory=dict)
+    posteriors: tuple[tuple[str, float], ...] = ()
+    logits: tuple[tuple[str, float], ...] = ()
+
+    def posterior(self) -> dict[str, float]:
+        """Return the complete calibrated distribution emitted by the Head."""
+        return dict(self.posteriors)
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,9 @@
+scope,stage,tool_accuracy,parameter_semantic_accuracy,p50_ms,p90_ms,p95_ms,fallback_ratio,claim
+historical_6474,raw,0.8377,0.4045,,,,,historical_not_new
+historical_6474,frontier_cmtf,0.8669,0.5000,,,,,historical_not_new
+historical_6474,router,0.9757,0.5366,,,,,historical_not_new
+historical_6474,typed_param,0.9734,0.8596,,,,,historical_not_new
+real_latency_n100,legacy_prompt,,,4686.10,5051.15,5133.01,0.00,real_fixed_sample
+real_latency_n100,fast_prompt,,,1575.63,3590.13,3650.70,0.00,real_fixed_sample
+real_latency_n100,head_only,,,20.79,22.82,23.73,0.00,real_fixed_sample
+real_latency_n100,hybrid_pre_frontier,,,1386.61,3290.58,3681.20,0.66,real_fixed_sample

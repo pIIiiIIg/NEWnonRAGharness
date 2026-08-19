@@ -22,6 +22,7 @@ from .interfaces import (
     ParallelPlan,
     PlannedTask,
 )
+from .decision_frontier import NonRAGDecisionFrontier
 from .taxonomy import StaticTaxonomy
 
 Completion = Callable[[str], str | Awaitable[str]]
@@ -264,21 +265,78 @@ def calibrate_path(
         params = calibration.get(decision.level.value, {})
         scale = float(params.get("scale", 1.0))
         bias = float(params.get("bias", 0.0))
-        raw = min(max(decision.confidence, 1e-6), 1 - 1e-6)
-        logit = math.log(raw / (1 - raw))
-        calibrated = 1 / (1 + math.exp(-(scale * logit + bias)))
+        evidence_weight = float(params.get("evidence_weight", 0.0))
+        evidence = float(decision.raw.get("deterministic_evidence", 0.0))
+        posterior = decision.posterior()
+        calibrated_posterior: dict[str, float] = {}
+        if posterior:
+            transformed = {
+                candidate: (
+                    scale * math.log(max(probability, 1e-12))
+                    + (bias + evidence_weight * evidence
+                       if candidate == decision.candidate_id else 0.0)
+                )
+                for candidate, probability in posterior.items()
+            }
+            peak = max(transformed.values())
+            denominator = sum(math.exp(value - peak) for value in transformed.values())
+            calibrated_posterior = {
+                candidate: math.exp(value - peak) / denominator
+                for candidate, value in transformed.items()
+            }
+            calibrated = calibrated_posterior[decision.candidate_id]
+        else:
+            raw = min(max(decision.confidence, 1e-6), 1 - 1e-6)
+            logit = math.log(raw / (1 - raw))
+            calibrated = 1 / (
+                1 + math.exp(-(scale * logit + bias + evidence_weight * evidence))
+            )
         decisions.append(
             replace(
                 decision,
                 confidence=calibrated,
+                posteriors=tuple(sorted(calibrated_posterior.items()))
+                if calibrated_posterior
+                else decision.posteriors,
                 raw={
                     **decision.raw,
                     "raw_confidence": decision.confidence,
                     "calibrated_confidence": calibrated,
+                    **(
+                        {
+                            "tool_posteriors": _calibrate_distribution(
+                                decision.raw["tool_posteriors"],
+                                decision.candidate_id,
+                                scale,
+                                bias + evidence_weight * evidence,
+                            )
+                        }
+                        if isinstance(decision.raw.get("tool_posteriors"), Mapping)
+                        else {}
+                    ),
                 },
             )
         )
     return replace(path, decisions=tuple(decisions))
+
+
+def _calibrate_distribution(
+    posterior: Mapping[str, Any],
+    selected_id: str,
+    scale: float,
+    selected_bias: float,
+) -> dict[str, float]:
+    transformed = {
+        str(candidate): scale * math.log(max(float(probability), 1e-12))
+        + (selected_bias if str(candidate) == selected_id else 0.0)
+        for candidate, probability in posterior.items()
+    }
+    peak = max(transformed.values())
+    denominator = sum(math.exp(value - peak) for value in transformed.values())
+    return {
+        candidate: math.exp(value - peak) / denominator
+        for candidate, value in transformed.items()
+    }
 
 
 def thresholds_from_env() -> dict[IntentLevel, float]:
@@ -291,6 +349,67 @@ def thresholds_from_env() -> dict[IntentLevel, float]:
     }
 
 
+def _apply_frontier(
+    path: ClassificationPath,
+    frontier: NonRAGDecisionFrontier | None,
+    taxonomy: StaticTaxonomy,
+) -> ClassificationPath:
+    if frontier is None or path.tool_id is None:
+        return path
+    outcome = frontier.decide(path)
+    if outcome.selected_tool_id is None:
+        return path
+    selected_tool = taxonomy.tool(outcome.selected_tool_id)
+    selected_toolset = taxonomy.toolset(str(selected_tool["toolset_id"]))
+    hierarchy = {
+        IntentLevel.SUPERCLASS: str(selected_toolset["superclass_id"]),
+        IntentLevel.TOOLSET: str(selected_tool["toolset_id"]),
+        IntentLevel.TOOL: outcome.selected_tool_id,
+    }
+    scores = {row.tool_id: row for row in outcome.scores}
+    decisions = []
+    for decision in path.decisions:
+        candidate_id = hierarchy.get(decision.level, decision.candidate_id)
+        confidence = decision.confidence
+        level_posterior = decision.posterior()
+        if candidate_id != decision.candidate_id and candidate_id in level_posterior:
+            confidence = level_posterior[candidate_id]
+        if (
+            decision.level is IntentLevel.TOOL
+            and candidate_id != decision.candidate_id
+            and candidate_id in scores
+        ):
+            confidence = math.exp(scores[candidate_id].head_log_probability)
+        raw = decision.raw
+        if decision.level is IntentLevel.TOOL:
+            raw = {
+                **raw,
+                "authorized_tool_ids": outcome.authorized_tool_ids,
+                "frontier_trace": outcome.trace,
+                "tool_scores": [
+                    {
+                        "tool_id": row.tool_id,
+                        "head_log_probability": row.head_log_probability,
+                        "cmtf": row.cmtf,
+                        "router_cue": row.router_cue,
+                        "risk": row.risk,
+                        "score": row.score,
+                        "authorized": row.authorized,
+                    }
+                    for row in outcome.scores
+                ],
+            }
+        decisions.append(
+            replace(
+                decision,
+                candidate_id=candidate_id,
+                confidence=confidence,
+                raw=raw,
+            )
+        )
+    return replace(path, decisions=tuple(decisions))
+
+
 class HybridIntentClassifier:
     """Head-first path classifier with configurable prompt fallback."""
 
@@ -301,12 +420,14 @@ class HybridIntentClassifier:
         *,
         thresholds: Mapping[IntentLevel, float] | None = None,
         calibration: Mapping[str, Mapping[str, float]] | None = None,
+        frontier: NonRAGDecisionFrontier | None = None,
     ) -> None:
         self.head = head
         self.prompt = prompt
         self.taxonomy = head.taxonomy
         self.thresholds = dict(thresholds or thresholds_from_env())
         self.calibration = dict(calibration or {})
+        self.frontier = frontier
         self.fallback_count = 0
         self.total_count = 0
 
@@ -324,6 +445,10 @@ class HybridIntentClassifier:
             levels = {row.level for row in path.decisions}
             if IntentLevel.TOOL not in levels:
                 return "category_conflict:incomplete_tool_path"
+            if self.frontier is not None:
+                frontier = self.frontier.decide(path)
+                if frontier.needs_clarification:
+                    return f"frontier:{frontier.reason}"
         return None
 
     async def classify(self, query: str) -> ClassificationPath:
@@ -333,6 +458,7 @@ class HybridIntentClassifier:
             head_path = calibrate_path(
                 await self.head.classify(query), self.calibration
             )
+            head_path = _apply_frontier(head_path, self.frontier, self.taxonomy)
             fallback_reason = self._fallback_reason(head_path)
         except Exception as exc:
             fallback_reason = f"head_error:{type(exc).__name__}"
@@ -366,12 +492,14 @@ class ParallelHybridClassifier:
         *,
         thresholds: Mapping[IntentLevel, float] | None = None,
         calibration: Mapping[str, Mapping[str, float]] | None = None,
+        frontier: NonRAGDecisionFrontier | None = None,
     ) -> None:
         self.head = head
         self.planner = planner
         self.taxonomy = head.taxonomy
         self.thresholds = dict(thresholds or thresholds_from_env())
         self.calibration = dict(calibration or {})
+        self.frontier = frontier
         self.fallback_count = 0
         self.total_count = 0
 
@@ -389,6 +517,10 @@ class ParallelHybridClassifier:
                 )
         if path.decisions[0].candidate_id == "tool" and path.tool_id is None:
             return "category_conflict:incomplete_tool_path"
+        if self.frontier is not None:
+            frontier = self.frontier.decide(path)
+            if frontier.needs_clarification:
+                return f"frontier:{frontier.reason}"
         return None
 
     async def classify(self, query: str) -> ParallelPlan:
@@ -398,6 +530,7 @@ class ParallelHybridClassifier:
             head_path = calibrate_path(
                 await self.head.classify(query), self.calibration
             )
+            head_path = _apply_frontier(head_path, self.frontier, self.taxonomy)
             reason = self._fallback_reason(query, head_path)
         except Exception as exc:
             head_path = None
@@ -434,10 +567,17 @@ class ParallelHybridClassifier:
             )
         toolset = str(selected[IntentLevel.TOOLSET])
         tool_id = str(selected[IntentLevel.TOOL])
-        candidates = tuple(
-            row.id
-            for row in self.taxonomy.candidates(IntentLevel.TOOL, (toolset,))
-        )
+        if self.frontier is not None:
+            frontier = self.frontier.decide(head_path)
+            candidates = frontier.authorized_tool_ids
+            if frontier.selected_tool_id is not None:
+                tool_id = frontier.selected_tool_id
+                toolset = str(self.taxonomy.tool(tool_id)["toolset_id"])
+        else:
+            candidates = tuple(
+                row.id
+                for row in self.taxonomy.candidates(IntentLevel.TOOL, (toolset,))
+            )
         return ParallelPlan(
             query,
             (

@@ -1,0 +1,89 @@
+{
+  "status": "partial_real_artifacts_no_new_model_run",
+  "generated_at": "2026-08-19",
+  "provenance": {
+    "latency_source": "eval/results/latency-first-20260819-n100/latency.summary.json",
+    "historical_cmtf_source": "fullduplexharness/.h20tmp/scoreboard_out/CMTF_VERSION_SCOREBOARD.md",
+    "latency_sample_size": 100,
+    "historical_scorable_rows": 6474,
+    "new_6478_prompt_run": false,
+    "mock_rows": false
+  },
+  "latency_real_n100": [
+    {
+      "mode": "legacy_prompt",
+      "p50_ms": 4686.1,
+      "p90_ms": 5051.15,
+      "p95_ms": 5133.01,
+      "fallback_ratio": 0.0
+    },
+    {
+      "mode": "fast_prompt",
+      "p50_ms": 1575.63,
+      "p90_ms": 3590.13,
+      "p95_ms": 3650.7,
+      "fallback_ratio": 0.0
+    },
+    {
+      "mode": "head_only",
+      "p50_ms": 20.79,
+      "p90_ms": 22.82,
+      "p95_ms": 23.73,
+      "fallback_ratio": 0.0
+    },
+    {
+      "mode": "hybrid_pre_frontier",
+      "p50_ms": 1386.61,
+      "p90_ms": 3290.58,
+      "p95_ms": 3681.2,
+      "fallback_ratio": 0.66
+    }
+  ],
+  "historical_cmtf_not_new": [
+    {
+      "stage": "raw",
+      "tool_accuracy": 0.8377,
+      "parameter_semantic_accuracy": 0.4045
+    },
+    {
+      "stage": "frontier_cmtf",
+      "tool_accuracy": 0.8669,
+      "parameter_semantic_accuracy": 0.5
+    },
+    {
+      "stage": "router",
+      "tool_accuracy": 0.9757,
+      "parameter_semantic_accuracy": 0.5366
+    },
+    {
+      "stage": "typed_param",
+      "tool_accuracy": 0.9734,
+      "parameter_semantic_accuracy": 0.8596
+    }
+  ],
+  "taxonomy": {
+    "canonical_tools": 546,
+    "nonempty_toolsets": 96,
+    "current_superclasses": 10,
+    "candidate_range": [
+      25,
+      35
+    ],
+    "selected_midclass_count": null,
+    "selection_blocker": "No real Head train+calibration prediction artifact was available locally; holdout cannot be used to choose K.",
+    "mapping_migration": "data/taxonomy_migration_v2.json"
+  },
+  "implementation": {
+    "formula": "log(P_head(t|q)) + alpha*CMTF + beta*RouterCue - gamma*Risk",
+    "authorization_source": "bounded static classifier posterior",
+    "retrieval": false,
+    "parallel_splitter": false,
+    "port_8007_touched": false
+  },
+  "unmeasured": [
+    "post-frontier fallback reduction",
+    "new Head strict-holdout accuracy and oracle funnels",
+    "new serial versus parallel cumulative ablation",
+    "H20 post-migration latency"
+  ]
+}

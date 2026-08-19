@@ -1,0 +1,91 @@
+{
+  "format_version": 2,
+  "stable_id_policy": "tool and Toolset IDs are unchanged; only parent mappings migrate",
+  "source_taxonomy_sha256": "bf7e9d9d1218c266392ca85ad07ff9708eab78af8bdaaad47d28b07c33c08214",
+  "changes": [
+    {
+      "toolset_id": "toolset_1c65040eb0",
+      "label": "遮阳帘",
+      "from": "system",
+      "to": "body",
+      "reason": "physical body aperture, not system catch-all"
+    },
+    {
+      "toolset_id": "toolset_5d48f78bb0",
+      "label": "光感天幕",
+      "from": "system",
+      "to": "body",
+      "reason": "roof glazing/shade hardware"
+    },
+    {
+      "toolset_id": "toolset_6be491b76b",
+      "label": "提示音",
+      "from": "system",
+      "to": "media",
+      "reason": "audio output semantics"
+    },
+    {
+      "toolset_id": "toolset_e5ac8e2f09",
+      "label": "燃油补电",
+      "from": "system",
+      "to": "energy",
+      "reason": "energy management semantics"
+    },
+    {
+      "toolset_id": "toolset_2d0c6750f8",
+      "label": "光场屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_f46835ea2b",
+      "label": "中控屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_24096186b4",
+      "label": "副驾屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_ed9b93c24d",
+      "label": "仪表屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_57176741ae",
+      "label": "吸顶屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_1be2958617",
+      "label": "通用屏幕设置",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display settings"
+    },
+    {
+      "toolset_id": "toolset_4f98dc474e",
+      "label": "扶手屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    },
+    {
+      "toolset_id": "toolset_ca414a75a2",
+      "label": "远端屏",
+      "from": "system",
+      "to": "lighting",
+      "reason": "display hardware"
+    }
+  ]
+}

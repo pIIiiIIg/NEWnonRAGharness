@@ -80,13 +80,31 @@ class Predictor:
             probabilities = torch.softmax(selected_logits, dim=0)
             local_index = int(probabilities.argmax())
             selected = self.labels[level][label_ids[local_index]]
-            decisions.append(
-                {
-                    "level": level,
-                    "id": selected,
-                    "confidence": float(probabilities[local_index]),
-                    "latency_ms": latency if level == "l0" else 0.0,
+            local_labels = [self.labels[level][index] for index in label_ids]
+            row = {
+                "level": level,
+                "id": selected,
+                "confidence": float(probabilities[local_index]),
+                "latency_ms": latency if level == "l0" else 0.0,
+                "posteriors": {
+                    label: float(probability)
+                    for label, probability in zip(local_labels, probabilities)
+                },
+                "logits": {
+                    label: float(value)
+                    for label, value in zip(local_labels, selected_logits)
+                },
+            }
+            if level == "tool":
+                global_probabilities = torch.softmax(logits[level][0], dim=0)
+                row["tool_posteriors"] = {
+                    label: float(probability)
+                    for label, probability in zip(
+                        self.labels[level], global_probabilities
+                    )
                 }
+            decisions.append(
+                row
             )
             if level == "l0" and selected != "tool":
                 break

@@ -18,7 +18,7 @@ from routing.enhancement import EnhancementFlags, TaskEnhancer
 from routing.param_compiler import ParameterCompiler
 from routing.schema_store import LazySchemaStore
 
-from .classifier_factory import build_parallel_classifier
+from .classifier_factory import build_strategy_classifier
 
 
 def data_directory() -> Path:
@@ -69,7 +69,7 @@ def build_classifier() -> Any:
             "canonical 546-tool taxonomy is required; "
             "set NONRAG_ALLOW_INCOMPLETE_DATA=1 only for isolated tests"
         )
-    return build_parallel_classifier(taxonomy, OpenAICompletion())
+    return build_strategy_classifier(taxonomy, OpenAICompletion())
 
 
 class HttpToolExecutor:

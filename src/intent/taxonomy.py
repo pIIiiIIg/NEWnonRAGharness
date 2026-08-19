@@ -56,9 +56,29 @@ class StaticTaxonomy:
             self._by_superclass.setdefault(item["superclass_id"], []).append(item)
 
     @classmethod
-    def from_path(cls, path: str | Path) -> "StaticTaxonomy":
-        with Path(path).open("r", encoding="utf-8") as handle:
-            return cls(json.load(handle))
+    def from_path(
+        cls, path: str | Path, migration_path: str | Path | None = None
+    ) -> "StaticTaxonomy":
+        source = Path(path)
+        with source.open("r", encoding="utf-8") as handle:
+            document = json.load(handle)
+        if migration_path is None:
+            candidate = source.with_name("taxonomy_migration_v2.json")
+            migration_path = candidate if candidate.exists() else None
+        if migration_path is not None:
+            migration = json.loads(Path(migration_path).read_text(encoding="utf-8"))
+            by_id = {row["id"]: row for row in document.get("toolsets", [])}
+            for change in migration.get("changes", []):
+                row = by_id.get(change.get("toolset_id"))
+                if row is None:
+                    raise TaxonomyError("migration references an unknown Toolset")
+                if row.get("superclass_id") != change.get("from"):
+                    raise TaxonomyError("migration source parent does not match taxonomy")
+                row["superclass_id"] = change["to"]
+            document.setdefault("integrity", {})["mapping_migration_version"] = (
+                migration.get("format_version")
+            )
+        return cls(document)
 
     def candidates(
         self, level: IntentLevel, parent_ids: Sequence[str] = ()

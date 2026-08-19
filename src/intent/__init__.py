@@ -1,5 +1,6 @@
 """Non-RAG hierarchical intent classification."""
 
+from .decision_frontier import FrontierPolicy, NonRAGDecisionFrontier
 from .head_classifier import QwenIntentHeadClassifier
 from .interfaces import (
     ClassificationPath,
@@ -14,8 +15,10 @@ from .taxonomy import StaticTaxonomy
 
 __all__ = [
     "ClassificationPath",
+    "FrontierPolicy",
     "IntentClassifier",
     "IntentLevel",
+    "NonRAGDecisionFrontier",
     "ParallelIntentPlanner",
     "ParallelPlan",
     "PlannedTask",
