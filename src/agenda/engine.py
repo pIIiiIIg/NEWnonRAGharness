@@ -27,6 +27,8 @@ class AgendaTask:
     status: TaskStatus = TaskStatus.TODO
     attempts: int = 0
     depends_on: tuple[str, ...] = ()
+    tool_id: str | None = None
+    enhancement_trace: list[dict[str, Any]] = field(default_factory=list)
     result: Any = None
     error: str | None = None
 

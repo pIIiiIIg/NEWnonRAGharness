@@ -15,6 +15,7 @@ from intent.head_classifier import QwenIntentHeadClassifier
 from intent.interfaces import ClassificationPath, IntentLevel
 from intent.prompt_classifier import PromptClassifier
 from intent.taxonomy import StaticTaxonomy
+from routing.enhancement import EnhancementFlags, SerialTaskEnhancer
 from routing.param_compiler import ParameterCompiler
 from routing.schema_store import LazySchemaStore
 
@@ -124,6 +125,8 @@ class IntegratedAgenda:
         self.taxonomy: StaticTaxonomy = classifier.taxonomy
         self.schemas = LazySchemaStore(data_directory())
         self.compiler = ParameterCompiler()
+        self.enhancement_flags = EnhancementFlags.from_env()
+        self.enhancer = SerialTaskEnhancer(self.taxonomy, self.enhancement_flags)
         self.executor = executor or HttpToolExecutor()
         self.assembler = ContextAssembler()
 
@@ -136,6 +139,8 @@ class IntegratedAgenda:
                 "status": task.status.value,
                 "attempts": task.attempts,
                 "depends_on": list(task.depends_on),
+                "tool_id": task.tool_id,
+                "enhancement_trace": list(task.enhancement_trace),
                 "error": task.error,
             }
             for task in agenda.tasks
@@ -152,6 +157,17 @@ class IntegratedAgenda:
             None,
         )
         return tool.confidence if tool else 0.0
+
+    @staticmethod
+    def _selected(path: ClassificationPath, level: IntentLevel) -> str | None:
+        return next(
+            (
+                row.candidate_id
+                for row in reversed(path.decisions)
+                if row.level is level
+            ),
+            None,
+        )
 
     async def run(
         self, text: str, classification: ClassificationPath
@@ -187,16 +203,50 @@ class IntegratedAgenda:
                         True,
                         payload={"kind": "conversation", "query": active.query},
                     )
-                schema = self.schemas.load(tool_id)
+                toolset_id = self._selected(path, IntentLevel.TOOLSET)
+                if not toolset_id:
+                    return ToolReceipt(
+                        active.id, False, error="missing_classified_toolset"
+                    )
+                corrected_tool, correction_trace = self.enhancer.correct_tool(
+                    active.query, tool_id, toolset_id
+                )
+                active.tool_id = corrected_tool
+                active.enhancement_trace.extend(correction_trace)
+                schema = self.schemas.load(corrected_tool)
                 try:
                     executor_id = str(
-                        self.taxonomy.tool(tool_id).get("executor_id") or tool_id
+                        self.taxonomy.tool(corrected_tool).get("executor_id")
+                        or corrected_tool
+                    )
+                    compile_query = (
+                        active.query
+                        if self.enhancement_flags.param_compiler
+                        else ""
                     )
                     compiled = self.compiler.compile(
-                        active.query,
+                        compile_query,
                         {},
                         schema,
                         classification_confidence=self._confidence(path),
+                    )
+                    active.enhancement_trace.append(
+                        {
+                            "stage": "param_compiler",
+                            "before": {},
+                            "after": dict(compiled.arguments),
+                            "changed": bool(compiled.arguments),
+                            "reason": (
+                                compiled.reason
+                                or (
+                                    "task_query_compiled"
+                                    if self.enhancement_flags.param_compiler
+                                    else "disabled_validation_only"
+                                )
+                            ),
+                            "query_source": "split_task_query",
+                            "task_query": compile_query,
+                        }
                     )
                     if compiled.needs_clarification:
                         return ToolReceipt(
@@ -209,7 +259,7 @@ class IntegratedAgenda:
                         active, executor_id, compiled.arguments
                     )
                 finally:
-                    self.schemas.release(tool_id)
+                    self.schemas.release(corrected_tool)
 
             completed = await agenda.run_next(execute)
             if completed is None:
@@ -218,7 +268,7 @@ class IntegratedAgenda:
             yield {
                 "type": "tool.receipt",
                 "task_id": receipt.task_id,
-                "tool_id": path.tool_id,
+                "tool_id": task.tool_id or path.tool_id,
                 "success": receipt.success,
                 "payload": receipt.payload,
                 "error": receipt.error,
