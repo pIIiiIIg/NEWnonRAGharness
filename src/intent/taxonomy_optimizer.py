@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Iterable, Mapping, Sequence
 
 from .taxonomy import StaticTaxonomy
@@ -135,7 +136,10 @@ class ConfusionPartitionOptimizer:
             edges[edge] = edges.get(edge, 0.0) + float(row.get("weight", 1.0))
         return edges
 
-    def _cluster_profile(self, members: Sequence[str]) -> tuple[set[str], set[str], int]:
+    @lru_cache(maxsize=None)
+    def _cluster_profile(
+        self, members: tuple[str, ...]
+    ) -> tuple[frozenset[str], frozenset[str], int]:
         resources: set[str] = set()
         risks: set[str] = set()
         tool_count = 0
@@ -147,7 +151,7 @@ class ConfusionPartitionOptimizer:
                 resources.add(str(tool.get("resource_id") or tool.get("component") or toolset))
                 risks.add(str(tool.get("risk_level") or "normal"))
                 tool_count += 1
-        return resources, risks, tool_count
+        return frozenset(resources), frozenset(risks), tool_count
 
     @staticmethod
     def _tool_level():

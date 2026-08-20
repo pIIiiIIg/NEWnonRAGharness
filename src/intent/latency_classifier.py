@@ -55,11 +55,11 @@ def _parse_json_once(text: str) -> tuple[dict[str, Any], bool]:
         if repaired.startswith("```"):
             repaired = repaired.removeprefix("```json").removeprefix("```")
             repaired = repaired.removesuffix("```").strip()
-        start, end = repaired.find("{"), repaired.rfind("}")
-        if start < 0 or end <= start:
+        start = repaired.find("{")
+        if start < 0:
             raise FastPromptError("prompt returned invalid JSON")
         try:
-            value = json.loads(repaired[start : end + 1])
+            value, _ = json.JSONDecoder().raw_decode(repaired[start:])
         except json.JSONDecodeError as exc:
             raise FastPromptError("prompt returned invalid JSON after repair") from exc
         if not isinstance(value, dict):
@@ -111,9 +111,12 @@ class FastTwoCallPromptClassifier:
         self._call_count.set(0)
         wall_started = time.perf_counter()
         prompt_a = (
-            "受约束车载分类。只输出JSON，不解释。使用短ID。"
+            "受约束车载分类。禁止思维过程，只输出一个JSON对象。使用短ID。"
             '格式{"l":"l0短ID","lc":0到1,"c":"中类短ID或空","cc":0到1}。'
             "若l不是tool对应短ID，c留空。静态候选可前缀缓存。\n"
+            "含打开、关闭、调节、设置、查询车辆功能等动作时必须选择tool，"
+            "不要因“先/然后/请/帮我”等口语词误判为闲聊。\n"
+            "明确匹配候选时lc和cc应为0.9以上；只有真正含糊时才降低置信度。\n"
             f"catalog={self._static_a}\nq={json.dumps(query, ensure_ascii=False)}"
         )
         first, elapsed_a, repaired_a = await self._call(prompt_a)
@@ -196,9 +199,10 @@ class FastTwoCallPromptClassifier:
             separators=(",", ":"),
         )
         prompt_b = (
-            "受约束车载细分类。只输出JSON，不解释，只能使用候选短ID。"
+            "受约束车载细分类。禁止思维过程，只输出一个JSON对象，只能使用候选短ID。"
             '格式{"s":"Toolset短ID","sc":0到1,"t":"tool短ID",'
             '"tc":0到1,"a":{}}。a仅提取用户明确参数；不猜测。'
+            "明确匹配候选时sc和tc应为0.9以上；只有真正含糊时才降低置信度。"
             "候选只属于请求A所选中类，不含schema，可前缀缓存。\n"
             f"catalog={catalog_b}\nq={json.dumps(query, ensure_ascii=False)}"
         )
@@ -353,10 +357,11 @@ def _apply_frontier(
     path: ClassificationPath,
     frontier: NonRAGDecisionFrontier | None,
     taxonomy: StaticTaxonomy,
+    query: str = "",
 ) -> ClassificationPath:
     if frontier is None or path.tool_id is None:
         return path
-    outcome = frontier.decide(path)
+    outcome = frontier.decide(path, query=query)
     if outcome.selected_tool_id is None:
         return path
     selected_tool = taxonomy.tool(outcome.selected_tool_id)
@@ -431,7 +436,7 @@ class HybridIntentClassifier:
         self.fallback_count = 0
         self.total_count = 0
 
-    def _fallback_reason(self, path: ClassificationPath) -> str | None:
+    def _fallback_reason(self, query: str, path: ClassificationPath) -> str | None:
         if not path.decisions:
             return "head_empty"
         for decision in path.decisions:
@@ -446,7 +451,7 @@ class HybridIntentClassifier:
             if IntentLevel.TOOL not in levels:
                 return "category_conflict:incomplete_tool_path"
             if self.frontier is not None:
-                frontier = self.frontier.decide(path)
+                frontier = self.frontier.decide(path, query=query)
                 if frontier.needs_clarification:
                     return f"frontier:{frontier.reason}"
         return None
@@ -458,8 +463,10 @@ class HybridIntentClassifier:
             head_path = calibrate_path(
                 await self.head.classify(query), self.calibration
             )
-            head_path = _apply_frontier(head_path, self.frontier, self.taxonomy)
-            fallback_reason = self._fallback_reason(head_path)
+            head_path = _apply_frontier(
+                head_path, self.frontier, self.taxonomy, query
+            )
+            fallback_reason = self._fallback_reason(query, head_path)
         except Exception as exc:
             fallback_reason = f"head_error:{type(exc).__name__}"
             head_path = None
@@ -478,6 +485,16 @@ class HybridIntentClassifier:
             fallback_reason=fallback_reason,
             wall_latency_ms=(time.perf_counter() - started) * 1000,
         )
+
+    async def classify_partial(
+        self, turn_id: str, query: str
+    ) -> ClassificationPath:
+        """Speculate with the shared head only; never spend prompt fallback."""
+        method = getattr(self.head, "classify_partial", None)
+        if method is None:
+            return await self.head.classify(query)
+        path = calibrate_path(await method(turn_id, query), self.calibration)
+        return _apply_frontier(path, self.frontier, self.taxonomy, query)
 
 
 class ParallelHybridClassifier:
@@ -518,7 +535,7 @@ class ParallelHybridClassifier:
         if path.decisions[0].candidate_id == "tool" and path.tool_id is None:
             return "category_conflict:incomplete_tool_path"
         if self.frontier is not None:
-            frontier = self.frontier.decide(path)
+            frontier = self.frontier.decide(path, query=query)
             if frontier.needs_clarification:
                 return f"frontier:{frontier.reason}"
         return None
@@ -530,7 +547,9 @@ class ParallelHybridClassifier:
             head_path = calibrate_path(
                 await self.head.classify(query), self.calibration
             )
-            head_path = _apply_frontier(head_path, self.frontier, self.taxonomy)
+            head_path = _apply_frontier(
+                head_path, self.frontier, self.taxonomy, query
+            )
             reason = self._fallback_reason(query, head_path)
         except Exception as exc:
             head_path = None
@@ -568,7 +587,7 @@ class ParallelHybridClassifier:
         toolset = str(selected[IntentLevel.TOOLSET])
         tool_id = str(selected[IntentLevel.TOOL])
         if self.frontier is not None:
-            frontier = self.frontier.decide(head_path)
+            frontier = self.frontier.decide(head_path, query=query)
             candidates = frontier.authorized_tool_ids
             if frontier.selected_tool_id is not None:
                 tool_id = frontier.selected_tool_id
@@ -632,7 +651,12 @@ class SpeculativeClassificationManager:
         self, generation: int, turn_id: str, text: str
     ) -> tuple[int, str, float, ClassificationPath]:
         await asyncio.sleep(self.debounce_ms / 1000)
-        result = await self.classifier.classify(text)
+        classify_partial = getattr(self.classifier, "classify_partial", None)
+        result = (
+            await classify_partial(turn_id, text)
+            if classify_partial is not None
+            else await self.classifier.classify(text)
+        )
         return generation, turn_id, time.perf_counter(), result
 
     def submit_partial(self, turn_id: str, text: str) -> None:

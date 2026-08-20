@@ -11,6 +11,7 @@ import os
 from dataclasses import dataclass
 from typing import Any
 
+from intent.decision_frontier import static_tool_aliases
 from intent.taxonomy import StaticTaxonomy
 
 from .family_router import FamilyCandidate, FamilyRouter
@@ -159,9 +160,7 @@ class TaskEnhancer:
 
     @staticmethod
     def _aliases(tool: dict[str, Any]) -> tuple[str, ...]:
-        label = str(tool.get("label") or "").strip()
-        executor = str(tool.get("executor_id") or "").strip()
-        return tuple(value for value in (label, executor) if value)
+        return static_tool_aliases(tool)
 
     @classmethod
     def _anchored(cls, evidence: str, tool: dict[str, Any]) -> bool:

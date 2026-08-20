@@ -100,6 +100,7 @@ class RealtimeSession:
             {
                 "state": state.state,
                 "text": state.text,
+                "asr_segment": state.asr_segment,
                 "asr_buffer": state.asr_buffer,
             },
         )

@@ -129,3 +129,35 @@ raw → frontier/CMTF → router → typed-param 的累计与条件准确率、f
 
 固定 100 条缓存仅用于真实小样本时延参考；strict holdout 至少 367 条。用户已暂停
 6478 Prompt 长评测，本迁移不得触发它。
+
+## 2026-08-19 Qwen3-8B 机制原型（禁止作为生产配置）
+
+使用现有 CMTF 6096+367 语料重新分层后，实际 split 为 train 5389、
+calibration 663、strict holdout 409；sample ID 与规范化 query 交集均为 0。
+Qwen3-8B Head 的固定输出空间是完整 3/10/96/546 层级，不因某类缺少正训练样本而
+删掉 logit。train+calibration 混淆图与 calibration 产品指标最终选择 **K=35**。
+
+以下配置仅属于 Qwen3-8B 文本特征原型，不得由生产默认加载；必须用真实
+Qwen3-Omni audio/Thinker posterior 在 train+calibration 重新优化后才能采用，
+包括 K=35 也不得沿用。原型配置为：
+
+`alpha=1.0, beta=0.75, gamma=1.0, margin=0.18, max_classes=3, max_tools=12`
+
+普通/风险 score gate 均为 `-1.5`；L0/L1/L2/tool temperature 分别为
+`0.50/0.55/0.65/0.65`。完整稳定映射与输入哈希在
+`data/math_cmtf_calibration.json`。calibration 满足 fix > break（9 > 3）且危险
+误调用未增加。
+
+strict holdout 没有复现累计准确率提升：raw tool 为 53.06%，最终累计 tool 为
+51.59%；但 accepted-call tool 为 64.13%，危险误调用从 17.36% 降到 7.82%，
+fallback 为 19.56%。因此发布边界是：必须结合真实 Prompt fallback 的正确率，
+不能把 abstention 当作 Head 修复。
+
+原型固定 n=100 时延为：Head p50/p90/p95 =
+49.45/52.82/53.22 ms；Hybrid = 51.83/1389.31/1633.49 ms，实际 fallback
+12%，相对此前 66% 下降 81.8%。EOS-visible 0 ms 来自稳定文本 partial 复用；
+SoulX 不可用，因此不是声学 EOS 结果。
+
+Qwen3-Omni shared-backbone 尚无真实结果；当前生产配置会拒绝缺少
+`backbone_family=Qwen3-Omni-30B-A3B` 的 calibration artifact。新的 Omni
+结果与训练/多卡执行契约见 `docs/omni-shared-intent-head.md`。

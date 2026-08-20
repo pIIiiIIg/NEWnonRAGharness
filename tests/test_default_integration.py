@@ -12,6 +12,7 @@ ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from agenda.engine import ToolReceipt
+from intent.interfaces import ParallelPlan, PlannedTask
 from intent.parallel_planner import ParallelIntentPlanner
 from intent.taxonomy import StaticTaxonomy
 from server.defaults import IntegratedAgenda
@@ -59,6 +60,82 @@ class FakeExecutor:
 
 
 class DefaultIntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def test_demo_low_confidence_waits_for_explicit_confirmation(self) -> None:
+        query = "可能把空调打开"
+        taxonomy = StaticTaxonomy(taxonomy_document())
+        classifier = type("Classifier", (), {"taxonomy": taxonomy})()
+        plan = ParallelPlan(
+            query,
+            (
+                PlannedTask(
+                    "ac",
+                    query,
+                    "climate",
+                    "ac",
+                    "ac_switch",
+                    confidence=0.2,
+                    candidate_tool_ids=("ac_switch",),
+                    class_path=("climate", "ac", "ac_switch"),
+                ),
+            ),
+            needs_clarification=True,
+            reason="low_confidence",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "schemas").mkdir()
+            (root / "schema_index.json").write_text(
+                json.dumps({"schemas": {"ac_switch": "ac_switch.json"}}),
+                encoding="utf-8",
+            )
+            (root / "schemas" / "ac_switch.json").write_text(
+                json.dumps(
+                    {
+                        "tool_id": "ac_switch",
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": False,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            executor = FakeExecutor()
+            with (
+                patch("server.defaults.data_directory", return_value=root),
+                patch.dict(
+                    "os.environ",
+                    {"TOOL_EXECUTOR_MODE": "demo", "INTENT_MIN_CONFIDENCE": "0.55"},
+                ),
+            ):
+                agenda = IntegratedAgenda(classifier, executor)
+                events: list[dict] = []
+                requested = asyncio.Event()
+
+                async def collect() -> None:
+                    async for event in agenda.run(query, plan):
+                        events.append(event)
+                        if event["type"] == "agenda.confirmation_required":
+                            requested.set()
+
+                running = asyncio.create_task(collect())
+                await asyncio.wait_for(requested.wait(), 1)
+                self.assertEqual(executor.calls, [])
+                confirmation = next(
+                    event
+                    for event in events
+                    if event["type"] == "agenda.confirmation_required"
+                )
+                self.assertEqual(
+                    confirmation["classification_path"],
+                    ["climate", "ac", "ac_switch"],
+                )
+                self.assertTrue(agenda.resolve_confirmation("ac", True))
+                await running
+
+        self.assertEqual(executor.calls, ["ac_switch"])
+        receipt = next(event for event in events if event["type"] == "tool.receipt")
+        self.assertTrue(receipt["success"])
+
     async def test_single_plan_call_parallel_partial_failure_and_context(self) -> None:
         query = "打开空调并播放音乐，同时关闭车窗"
         calls: list[str] = []

@@ -2,11 +2,30 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
 from .interfaces import ClassificationPath, IntentLevel
 from .taxonomy import StaticTaxonomy
+
+ALIAS_SEPARATOR = re.compile(r"[,，;；。:：、（）()]")
+GENERIC_PREFIXES = ("控制", "设置", "调节", "调整")
+
+
+def static_tool_aliases(tool: Mapping[str, Any]) -> tuple[str, ...]:
+    """Derive deterministic taxonomy aliases without retrieval or learned text."""
+    label = str(tool.get("label") or "").strip()
+    executor = str(tool.get("executor_id") or "").strip()
+    values: list[str] = [label, executor]
+    for fragment in ALIAS_SEPARATOR.split(label):
+        fragment = fragment.strip()
+        if len(fragment) >= 2:
+            values.append(fragment)
+        for prefix in GENERIC_PREFIXES:
+            if fragment.startswith(prefix) and len(fragment) - len(prefix) >= 2:
+                values.append(fragment[len(prefix) :])
+    return tuple(dict.fromkeys(value for value in values if value))
 
 
 class FrontierContractError(ValueError):
@@ -68,10 +87,15 @@ class NonRAGDecisionFrontier:
     """
 
     def __init__(
-        self, taxonomy: StaticTaxonomy, policy: FrontierPolicy | None = None
+        self,
+        taxonomy: StaticTaxonomy,
+        policy: FrontierPolicy | None = None,
+        *,
+        class_mapping: Mapping[str, str] | None = None,
     ) -> None:
         self.taxonomy = taxonomy
         self.policy = policy or FrontierPolicy()
+        self.class_mapping = dict(class_mapping or {})
         self.policy.assert_holdout_safe()
 
     @staticmethod
@@ -87,13 +111,25 @@ class NonRAGDecisionFrontier:
         return values
 
     def _frontier_classes(self, path: ClassificationPath) -> tuple[str, ...]:
-        posterior = self._distribution(path, IntentLevel.SUPERCLASS)
+        if self.class_mapping:
+            posterior: dict[str, float] = {}
+            for tool_id, probability in self._tool_posteriors(path).items():
+                try:
+                    toolset = str(self.taxonomy.tool(tool_id)["toolset_id"])
+                except KeyError:
+                    continue
+                class_id = self.class_mapping.get(toolset)
+                if class_id is not None:
+                    posterior[class_id] = posterior.get(class_id, 0.0) + probability
+            allowed_static = set(self.class_mapping.values())
+        else:
+            posterior = self._distribution(path, IntentLevel.SUPERCLASS)
+            allowed_static = {
+                row.id for row in self.taxonomy.candidates(IntentLevel.SUPERCLASS)
+            }
         if not posterior:
             return ()
         best = max(posterior.values())
-        allowed_static = {
-            row.id for row in self.taxonomy.candidates(IntentLevel.SUPERCLASS)
-        }
         rows = [
             (candidate, probability)
             for candidate, probability in posterior.items()
@@ -118,6 +154,17 @@ class NonRAGDecisionFrontier:
         return tool_row.posterior()
 
     def _static_tools(self, classes: Sequence[str]) -> set[str]:
+        if self.class_mapping:
+            toolsets = {
+                toolset
+                for toolset, class_id in self.class_mapping.items()
+                if class_id in classes
+            }
+            return {
+                row.id
+                for toolset in toolsets
+                for row in self.taxonomy.candidates(IntentLevel.TOOL, (toolset,))
+            }
         toolsets = {
             row.id
             for class_id in classes
@@ -133,6 +180,7 @@ class NonRAGDecisionFrontier:
         self,
         path: ClassificationPath,
         *,
+        query: str = "",
         cmtf_scores: Mapping[str, float] | None = None,
         router_cues: Mapping[str, float] | None = None,
         risks: Mapping[str, float] | None = None,
@@ -141,8 +189,6 @@ class NonRAGDecisionFrontier:
         classes = self._frontier_classes(path)
         posteriors = self._tool_posteriors(path)
         static_tools = self._static_tools(classes)
-        cmtf_scores = cmtf_scores or {}
-        router_cues = router_cues or {}
         ranked = sorted(
             (
                 (tool_id, probability)
@@ -151,6 +197,16 @@ class NonRAGDecisionFrontier:
             ),
             key=lambda item: (-item[1], item[0]),
         )[: self.policy.max_tools]
+        if cmtf_scores is None:
+            cmtf_scores = {
+                tool_id: self._query_features(query, self.taxonomy.tool(tool_id))[0]
+                for tool_id, _ in ranked
+            }
+        if router_cues is None:
+            router_cues = {
+                tool_id: self._query_features(query, self.taxonomy.tool(tool_id))[1]
+                for tool_id, _ in ranked
+            }
         if risks is None:
             risks = {
                 tool_id: self._risk_value(self.taxonomy.tool(tool_id))
@@ -219,17 +275,35 @@ class NonRAGDecisionFrontier:
             trace,
         )
 
-    @staticmethod
-    def _risk_value(tool: Mapping[str, Any]) -> float:
+    def _risk_value(self, tool: Mapping[str, Any]) -> float:
         value = tool.get("risk_score")
         if isinstance(value, (int, float)):
             return max(0.0, float(value))
         level = str(tool.get("risk_level") or "").casefold()
-        return {
+        explicit = {
             "low": 0.0,
             "normal": 0.0,
             "medium": 0.5,
             "high": 1.0,
             "dangerous": 1.0,
             "critical": 2.0,
-        }.get(level, 0.0)
+        }.get(level)
+        if explicit is not None:
+            return explicit
+        toolset = self.taxonomy.toolset(str(tool["toolset_id"]))
+        return {
+            "driving": 1.0,
+            "safety": 1.0,
+            "body": 0.5,
+            "energy": 0.5,
+        }.get(str(toolset["superclass_id"]), 0.0)
+
+    @staticmethod
+    def _query_features(query: str, tool: Mapping[str, Any]) -> tuple[float, float]:
+        folded = query.casefold()
+        aliases = static_tool_aliases(tool)
+        matched = [alias for alias in aliases if alias.casefold() in folded]
+        return (
+            1.0 if matched else 0.0,
+            max((len(alias) / max(1, len(query)) for alias in matched), default=0.0),
+        )

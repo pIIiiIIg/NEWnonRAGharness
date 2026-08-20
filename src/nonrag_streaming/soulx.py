@@ -23,6 +23,7 @@ SOULX_PCM_BYTES = SOULX_SAMPLES * 2
 class SoulXState:
     state: str
     text: str = ""
+    asr_segment: str = ""
     asr_buffer: str = ""
 
     @property
@@ -55,10 +56,13 @@ def make_audio_message(session_id: str, pcm: bytes) -> str:
 
 def parse_state(message: str | bytes | dict[str, Any]) -> SoulXState:
     data = json.loads(message) if isinstance(message, (str, bytes)) else message
+    if data.get("type") not in {None, "turn_state"}:
+        raise ValueError(f"unexpected SoulX message type: {data.get('type')!r}")
     state = data.get("state") or {}
     return SoulXState(
         state=str(state.get("state") or ""),
         text=str(state.get("text") or ""),
+        asr_segment=str(state.get("asr_segment") or ""),
         asr_buffer=str(state.get("asr_buffer") or ""),
     )
 

@@ -1,83 +1,90 @@
-# Math-CMTF framework delivery report
+# Math-CMTF calibrated product report
 
-## Result status
+## Scope and provenance
 
-Implementation is complete for the shared authorization frontier, full Head
-posterior/logit contract, calibrated evidence adjustment, risk gate, reproducible
-taxonomy optimizer, stable mapping migration, serial/parallel integration boundaries,
-typed parameters, evaluator and tests.
+This report contains a new real Qwen3-8B Head run on NVIDIA H20, not the
+historical 91/97 result and not mock data. The source is the existing CMTF
+6096+367 Head corpus. A deterministic SHA-256, normalized-query-grouped,
+per-tool split produced 5,389 train, 663 calibration, and 409 strict-holdout
+rows. Sample-ID and normalized-query overlap are both zero. The strict holdout
+was not used for temperature, taxonomy, weight, margin, risk, or fallback
+selection.
 
-No new model inference is represented here. The only numeric artifacts are:
+The full-vocabulary artifact emits logits and posteriors for 3 L0 classes,
+10 superclasses, 96 Toolsets, and 546 tools. Reproducibility hashes and model
+settings are in `split_metadata.json` and `head_artifact_metadata.json`.
 
-1. the existing real fixed 100-query latency cache; and
-2. the historical 6474-scorable CMTF scoreboard, explicitly labeled historical.
+## Selected taxonomy and calibration
 
-The 6478 Prompt run remained paused. No mock row is presented as real.
+Calibration selected **K=35**, rather than current K=10 or original K=96.
+At the selected taxonomy comparison point it achieved 81.75% calibration tool
+accuracy, 5 fixes / 1 break, 70% deterministic paired-intent completeness,
+and 11.69 mean bounded candidates. The fitted frontier is:
 
-## Formula and authorization
+`log P_head(t|q) + 1.0*CMTF + 0.75*RouterCue - 1.0*Risk`
 
-`score = log(P_head(t|q)) + alpha*CMTF + beta*RouterCue - gamma*Risk`.
+with class-posterior margin 0.18, at most 3 classes and 12 tools, normal/risky
+score gates both -1.5, and temperatures L0=0.50, L1=0.55, L2=0.65,
+tool=0.65. Calibration satisfied fix > break (9 > 3) and reduced dangerous
+false calls (no increase).
 
-The authorization set is the capped static taxonomy descendants of classes inside
-the calibrated posterior margin. CMTF and router cannot inject an outside tool.
-Dangerous tools use a higher score threshold and typed parameter compilation runs
-only after tool selection.
+## Strict holdout (n=409)
 
-## Real latency reference (n=100, pre-frontier)
+| stage | L1 | L2 | tool cumulative | tool accepted | param semantic | dangerous false call | fallback |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| raw Head | 74.33% | 74.82% | 53.06% | 53.06% | 0.00% | 17.36% | 0.00% |
+| +frontier/CMTF | 63.33% | 68.70% | 51.59% | 64.13% | 0.00% | 7.82% | 19.56% |
+| +router | 63.33% | 68.70% | 51.59% | 64.13% | 0.00% | 7.82% | 19.56% |
+| +typed param | 63.33% | 68.70% | 51.59% | 64.13% | 22.00% | 7.82% | 19.56% |
 
-| mode | p50 | p90 | p95 | fallback |
-|---|---:|---:|---:|---:|
-| legacy Prompt | 4686.10 ms | 5051.15 ms | 5133.01 ms | 0% |
-| fast 2-call Prompt | 1575.63 ms | 3590.13 ms | 3650.70 ms | 0% |
-| Head only | 20.79 ms | 22.82 ms | 23.73 ms | 0% |
-| hybrid | 1386.61 ms | 3290.58 ms | 3681.20 ms | 66% |
+Oracle L1/L2/tool are 56.97% / 65.53% / 100%. Oracle-tool typed parameter
+semantic accuracy is 58.68%, which identifies parameter inference—not tool
+selection—as a remaining major breakpoint.
 
-The 66% value is the baseline to reduce, not a claimed post-migration result.
+The holdout result is mixed and is reported without retuning: accepted-call
+tool accuracy improves by 11.08 percentage points and dangerous false calls
+drop by 9.54 points, while cumulative tool accuracy drops by 1.47 points
+because 80 rows abstain. The holdout frontier has 3 fixes / 9 breaks; therefore
+the calibration fix>break constraint did not generalize. This is a release
+warning, not hidden by changing holdout thresholds.
 
-## Historical ablation (not a new result)
+Fallback is 19.56%, a 70.4% reduction from the prior real 66% hybrid baseline,
+slightly exceeding the earlier 66% reduction target. Prompt-fallback accuracy
+must still be included before claiming an end-to-end cumulative accuracy gain.
 
-| stage | tool execution | parameter semantic |
-|---|---:|---:|
-| raw | 83.77% | 40.45% |
-| +CMTF | 86.69% | 50.00% |
-| +router | 97.57% | 53.66% |
-| +typed param | 97.34% | 85.96% |
+## Real latency regression (fixed n=100)
 
-These use the historical scorer. New typed-schema semantics must be reported
-separately when real prediction rows are available.
+The calibrated full-vocabulary Head measured p50/p90/p95
+49.45/52.82/53.22 ms. Hybrid measured 51.83/1389.31/1633.49 ms with 12%
+actual Prompt fallback and zero request errors. This fixed sample therefore
+reduces fallback from the prior 66% to 12% (81.8% relative reduction).
 
-## Taxonomy
+Speculative identical-partial reuse was 100%, producing measured EOS-visible
+latency of 0 ms after the replayed stable partial. SoulX was unavailable, so
+this is not a real acoustic-EOS claim. No executor, response-LLM, or TTS
+latency is included.
 
-The optimizer compares 10, each K from 25 through 35, and original 96 nonempty
-Toolsets, using train+calibration only. It minimizes cross-class confusion,
-imbalance, candidate size/latency proxy, hardware crossings and dangerous-domain
-crossings. Strict holdout input raises an error.
+## Serial, parallel, and multi-intent
 
-No medium K is selected in this report because the real Head train+calibration
-prediction artifact was not available locally. Choosing 32 (or any other K) without
-those edges would violate the requested no-guessing rule. The deterministic
-optimizer is ready to run as soon as that artifact is mounted.
+Twenty deterministic strict-holdout pairs (not native multi-intent labels)
+produce 25% tool completeness for both serial task-local and parallel
+whole-query-plus-task-evidence paths, 100% dependency-order correctness, and
+0% detected cross-task parameter pollution. Parameter-semantic pair
+completeness is 0%, so multi-intent parameter quality remains unacceptable.
 
-The mapping migration keeps stable Tool and Toolset IDs while correcting obvious
-`system` catch-all assignments for display, audio, shade/body and energy.
+Serial uses the splitter and classifies task-local text. Parallel does not call
+the splitter; it plans the whole query once and passes task evidence into
+candidate-only correction and typed parameter compilation.
 
-## Serial and parallel
+## Artifact boundary
 
-- Serial keeps splitter-produced task-local queries.
-- Parallel keeps whole-query one-shot planning and does not invoke a splitter.
-- Parallel CMTF/router sees only each task's `evidence` and authorized Toolset.
-- Typed parameter compilation sees task-local text/evidence, preventing cross-task
-  value and position contamination.
+- `calibration.posterior.jsonl` and `strict_holdout.posterior.jsonl` contain
+  complete calibrated per-level logits/posteriors.
+- `confusion_graph.json` is built from train+calibration only.
+- `taxonomy_comparison.json` records K=10, every K=25..35, and K=96.
+- `strict_holdout.stages.jsonl`, `summary.json`, and `ablation.csv` are the
+  final strict-holdout funnel.
+- `data/math_cmtf_calibration.json` is the frozen production configuration.
 
-## Verification
-
-An isolated H20 copy at `/tmp/newnonrag-math-cmtf-20260819` passed:
-
-- `compileall` for `src tests tools training eval`;
-- 43 unit tests (one unrelated fallback-DSL fixture skip);
-- Ruff with no findings.
-
-This validation started no server process, so there was no PID to stop. It did
-not touch port 8007. A new post-frontier model latency run remains unreported
-because no calibrated full-posterior Head artifact was available; the existing
-real n=100 baseline above is retained without relabeling it as a new result.
+The implementation remains non-RAG: no BM25, vector index, embedding search,
+or retrieval engine is involved.

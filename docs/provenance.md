@@ -73,6 +73,14 @@ source is:
 This repository only implements the documented client wire protocol. It does
 not vendor the SoulX server, model weights, tokenizer, or ASR assets.
 
+Contract rechecked against `README.md`, `example_client.py`, and `server.py` at
+the pinned revision on 2026-08-20: WebSocket path `/turn`; JSON text requests
+with `type=audio`, stable `session_id`, and base64 little-endian float32 audio;
+16 kHz input with 2560-sample (160 ms) chunks; `turn_state` responses containing
+`idle`, `nonidle`, `speak`, or `blank` plus optional `text`, `asr_segment`, and
+`asr_buffer`. Demo deployment keeps the checkout in an isolated workspace and
+the Hugging Face snapshot under `/mnt/data/models`; neither is vendored here.
+
 ## Excluded material
 
 No model weights, speaker embeddings, credentials, logs, benchmark audio,

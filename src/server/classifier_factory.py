@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 from intent.decision_frontier import FrontierPolicy, NonRAGDecisionFrontier
-from intent.head_classifier import QwenIntentHeadClassifier
+from intent.head_classifier import SharedOmniIntentHeadClassifier
 from intent.interfaces import IntentLevel, ParallelPlan, PlannedTask
 from intent.latency_classifier import (
     FastTwoCallPromptClassifier,
@@ -20,12 +21,15 @@ from intent.taxonomy import StaticTaxonomy
 from agenda.splitter import split_query
 
 
-def _head(taxonomy: StaticTaxonomy) -> QwenIntentHeadClassifier:
-    return QwenIntentHeadClassifier(
-        taxonomy,
-        os.getenv("INTENT_HEAD_URL", "http://127.0.0.1:19405/v1/classify"),
-        timeout_seconds=float(os.getenv("INTENT_HEAD_TIMEOUT_SECONDS", "2")),
-        min_confidence=0.0,
+def _head(taxonomy: StaticTaxonomy, engine_client: Any) -> Any:
+    enabled = os.getenv("OMNI_INTENT_HEAD_ENABLED", "0").strip().lower() in {
+        "1", "true", "yes", "on"
+    }
+    artifact = os.getenv("OMNI_INTENT_HEAD_ARTIFACT", "").strip()
+    if not enabled or not artifact or engine_client is None:
+        return None
+    return SharedOmniIntentHeadClassifier(
+        taxonomy, engine_client, min_confidence=0.0
     )
 
 
@@ -37,6 +41,56 @@ def _calibration() -> dict[str, dict[str, float]]:
     if not isinstance(value, dict):
         raise ValueError("INTENT_HEAD_CALIBRATION_JSON must be an object")
     return value
+
+
+def _fitted_config() -> dict[str, Any]:
+    configured = os.getenv("NONRAG_CALIBRATION_PATH")
+    path = (
+        Path(configured)
+        if configured
+        else Path(__file__).resolve().parents[2] / "data" / "math_cmtf_calibration.json"
+    )
+    if not path.exists():
+        return {}
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError("fitted non-RAG calibration must be an object")
+    if (
+        str(value.get("status", "")).startswith("INVALID_FOR_TRAINING")
+        or value.get("production_eligible") is False
+    ):
+        if configured:
+            raise ValueError(
+                "NONRAG_CALIBRATION_PATH points to an invalid pipeline experiment"
+            )
+        return {}
+    if value.get("backbone_family") != "Qwen3-Omni-30B-A3B":
+        if configured:
+            raise ValueError(
+                "NONRAG_CALIBRATION_PATH is not an Omni calibration artifact"
+            )
+        # The repository's prior Qwen3-8B fit is retained as a mechanism
+        # prototype only and must never become a production default.
+        return {}
+    return value
+
+
+def _head_thresholds() -> dict[IntentLevel, float] | None:
+    fitted = _fitted_config()
+    if not fitted:
+        return None
+    defaults = fitted.get("head_thresholds", {})
+    if not isinstance(defaults, dict):
+        raise ValueError("head_thresholds in fitted calibration must be an object")
+    return {
+        level: float(
+            os.getenv(
+                f"INTENT_HEAD_THRESHOLD_{level.value.upper()}",
+                str(defaults.get(level.value, 0.0)),
+            )
+        )
+        for level in IntentLevel
+    }
 
 
 def _speculative(classifier: Any) -> Any:
@@ -56,36 +110,73 @@ def _speculative(classifier: Any) -> Any:
     )
 
 
-def _frontier(taxonomy: StaticTaxonomy) -> NonRAGDecisionFrontier:
+def _frontier(taxonomy: StaticTaxonomy) -> NonRAGDecisionFrontier | None:
+    fitted = _fitted_config()
+    if not fitted:
+        return None
+    defaults = fitted.get("frontier_policy", {})
+    if not isinstance(defaults, dict):
+        raise ValueError("frontier_policy in fitted calibration must be an object")
     fitted_on = tuple(
         item.strip()
         for item in os.getenv(
-            "NONRAG_FRONTIER_FITTED_ON", "train,calibration"
+            "NONRAG_FRONTIER_FITTED_ON",
+            ",".join(defaults.get("fitted_on", ("train", "calibration"))),
         ).split(",")
         if item.strip()
     )
     policy = FrontierPolicy(
-        margin=float(os.getenv("NONRAG_FRONTIER_MARGIN", "0.12")),
-        max_classes=int(os.getenv("NONRAG_FRONTIER_MAX_CLASSES", "3")),
-        max_tools=int(os.getenv("NONRAG_FRONTIER_MAX_TOOLS", "12")),
-        min_score=float(os.getenv("NONRAG_FRONTIER_MIN_SCORE", "-3.0")),
-        dangerous_min_score=float(
-            os.getenv("NONRAG_FRONTIER_DANGEROUS_MIN_SCORE", "-1.2")
+        margin=float(
+            os.getenv("NONRAG_FRONTIER_MARGIN", str(defaults.get("margin", 0.12)))
         ),
-        alpha=float(os.getenv("NONRAG_FRONTIER_ALPHA", "0.7")),
-        beta=float(os.getenv("NONRAG_FRONTIER_BETA", "0.4")),
-        gamma=float(os.getenv("NONRAG_FRONTIER_GAMMA", "1.0")),
+        max_classes=int(
+            os.getenv(
+                "NONRAG_FRONTIER_MAX_CLASSES",
+                str(defaults.get("max_classes", 3)),
+            )
+        ),
+        max_tools=int(
+            os.getenv(
+                "NONRAG_FRONTIER_MAX_TOOLS", str(defaults.get("max_tools", 12))
+            )
+        ),
+        min_score=float(
+            os.getenv(
+                "NONRAG_FRONTIER_MIN_SCORE", str(defaults.get("min_score", -3.0))
+            )
+        ),
+        dangerous_min_score=float(
+            os.getenv(
+                "NONRAG_FRONTIER_DANGEROUS_MIN_SCORE",
+                str(defaults.get("dangerous_min_score", -1.2)),
+            )
+        ),
+        alpha=float(
+            os.getenv("NONRAG_FRONTIER_ALPHA", str(defaults.get("alpha", 0.7)))
+        ),
+        beta=float(
+            os.getenv("NONRAG_FRONTIER_BETA", str(defaults.get("beta", 0.4)))
+        ),
+        gamma=float(
+            os.getenv("NONRAG_FRONTIER_GAMMA", str(defaults.get("gamma", 1.0)))
+        ),
         calibration_split_id=os.getenv(
-            "NONRAG_FRONTIER_CALIBRATION_ID", "unfitted"
+            "NONRAG_FRONTIER_CALIBRATION_ID",
+            str(defaults.get("calibration_split_id", "unfitted")),
         ),
         fitted_on=fitted_on,
     )
-    return NonRAGDecisionFrontier(taxonomy, policy)
+    mapping = fitted.get("taxonomy_mapping", {})
+    if not isinstance(mapping, dict):
+        raise ValueError("taxonomy_mapping in fitted calibration must be an object")
+    return NonRAGDecisionFrontier(taxonomy, policy, class_mapping=mapping)
 
 
-def build_serial_classifier(taxonomy: StaticTaxonomy, completion: Any) -> Any:
+def build_serial_classifier(
+    taxonomy: StaticTaxonomy, completion: Any, engine_client: Any = None
+) -> Any:
     """Path classifier for splitter-produced task-local serial queries."""
-    mode = os.getenv("INTENT_CLASSIFIER", "hybrid").strip().lower()
+    mode = os.getenv("INTENT_CLASSIFIER", "fast_prompt").strip().lower()
     prompt_mode = os.getenv("INTENT_PROMPT_MODE", "fast").strip().lower()
     if prompt_mode == "legacy":
         prompt: Any = PromptClassifier(
@@ -101,38 +192,54 @@ def build_serial_classifier(taxonomy: StaticTaxonomy, completion: Any) -> Any:
         )
     else:
         raise ValueError("INTENT_PROMPT_MODE must be fast or legacy")
-    if mode in {"prompt", "legacy"}:
+    if mode in {"fast_prompt", "prompt", "legacy"}:
         classifier = prompt
     elif mode == "head":
-        classifier = _head(taxonomy)
+        classifier = _head(taxonomy, engine_client) or prompt
     elif mode == "hybrid":
-        classifier = HybridIntentClassifier(
-            _head(taxonomy),
-            prompt,
-            calibration=_calibration(),
-            frontier=_frontier(taxonomy),
+        head = _head(taxonomy, engine_client)
+        classifier = (
+            HybridIntentClassifier(
+                head,
+                prompt,
+                thresholds=_head_thresholds(),
+                calibration=_calibration(),
+                frontier=_frontier(taxonomy),
+            )
+            if head is not None
+            else prompt
         )
     else:
         raise ValueError("INTENT_CLASSIFIER must be hybrid, head, prompt, or legacy")
     return _speculative(classifier)
 
 
-def build_parallel_classifier(taxonomy: StaticTaxonomy, completion: Any) -> Any:
+def build_parallel_classifier(
+    taxonomy: StaticTaxonomy, completion: Any, engine_client: Any = None
+) -> Any:
     """Whole-query classifier preserving the no-split parallel planner."""
-    mode = os.getenv("INTENT_CLASSIFIER", "hybrid").strip().lower()
+    mode = os.getenv("INTENT_CLASSIFIER", "fast_prompt").strip().lower()
     planner = ParallelIntentPlanner(taxonomy, completion)
-    if mode in {"prompt", "legacy"}:
+    if mode in {"fast_prompt", "prompt", "legacy"}:
         classifier: Any = planner
     elif mode in {"hybrid", "head"}:
-        classifier = ParallelHybridClassifier(
-            _head(taxonomy),
-            planner,
-            calibration=_calibration(),
-            frontier=_frontier(taxonomy),
+        head = _head(taxonomy, engine_client)
+        classifier = (
+            ParallelHybridClassifier(
+                head,
+                planner,
+                thresholds=_head_thresholds(),
+                calibration=_calibration(),
+                frontier=_frontier(taxonomy),
+            )
+            if head is not None
+            else planner
         )
     else:
         raise ValueError("INTENT_CLASSIFIER must be hybrid, head, prompt, or legacy")
-    return _speculative(classifier)
+    # Whole-query parallel planning can change task cardinality at EOS, so a
+    # partial single-path result is never reused as a complete plan.
+    return classifier
 
 
 class SerialStrategyClassifier:
@@ -203,14 +310,22 @@ class SerialStrategyClassifier:
         )
 
 
-def build_strategy_classifier(taxonomy: StaticTaxonomy, completion: Any) -> Any:
-    strategy = os.getenv("NONRAG_AGENDA_STRATEGY", "parallel").strip().lower()
+def build_strategy_classifier(
+    taxonomy: StaticTaxonomy,
+    completion: Any,
+    engine_client: Any = None,
+    *,
+    strategy: str | None = None,
+) -> Any:
+    strategy = (
+        strategy or os.getenv("NONRAG_AGENDA_STRATEGY", "parallel")
+    ).strip().lower()
     if strategy == "parallel":
-        return build_parallel_classifier(taxonomy, completion)
+        return build_parallel_classifier(taxonomy, completion, engine_client)
     if strategy == "serial":
         return _speculative(
             SerialStrategyClassifier(
-                build_serial_classifier(taxonomy, completion), taxonomy
+                build_serial_classifier(taxonomy, completion, engine_client), taxonomy
             )
         )
     raise ValueError("NONRAG_AGENDA_STRATEGY must be serial or parallel")

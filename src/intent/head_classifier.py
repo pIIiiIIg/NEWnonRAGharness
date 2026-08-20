@@ -47,6 +47,11 @@ class QwenIntentHeadClassifier:
 
     async def classify(self, query: str) -> ClassificationPath:
         payload = await asyncio.to_thread(self._request, query)
+        return self.parse_payload(query, payload)
+
+    def parse_payload(
+        self, query: str, payload: dict[str, Any]
+    ) -> ClassificationPath:
         rows = payload.get("decisions")
         if not isinstance(rows, list) or not rows:
             raise IntentHeadSidecarError("missing decisions")
@@ -61,10 +66,6 @@ class QwenIntentHeadClassifier:
             except (KeyError, TypeError, ValueError) as exc:
                 raise IntentHeadSidecarError("malformed decision") from exc
             allowed = {item.id for item in self.taxonomy.candidates(level, parent)}
-            if selected not in allowed:
-                raise IntentHeadSidecarError(
-                    f"sidecar escaped {level.value} candidates: {selected}"
-                )
             posteriors = self._numeric_distribution(row.get("posteriors"))
             logits = self._numeric_distribution(row.get("logits"), probability=False)
             if logits and not posteriors:
@@ -79,17 +80,38 @@ class QwenIntentHeadClassifier:
                     f"missing complete {level.value} posterior/logits"
                 )
             if posteriors:
-                if set(posteriors) != allowed:
+                if not allowed.issubset(posteriors):
                     raise IntentHeadSidecarError(
                         f"incomplete {level.value} posterior: expected {len(allowed)}, "
-                        f"received {len(posteriors)}"
+                        f"received {len(allowed & set(posteriors))}"
                     )
+                posteriors = {
+                    candidate: posteriors[candidate] for candidate in allowed
+                }
                 total = sum(posteriors.values())
-                if not 0.999 <= total <= 1.001:
+                if not total > 0:
                     raise IntentHeadSidecarError(
-                        f"{level.value} posterior must sum to one"
+                        f"{level.value} posterior has no allowed probability"
                     )
+                posteriors = {
+                    candidate: probability / total
+                    for candidate, probability in posteriors.items()
+                }
+                selected = max(
+                    posteriors,
+                    key=lambda candidate: (posteriors[candidate], candidate),
+                )
                 confidence = posteriors[selected]
+            elif selected not in allowed:
+                raise IntentHeadSidecarError(
+                    f"sidecar escaped {level.value} candidates: {selected}"
+                )
+            if logits:
+                logits = {
+                    candidate: logits[candidate]
+                    for candidate in allowed
+                    if candidate in logits
+                }
             decisions.append(
                 LevelDecision(
                     level,
@@ -113,6 +135,11 @@ class QwenIntentHeadClassifier:
             tuple(decisions),
             needs_clarification=low is not None,
             reason=f"low_confidence:{low.level.value}" if low else None,
+            source=(
+                "omni_shared_head"
+                if self.endpoint.startswith("shared://")
+                else "text_head_sidecar_prototype"
+            ),
         )
 
     @staticmethod
@@ -135,3 +162,33 @@ class QwenIntentHeadClassifier:
         if probability and any(not 0 <= item <= 1 for item in result.values()):
             raise IntentHeadSidecarError("posterior probability outside [0,1]")
         return result
+
+
+class SharedOmniIntentHeadClassifier(QwenIntentHeadClassifier):
+    """Classifier adapter for the head attached to the active Omni connection."""
+
+    def __init__(
+        self,
+        taxonomy: StaticTaxonomy,
+        engine_client: Any,
+        *,
+        min_confidence: float = 0.0,
+    ) -> None:
+        super().__init__(
+            taxonomy,
+            endpoint="shared://qwen3-omni",
+            min_confidence=min_confidence,
+        )
+        self.engine_client = engine_client
+
+    async def classify(self, query: str) -> ClassificationPath:
+        payload = await self.engine_client.classify_intent(query)
+        return self.parse_payload(query, payload)
+
+    async def classify_partial(
+        self, turn_id: str, query: str
+    ) -> ClassificationPath:
+        payload = await self.engine_client.classify_intent(
+            query, partial=True, turn_id=turn_id
+        )
+        return self.parse_payload(query, payload)

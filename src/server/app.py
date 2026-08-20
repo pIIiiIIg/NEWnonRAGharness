@@ -18,13 +18,20 @@ from .realtime import RealtimeSession
 logger = logging.getLogger(__name__)
 
 
-def build_session(send: Any) -> RealtimeSession:
-    classifier = load_classifier()
+def build_session(send: Any, strategy: str | None = None) -> RealtimeSession:
+    text_model = QwenEngineClient(
+        os.getenv("QWEN_ENGINE_URL", "ws://127.0.0.1:8853")
+    )
+    custom_factory = os.getenv("NONRAG_INTENT_FACTORY", "").strip()
+    if custom_factory:
+        classifier = load_classifier()
+    else:
+        from .defaults import build_classifier
+
+        classifier = build_classifier(text_model, strategy=strategy)
     return RealtimeSession(
-        detector=SoulXClient(os.getenv("SOULX_URL", "ws://127.0.0.1:8000/turn")),
-        text_model=QwenEngineClient(
-            os.getenv("QWEN_ENGINE_URL", "ws://127.0.0.1:8853")
-        ),
+        detector=SoulXClient(os.getenv("SOULX_URL", "ws://127.0.0.1:18850/turn")),
+        text_model=text_model,
         synthesizer=StreamingTTSClient(
             os.getenv("TTS_STREAM_URL", "http://127.0.0.1:8852/tts_stream")
         ),
@@ -41,39 +48,69 @@ async def handle_connection(websocket: Any) -> None:
         async with send_lock:
             await websocket.send(json.dumps(event, ensure_ascii=False))
 
-    session = build_session(send)
+    session: RealtimeSession | None = None
     started = False
+
+    async def ensure_session(strategy: str | None = None) -> RealtimeSession:
+        nonlocal session
+        if session is None:
+            session = build_session(send, strategy)
+        return session
+
     try:
         async for raw in websocket:
             if isinstance(raw, bytes):
+                active = await ensure_session()
                 if not started:
-                    await session.start("你是车载语音助手，请简洁回答。")
+                    await active.start("你是车载语音助手，请简洁回答。")
                     started = True
-                await session.feed_pcm(raw)
+                await active.feed_pcm(raw)
                 continue
 
             message = json.loads(raw)
             kind = str(message.get("type") or "")
             if kind == "session.start":
+                active = await ensure_session(str(message.get("strategy") or "parallel"))
                 if not started:
-                    await session.start(
+                    await active.start(
                         str(message.get("instructions") or "你是车载语音助手，请简洁回答。")
                     )
                     started = True
             elif kind == "audio.append":
+                active = await ensure_session()
                 if not started:
-                    await session.start("你是车载语音助手，请简洁回答。")
+                    await active.start("你是车载语音助手，请简洁回答。")
                     started = True
                 pcm = base64.b64decode(message.get("audio") or "")
-                await session.feed_pcm(pcm)
+                await active.feed_pcm(pcm)
             elif kind == "turn.commit":
-                await session.commit(str(message.get("text") or ""), "client")
+                active = await ensure_session()
+                await active.commit(str(message.get("text") or ""), "client")
+            elif kind == "agenda.confirmation":
+                active = await ensure_session()
+                task_id = str(message.get("task_id") or "")
+                resolver = getattr(active.agenda, "resolve_confirmation", None)
+                resolved = bool(
+                    resolver(task_id, bool(message.get("approved"))) if resolver else False
+                )
+                if not resolved:
+                    await active.emit(
+                        "error",
+                        {
+                            "stage": "confirmation",
+                            "message": f"no pending confirmation for task {task_id}",
+                            "recoverable": True,
+                        },
+                    )
             elif kind in {"turn.cancel", "response.cancel"}:
-                await session.interrupt("client")
+                if session is not None:
+                    await session.interrupt("client")
             elif kind == "ping":
-                await session.emit("pong")
+                active = await ensure_session()
+                await active.emit("pong")
             else:
-                await session.emit(
+                active = await ensure_session()
+                await active.emit(
                     "error",
                     {
                         "stage": "protocol",
@@ -82,12 +119,14 @@ async def handle_connection(websocket: Any) -> None:
                     },
                 )
     except json.JSONDecodeError as exc:
-        await session.emit(
-            "error",
-            {"stage": "protocol", "message": str(exc), "recoverable": False},
-        )
+        if session is not None:
+            await session.emit(
+                "error",
+                {"stage": "protocol", "message": str(exc), "recoverable": False},
+            )
     finally:
-        await session.close()
+        if session is not None:
+            await session.close()
 
 
 async def serve() -> None:

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -12,6 +14,8 @@ class QwenEngineClient:
     def __init__(self, url: str = "ws://127.0.0.1:8853") -> None:
         self.url = url
         self._ws: Any = None
+        self._request_lock = asyncio.Lock()
+        self._intent_revisions: dict[str, int] = {}
 
     async def connect(self) -> None:
         if self._ws is None:
@@ -43,23 +47,84 @@ class QwenEngineClient:
             )
         )
 
+    async def classify_intent(
+        self, query: str, *, partial: bool = False, turn_id: str | None = None
+    ) -> dict[str, Any]:
+        """Request head matmuls from this connection's shared Omni session."""
+        if self._ws is None:
+            raise RuntimeError("start() must be called before classify_intent()")
+        request_id = uuid.uuid4().hex
+        revision_key = turn_id or "__final__"
+        revision = self._intent_revisions.get(revision_key, 0) + 1
+        self._intent_revisions[revision_key] = revision
+        async with self._request_lock:
+            await self._ws.send(
+                json.dumps(
+                    {
+                        "type": "intent.partial" if partial else "intent.commit",
+                        "request_id": request_id,
+                        "turn_id": turn_id,
+                        "transcript": query,
+                        "revision": revision,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            while True:
+                event = json.loads(await self._ws.recv())
+                if event.get("request_id") != request_id:
+                    # A cancelled, superseded partial may finish its GPU
+                    # forward later. Drain it; revision fencing prevents reuse.
+                    continue
+                if event.get("type") == "intent.result":
+                    return event
+                if event.get("type") == "intent.error":
+                    raise RuntimeError(str(event.get("message") or event))
+
+    async def complete(self, prompt: str, *, max_new_tokens: int = 512) -> str:
+        """Use the same active Qwen3-Omni engine for prompt classification."""
+        if self._ws is None:
+            raise RuntimeError("start() must be called before complete()")
+        request_id = uuid.uuid4().hex
+        async with self._request_lock:
+            await self._ws.send(
+                json.dumps(
+                    {
+                        "type": "prompt.complete",
+                        "request_id": request_id,
+                        "prompt": prompt,
+                        "max_new_tokens": max_new_tokens,
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            while True:
+                event = json.loads(await self._ws.recv())
+                if event.get("request_id") != request_id:
+                    continue
+                if event.get("type") == "prompt.result":
+                    return str(event.get("text") or "")
+                if event.get("type") == "prompt.error":
+                    raise RuntimeError(str(event.get("message") or event))
+
     async def commit(self, static_context: str = "") -> AsyncIterator[str]:
         if self._ws is None:
             raise RuntimeError("start() must be called before commit()")
-        await self._ws.send(
-            json.dumps(
-                {"type": "commit", "context": static_context},
-                ensure_ascii=False,
+        async with self._request_lock:
+            await self._ws.send(
+                json.dumps(
+                    {"type": "commit", "context": static_context},
+                    ensure_ascii=False,
+                )
             )
-        )
-        while True:
-            event = json.loads(await self._ws.recv())
-            if event.get("type") == "delta":
-                yield str(event.get("text") or "")
-            elif event.get("type") == "done":
-                return
-            elif event.get("type") == "error":
-                raise RuntimeError(str(event.get("message") or event))
+            while True:
+                event = json.loads(await self._ws.recv())
+                if event.get("type") == "delta":
+                    yield str(event.get("text") or "")
+                elif event.get("type") == "done":
+                    return
+                elif event.get("type") == "error":
+                    raise RuntimeError(str(event.get("message") or event))
 
     async def cancel(self) -> None:
         if self._ws is not None:

@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const state = { ws: null, stream: null, context: null, source: null, processor: null, playAt: 0 };
+const state = { ws: null, stream: null, context: null, source: null, processor: null, playAt: 0, confirmationTask: null };
 
 function connect() {
   if (state.ws && state.ws.readyState <= WebSocket.OPEN) return Promise.resolve();
@@ -10,13 +10,15 @@ function connect() {
     state.ws.onopen = () => {
       $("connection").textContent = "已连接";
       $("connection").classList.add("live");
-      state.ws.send(JSON.stringify({ type: "session.start" }));
+      state.ws.send(JSON.stringify({ type: "session.start", strategy: $("strategy").value }));
+      $("strategy").disabled = true;
       resolve();
     };
     state.ws.onerror = reject;
     state.ws.onclose = () => {
       $("connection").textContent = "连接断开";
       $("connection").classList.remove("live");
+      $("strategy").disabled = false;
     };
     state.ws.onmessage = ({ data }) => handleEvent(JSON.parse(data));
   });
@@ -69,10 +71,21 @@ function handleEvent(event) {
   if (event.type === "parallel.batch") {
     $("parallel-batch").textContent = `Parallel batch: ${(p.task_ids || []).join(", ")}`;
   }
+  if (event.type === "agenda.confirmation_required") {
+    state.confirmationTask = p.task_id;
+    $("confirmation-detail").textContent = JSON.stringify({
+      path: p.classification_path,
+      schema: p.schema,
+      arguments: p.schema?.arguments,
+      risk: p.risk,
+    }, null, 2);
+    $("confirmation").hidden = false;
+  }
   if (event.type === "tool.receipt") {
     const li = document.createElement("li");
     li.classList.toggle("failed", p.success === false);
-    li.textContent = `${p.tool_id || p.tool || p.name || "tool"} · ${p.success === false ? "failed" : "done"} ${p.error || p.message || ""}`;
+    const args = p.schema?.arguments ? ` args=${JSON.stringify(p.schema.arguments)}` : "";
+    li.textContent = `${p.tool_id || p.tool || p.name || "tool"}${args} · ${p.success === false ? "failed" : "done"} ${p.error || p.message || ""}`;
     $("receipts").prepend(li);
   }
   if (event.type === "llm.delta") $("assistant").textContent += p.text || "";
@@ -87,6 +100,17 @@ function handleEvent(event) {
     li.textContent = `${p.stage || "server"}: ${p.message}`;
     $("receipts").prepend(li);
   }
+}
+
+function resolveConfirmation(approved) {
+  if (!state.confirmationTask || state.ws?.readyState !== WebSocket.OPEN) return;
+  state.ws.send(JSON.stringify({
+    type: "agenda.confirmation",
+    task_id: state.confirmationTask,
+    approved,
+  }));
+  state.confirmationTask = null;
+  $("confirmation").hidden = true;
 }
 
 function resample(input, fromRate, toRate = 16000) {
@@ -149,4 +173,11 @@ function playPcm(encoded, sampleRate) {
 
 $("start").addEventListener("click", () => startMic().catch((error) => alert(error.message)));
 $("stop").addEventListener("click", stopMic);
+$("confirm-approve").addEventListener("click", () => resolveConfirmation(true));
+$("confirm-reject").addEventListener("click", () => resolveConfirmation(false));
+$("submit-text").addEventListener("click", async () => {
+  await connect();
+  const text = $("manual-text").value.trim();
+  if (text) state.ws.send(JSON.stringify({ type: "turn.commit", text }));
+});
 connect().catch(() => { $("connection").textContent = "服务未启动"; });

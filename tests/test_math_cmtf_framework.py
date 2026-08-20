@@ -121,7 +121,15 @@ class MathFrameworkTests(unittest.TestCase):
         frontier = NonRAGDecisionFrontier(
             taxonomy(), FrontierPolicy(margin=0.1, min_score=-4)
         )
-        decision = frontier.decide(path(), cmtf_scores={"delete_account": 100})
+        decision = frontier.decide(
+            path(),
+            cmtf_scores={"delete_account": 100},
+            risks={
+                "window_switch": 0,
+                "window_height": 0,
+                "door_switch": 0,
+            },
+        )
         self.assertEqual(
             set(decision.authorized_tool_ids), {"window_switch", "window_height", "door_switch"}
         )
@@ -135,6 +143,11 @@ class MathFrameworkTests(unittest.TestCase):
         decision = frontier.decide(
             path(),
             cmtf_scores={"window_height": 2.0, "delete_account": 100.0},
+            risks={
+                "window_switch": 0,
+                "window_height": 0,
+                "door_switch": 0,
+            },
         )
         self.assertEqual(decision.selected_tool_id, "window_height")
         self.assertNotIn("delete_account", decision.authorized_tool_ids)
@@ -143,6 +156,38 @@ class MathFrameworkTests(unittest.TestCase):
             height.score,
             height.head_log_probability + 0.7 * height.cmtf,
         )
+
+    def test_fitted_midclass_mapping_uses_tool_posterior(self) -> None:
+        frontier = NonRAGDecisionFrontier(
+            taxonomy(),
+            FrontierPolicy(
+                margin=0.05, min_score=-5, dangerous_min_score=-5
+            ),
+            class_mapping={
+                "window": "mid_vehicle",
+                "door": "mid_vehicle",
+                "account": "mid_account",
+            },
+        )
+        decision = frontier.decide(path())
+        self.assertEqual(
+            set(decision.authorized_tool_ids),
+            {"window_switch", "window_height", "door_switch"},
+        )
+        self.assertNotIn("delete_account", decision.authorized_tool_ids)
+
+    def test_query_features_are_traced_and_candidate_only(self) -> None:
+        frontier = NonRAGDecisionFrontier(
+            taxonomy(),
+            FrontierPolicy(margin=0.1, min_score=-5, alpha=1.0, beta=1.0),
+        )
+        decision = frontier.decide(path(), query="设置车窗高度")
+        self.assertEqual(decision.selected_tool_id, "window_height")
+        selected = next(
+            row for row in decision.scores if row.tool_id == "window_height"
+        )
+        self.assertEqual(selected.cmtf, 1.0)
+        self.assertGreater(selected.router_cue, 0.0)
 
     def test_dangerous_tool_has_higher_gate(self) -> None:
         risky_path = path()
@@ -244,6 +289,29 @@ class MathFrameworkTests(unittest.TestCase):
         right = compiler.compile("副驾温度18度", {}, schema)
         self.assertEqual(left.arguments, {"value": 22.0})
         self.assertEqual(right.arguments, {"value": 18.0})
+
+    def test_typed_switch_and_position_match_canonical_schema(self) -> None:
+        schema = {
+            "type": "object",
+            "properties": {
+                "switch": {"type": "string", "enum": ["open", "close"]},
+                "position": {
+                    "type": "string",
+                    "enum": ["driver", "secondRowRight"],
+                },
+            },
+            "additionalProperties": False,
+        }
+        compiler = ParameterCompiler()
+        driver = compiler.compile("关闭主驾座椅加热", {}, schema)
+        rear = compiler.compile("打开二排右座椅加热", {}, schema)
+        self.assertEqual(
+            driver.arguments, {"switch": "close", "position": "driver"}
+        )
+        self.assertEqual(
+            rear.arguments,
+            {"switch": "open", "position": "secondRowRight"},
+        )
 
     def test_real_taxonomy_migration_preserves_ids(self) -> None:
         source = ROOT / "data" / "tool_taxonomy.json"

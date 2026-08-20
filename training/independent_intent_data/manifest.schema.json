@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/independent-intent-manifest.schema.json",
+  "title": "Independent intent dataset manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset_version", "provenance", "files"],
+  "properties": {
+    "dataset_version": {
+      "const": "independent-intent-v0.1"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_source",
+        "catalog_sha256",
+        "evaluation_data_used",
+        "evaluation_dataset_policy"
+      ],
+      "properties": {
+        "allowed_source": {
+          "const": "canonical_546_car_control_tools_catalog"
+        },
+        "catalog_sha256": {
+          "const": "bf7e9d9d1218c266392ca85ad07ff9708eab78af8bdaaad47d28b07c33c08214"
+        },
+        "evaluation_data_used": {
+          "const": false
+        },
+        "evaluation_dataset_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 7,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "bytes"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

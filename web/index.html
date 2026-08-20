@@ -14,6 +14,12 @@
         <h1>车载意图流式演示</h1>
       </div>
       <div class="controls">
+        <label>策略
+          <select id="strategy">
+            <option value="parallel">Parallel whole-query DAG</option>
+            <option value="serial">Serial query-split</option>
+          </select>
+        </label>
         <span id="connection" class="status">未连接</span>
         <button id="start">开始讲话</button>
         <button id="stop" disabled>停止并提交</button>
@@ -25,6 +31,10 @@
         <h2>实时转写</h2>
         <p id="partial" class="partial">等待音频…</p>
         <p id="final" class="final"></p>
+        <div class="controls">
+          <input id="manual-text" placeholder="SoulX 缺失时可用文本降级验收">
+          <button id="submit-text">提交文本</button>
+        </div>
       </div>
       <div class="panel metrics">
         <h2>响应时延</h2>
@@ -41,6 +51,14 @@
     <section class="panel">
       <h2>Task Agenda</h2>
       <p id="parallel-batch" class="batch">等待调度</p>
+      <div id="confirmation" hidden>
+        <h3>低置信安全确认（仅 CarSim）</h3>
+        <pre id="confirmation-detail"></pre>
+        <div class="controls">
+          <button id="confirm-approve">确认执行</button>
+          <button id="confirm-reject">拒绝</button>
+        </div>
+      </div>
       <div class="board">
         <div><h3>Todo</h3><ul id="todo"></ul></div>
         <div><h3>Doing</h3><ul id="doing"></ul></div>

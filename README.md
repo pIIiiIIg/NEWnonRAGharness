@@ -1,10 +1,11 @@
 # NEWnonRAGharness
 
-Non-RAG full-duplex vehicle intent demo. This branch's server path is:
+Non-RAG full-duplex vehicle intent demo. The default server path is:
 
-`SoulX → one-shot structured multi-intent plan → DAG/resource-aware parallel
-Agenda → per-task lazy schema/validation → external receipts → Qwen3-Omni →
-TTS`.
+`Browser mic → SoulX partial/final/endpoint → same Qwen3-Omni fast prompt
+classifier → selectable serial/parallel Agenda → hit-only schema + typed safety
+validation → safe demo executor → receipt context → same Qwen3-Omni token
+stream → independent ChatTTS stream → Browser audio`.
 
 The original Query is sent to planning exactly once. There is no splitter or
 per-clause reclassification. The model returns all tasks with
@@ -19,10 +20,12 @@ taxonomy.
 `NONRAG_AGENDA_STRATEGY=parallel|serial` keeps both execution contracts in one
 branch. Parallel performs one whole-query plan and never calls the splitter;
 serial splits conservatively and classifies each task-local query in order.
-Hybrid Head execution uses `NonRAGDecisionFrontier`: complete calibrated
+Optional future Head execution uses `NonRAGDecisionFrontier`: complete calibrated
 posteriors define a capped static authorization set, then candidate-only
 CMTF/router scoring and tool-specific typed parameter compilation run. See
-`docs/cmtf-math.md`.
+`docs/cmtf-math.md`. The production Head is attached to the active
+Qwen3-Omni-30B-A3B Thinker forward; there is no Qwen3-8B production sidecar.
+See `docs/omni-shared-intent-head.md`.
 
 ## Data integrity
 
@@ -57,26 +60,52 @@ python -m unittest discover -s tests -v
 ruff check src tests tools eval training
 ```
 
-## Branch comparison and running
-
-- `feat/non-rag-intent-demo`: conservative splitter followed by a strictly
-  serial Agenda; use it as the unchanged baseline.
-- `feat/parallel-nonsplit-agenda`: one planning/classification call over the
-  complete Query, parallel DAG scheduling, resource locks, isolated lazy
-  schemas, and per-task `doing/done/failed` receipts.
-
-Run either implementation by checking out that branch and using the same
-install/start commands. For this branch:
+## Running the isolated demo
 
 ```bash
-git switch feat/parallel-nonsplit-agenda
-python -m pip install -e ".[dev]"
-bash scripts/start_demo.sh
+cd /tmp/NEWnonRAGharness-demo
+export QWEN_PYTHON=/mnt/workspace/w30083650/.venvs/local-voice/bin/python
+export APP_PYTHON=/mnt/workspace/w30083650/.venvs/local-voice/bin/python
+export TTS_PYTHON=/mnt/workspace/w30083650/.venvs/nonrag-demo-tts/bin/python
+export OMNI_MODEL_PATH=/mnt/data/cache/qwen3-omni-30b-a3b-instruct
+export SOULX_SOURCE_DIR=/mnt/workspace/w30083650/soulx-demo-20260820/SoulX-Duplug
+export SOULX_MODEL_DIR=/mnt/data/models/SoulX-Duplug-0.6B
+export SOULX_PYTHON=/mnt/workspace/w30083650/soulx-demo-20260820/venv310/bin/python
+export SOULX_URL=ws://127.0.0.1:18850/turn
+export CHATTTS_PATH=/path/to/local/ChatTTS
+export INTENT_CLASSIFIER=fast_prompt
+export OMNI_INTENT_HEAD_ENABLED=0
+export TOOL_EXECUTOR_MODE=demo
+bash scripts/democtl.sh preflight
+bash scripts/democtl.sh start
+# Inspect or stop only PIDs owned by this demo:
+bash scripts/democtl.sh status
+bash scripts/democtl.sh stop
 ```
 
 `AGENDA_UI_EVENTS=all` emits both `parallel.batch` and complete Agenda state
 events. Set it to `batch` or `state` to select one UI strategy. The realtime
 websocket remains on 8860 by default and does not touch port 8007.
+
+The Browser strategy selector creates either a serial query-split plan or one
+parallel whole-query DAG. Acceptance scenarios:
+
+1. Single intent: “打开空调” — one validated demo receipt.
+2. Serial multi-intent: select Serial, “先打开空调，然后把温度调到二十二度”
+   — task 2 depends on task 1. In demo executor mode, a low-confidence task
+   pauses on `agenda.confirmation_required`; the UI shows path, schema,
+   arguments, and risk before confirm/reject. Confirm executes only CarSim;
+   rejection produces a cancelled receipt.
+3. Parallel multi-intent: select Parallel, “打开空调，同时打开阅读灯”
+   — different resources appear in one parallel batch; same-resource tasks
+   must appear in separate batches.
+4. Conversation: “讲个笑话” — no vehicle executor call.
+
+Missing SoulX or ChatTTS assets are a preflight/runtime blocker and must be
+shown as unavailable; protocol mocks are never reported as a real E2E run.
+`democtl` verifies the SoulX checkout commit and model artifact before starting
+the upstream server. HTTP/real executor mode never accepts this UI confirmation
+as a safety-gate bypass.
 
 Heavy services can use separate environments:
 
@@ -91,24 +120,16 @@ ports; never point it at or stop the production 8007 stack.
 
 ## Planner
 
-`INTENT_CLASSIFIER=prompt` calls an OpenAI-compatible Qwen endpoint once per
-complete user Query and validates the returned tool hierarchy and DAG before
-execution. The serial branch still supports its hierarchical prompt/head
-classifiers; the head sidecar is intentionally rejected on this branch because
-it does not emit multi-task plans.
+`INTENT_CLASSIFIER=fast_prompt` is the default. Serial task classification uses
+at most two constrained Omni calls; parallel planning uses one whole-query Omni
+call. Both use the already-active Qwen3-Omni engine. Head training is postponed:
+without explicit `OMNI_INTENT_HEAD_ENABLED=1` and an artifact, the factory
+automatically stays on prompt mode. No Qwen3-8B sidecar is supported.
 
 ## Evaluation
 
-Private CMTF data stays outside this repository:
-
-```bash
-PYTHONPATH=src python eval/run_classifier.py \
-  --dataset /private/cmtf.jsonl \
-  --output eval/results/prompt.jsonl
-PYTHONPATH=src python eval/evaluate.py \
-  --predictions eval/results/prompt.jsonl \
-  --output eval/results/prompt.metrics.json
-```
+The 6478 CMTF set is eval-only. Training, feature extraction and formal
+evaluation are currently postponed; demo startup never reads it.
 
 Reports include hierarchical accuracy, parameter semantics, multi-intent
 completeness/order, dangerous false-call rate, and available latency

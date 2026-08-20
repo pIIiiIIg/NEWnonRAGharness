@@ -19,10 +19,19 @@ class Predictor:
     def __init__(self, artifact: Path, taxonomy_path: Path) -> None:
         metadata = json.loads((artifact / "metadata.json").read_text(encoding="utf-8"))
         self.labels: dict[str, list[str]] = metadata["labels"]
+        calibration_path = artifact / "calibration.json"
+        self.temperatures = (
+            json.loads(calibration_path.read_text(encoding="utf-8")).get(
+                "temperatures", {}
+            )
+            if calibration_path.exists()
+            else {}
+        )
         self.taxonomy = json.loads(taxonomy_path.read_text(encoding="utf-8"))
         self.tokenizer = AutoTokenizer.from_pretrained(artifact / "tokenizer")
+        dtype = getattr(torch, metadata.get("training", {}).get("dtype", "bfloat16"))
         backbone = AutoModel.from_pretrained(
-            metadata["base_model"], trust_remote_code=True
+            metadata["base_model"], trust_remote_code=True, dtype=dtype
         )
         self.model = HierarchicalIntentHead(
             backbone,
@@ -33,7 +42,7 @@ class Predictor:
             torch.load(artifact / "heads.pt", map_location="cpu", weights_only=True)
         )
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.model.to(self.device).eval()
+        self.model.to(device=self.device, dtype=dtype).eval()
         self.toolsets = {row["id"]: row for row in self.taxonomy["toolsets"]}
         self.tools = {row["id"]: row for row in self.taxonomy["tools"]}
 
@@ -76,11 +85,13 @@ class Predictor:
             ]
             if not label_ids:
                 raise RuntimeError(f"artifact has no allowed labels for {level}")
-            selected_logits = logits[level][0, label_ids]
+            temperature = max(1e-6, float(self.temperatures.get(level, 1.0)))
+            global_logits = logits[level][0] / temperature
+            global_probabilities = torch.softmax(global_logits, dim=0)
+            selected_logits = global_logits[label_ids]
             probabilities = torch.softmax(selected_logits, dim=0)
             local_index = int(probabilities.argmax())
             selected = self.labels[level][label_ids[local_index]]
-            local_labels = [self.labels[level][index] for index in label_ids]
             row = {
                 "level": level,
                 "id": selected,
@@ -88,20 +99,25 @@ class Predictor:
                 "latency_ms": latency if level == "l0" else 0.0,
                 "posteriors": {
                     label: float(probability)
-                    for label, probability in zip(local_labels, probabilities)
+                    for label, probability in zip(
+                        self.labels[level], global_probabilities
+                    )
                 },
                 "logits": {
                     label: float(value)
-                    for label, value in zip(local_labels, selected_logits)
+                    for label, value in zip(self.labels[level], global_logits)
                 },
             }
             if level == "tool":
-                global_probabilities = torch.softmax(logits[level][0], dim=0)
                 row["tool_posteriors"] = {
                     label: float(probability)
                     for label, probability in zip(
                         self.labels[level], global_probabilities
                     )
+                }
+                row["tool_logits"] = {
+                    label: float(value)
+                    for label, value in zip(self.labels[level], global_logits)
                 }
             decisions.append(
                 row

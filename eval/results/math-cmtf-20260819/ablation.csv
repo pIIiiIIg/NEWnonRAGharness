@@ -1,9 +1,5 @@
-scope,stage,tool_accuracy,parameter_semantic_accuracy,p50_ms,p90_ms,p95_ms,fallback_ratio,claim
-historical_6474,raw,0.8377,0.4045,,,,,historical_not_new
-historical_6474,frontier_cmtf,0.8669,0.5000,,,,,historical_not_new
-historical_6474,router,0.9757,0.5366,,,,,historical_not_new
-historical_6474,typed_param,0.9734,0.8596,,,,,historical_not_new
-real_latency_n100,legacy_prompt,,,4686.10,5051.15,5133.01,0.00,real_fixed_sample
-real_latency_n100,fast_prompt,,,1575.63,3590.13,3650.70,0.00,real_fixed_sample
-real_latency_n100,head_only,,,20.79,22.82,23.73,0.00,real_fixed_sample
-real_latency_n100,hybrid_pre_frontier,,,1386.61,3290.58,3681.20,0.66,real_fixed_sample
+stage,l1_accuracy,l2_accuracy,tool_accuracy,accepted_tool_accuracy,fix,break,conditional_fix_rate,conditional_keep_rate,parameter_semantic,dangerous_false_call_rate,fallback_ratio,multi_intent_completeness
+raw,0.7432762836185819,0.7481662591687042,0.530562347188264,0.530562347188264,0,0,0.0,1.0,0.0,0.17359413202933985,0.0,0.25
+frontier_cmtf,0.6332518337408313,0.687041564792176,0.5158924205378973,0.6413373860182371,3,9,0.015625,0.9585253456221198,0.0,0.07823960880195599,0.19559902200489,0.25
+router,0.6332518337408313,0.687041564792176,0.5158924205378973,0.6413373860182371,0,0,0.0,1.0,0.0,0.07823960880195599,0.19559902200489,0.25
+typed_param,0.6332518337408313,0.687041564792176,0.5158924205378973,0.6413373860182371,0,0,0.0,1.0,0.2200488997555012,0.07823960880195599,0.19559902200489,0.25

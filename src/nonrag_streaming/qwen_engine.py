@@ -1,9 +1,8 @@
 """Qwen3-Omni model-side streaming token engine.
 
-Adapted from StreamingModelHarness ``stream_engine.py``. Audio is encoded and
-fed into one persistent KV cache while the user is speaking; ``commit`` closes
-the audio turn, appends caller-provided deterministic context, and emits text
-token deltas. No retrieval, taxonomy, or tool selection occurs here.
+Audio remains in the generation KV cache. Intent classification consumes the
+SoulX transcript through a text-only forward of this same Omni Thinker and
+captures the LM-head input boundary; there is no 8B or independent sidecar.
 """
 
 from __future__ import annotations
@@ -13,7 +12,10 @@ import base64
 import json
 import logging
 import os
+import time
 from typing import Any, Callable
+
+from .omni_intent_head import HiddenStateAccumulator, SharedOmniIntentHead
 
 logger = logging.getLogger(__name__)
 
@@ -32,28 +34,103 @@ class QwenRuntime:
         self.device: Any = None
         self.audio_device: Any = None
         self.im_end_id: int | None = None
+        self.intent_head: SharedOmniIntentHead | None = None
 
     def load(self) -> None:
         if self.model is not None:
             return
         import torch
         from transformers import (
+            AutoConfig,
             Qwen3OmniMoeProcessor,
             Qwen3OmniMoeThinkerForConditionalGeneration,
         )
 
         self.processor = Qwen3OmniMoeProcessor.from_pretrained(self.model_path)
         self.tokenizer = self.processor.tokenizer
+        config = AutoConfig.from_pretrained(self.model_path)
+        text_config = (
+            config.thinker_config.text_config
+            if hasattr(config, "thinker_config")
+            else config.text_config
+        )
+        layer_count = int(text_config.num_hidden_layers)
+        gpu_count = torch.cuda.device_count()
+        if gpu_count >= 3:
+            # Keep every decoder layer intact on one device. Accelerate's
+            # generic auto split can bisect a Qwen MoE layer.
+            device_map: Any = {
+                "audio_tower": 0,
+                "visual": 0,
+                "model.embed_tokens": 1,
+                "model.rotary_emb": 1,
+                "model.norm": gpu_count - 1,
+                "lm_head": gpu_count - 1,
+            }
+            for index in range(layer_count):
+                device_map[f"model.layers.{index}"] = (
+                    1 if index < layer_count // 2 else gpu_count - 1
+                )
+        else:
+            device_map = "auto"
         self.model = Qwen3OmniMoeThinkerForConditionalGeneration.from_pretrained(
             self.model_path,
             dtype=torch.bfloat16,
-            device_map="auto",
+            device_map=device_map,
             attn_implementation=os.getenv("QWEN_ATTN_IMPLEMENTATION", "sdpa"),
+            experts_implementation=os.getenv(
+                "QWEN_EXPERTS_IMPLEMENTATION", "grouped_mm"
+            ),
         ).eval()
         self.device = self.model.get_input_embeddings().weight.device
         self.audio_device = next(self.model.audio_tower.parameters()).device
         self.im_end_id = int(self.tokenizer.convert_tokens_to_ids("<|im_end|>"))
+        artifact = os.getenv("OMNI_INTENT_HEAD_ARTIFACT", "").strip()
+        taxonomy = os.getenv("NONRAG_TAXONOMY_PATH", "").strip()
+        required = os.getenv("OMNI_INTENT_HEAD_REQUIRED", "0").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+            "on",
+        }
+        if required and not artifact:
+            raise RuntimeError(
+                "OMNI_INTENT_HEAD_ARTIFACT is required; text-backbone sidecars "
+                "are not a production fallback"
+            )
+        if artifact:
+            if not taxonomy:
+                raise RuntimeError(
+                    "NONRAG_TAXONOMY_PATH is required with OMNI_INTENT_HEAD_ARTIFACT"
+                )
+            self.intent_head = SharedOmniIntentHead(artifact, taxonomy, self.device)
         logger.info("Qwen3-Omni streaming runtime ready: %s", self.model_path)
+
+    def complete_text(self, prompt: str, max_new_tokens: int = 512) -> str:
+        """Run a stateless text completion on this same Omni Thinker."""
+        import torch
+
+        text = (
+            "<|im_start|>system\n只按用户要求输出；要求JSON时只输出JSON。"
+            "<|im_end|>\n"
+            f"<|im_start|>user\n{prompt}<|im_end|>\n"
+            "<|im_start|>assistant\n"
+        )
+        ids = self.tokenizer(text, return_tensors="pt").input_ids.to(self.device)
+        with torch.inference_mode():
+            output = self.model.generate(
+                input_ids=ids,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                eos_token_id=[
+                    self.tokenizer.eos_token_id,
+                    self.im_end_id,
+                ],
+                pad_token_id=self.tokenizer.eos_token_id,
+            )
+        return self.tokenizer.decode(
+            output[0, ids.shape[1] :], skip_special_tokens=True
+        ).strip()
 
     def embed_ids(self, ids: list[int]) -> Any:
         import torch
@@ -107,12 +184,16 @@ class QwenStreamSession:
         self.buffer = np.zeros(0, dtype=np.float32)
         self.max_new_tokens = max_new_tokens
         self.cancelled = False
+        self.intent_states = HiddenStateAccumulator()
+        self.intent_states.reset()
+        self._intent_text_revision = 0
+        self._captured_hidden: Any = None
         self._feed_text(
             f"<|im_start|>system\n{instructions}<|im_end|>\n"
             "<|im_start|>user\n<|audio_start|>"
         )
 
-    def _feed(self, embeddings: Any) -> Any:
+    def _feed(self, embeddings: Any, *, capture_intent: bool = False) -> Any:
         import torch
 
         count = embeddings.shape[1]
@@ -125,13 +206,32 @@ class QwenStreamSession:
             .view(1, 1, -1)
             .expand(3, 1, -1)
         )
-        with torch.no_grad():
-            output = self.runtime.model(
-                inputs_embeds=embeddings,
-                past_key_values=self.cache,
-                position_ids=positions,
-                use_cache=True,
-            )
+        handle = None
+        self._captured_hidden = None
+        if capture_intent and self.runtime.intent_head is not None:
+            # The LM head input is the final Thinker hidden state. A temporary
+            # hook avoids output_hidden_states=True and captures this forward
+            # without invoking the backbone a second time.
+            def capture(_module: Any, args: tuple[Any, ...]) -> None:
+                self._captured_hidden = args[0]
+
+            handle = self.runtime.model.lm_head.register_forward_pre_hook(capture)
+        try:
+            with torch.no_grad():
+                output = self.runtime.model(
+                    inputs_embeds=embeddings,
+                    past_key_values=self.cache,
+                    position_ids=positions,
+                    use_cache=True,
+                )
+        finally:
+            if handle is not None:
+                handle.remove()
+        if capture_intent:
+            if self._captured_hidden is None and self.runtime.intent_head is not None:
+                raise RuntimeError("Omni Thinker LM-head boundary was not observed")
+            if self._captured_hidden is not None:
+                self.intent_states.add(self._captured_hidden)
         self.position += count
         return output
 
@@ -152,7 +252,7 @@ class QwenStreamSession:
                 self.buffer[:CHUNK_SAMPLES],
                 self.buffer[CHUNK_SAMPLES:],
             )
-            self._feed(self.runtime.encode_audio(segment))
+            self._feed(self.runtime.encode_audio(segment), capture_intent=True)
             chunks += 1
         return chunks
 
@@ -160,8 +260,71 @@ class QwenStreamSession:
         import numpy as np
 
         if len(self.buffer) >= SAMPLE_RATE // 5:
-            self._feed(self.runtime.encode_audio(self.buffer))
+            self._feed(self.runtime.encode_audio(self.buffer), capture_intent=True)
         self.buffer = np.zeros(0, dtype=np.float32)
+
+    def classify_text_intent(
+        self,
+        transcript: str,
+        *,
+        commit: bool,
+        revision: int,
+    ) -> dict[str, Any]:
+        """Classify a revision-fenced SoulX transcript on the same Omni Thinker."""
+        import torch
+
+        if self.cancelled:
+            raise RuntimeError("session cancelled")
+        if self.runtime.intent_head is None:
+            raise RuntimeError("OMNI_INTENT_HEAD_ARTIFACT is not configured")
+        text = transcript.strip()
+        if not text:
+            raise ValueError("empty transcript")
+        if revision < self._intent_text_revision:
+            raise RuntimeError("stale transcript revision")
+        self._intent_text_revision = revision
+        started = time.perf_counter()
+        prompt = (
+            "<|im_start|>system\n你是车载语音助手。<|im_end|>\n"
+            f"<|im_start|>user\n{text}<|im_end|>"
+        )
+        ids = self.runtime.tokenizer(
+            prompt, return_tensors="pt"
+        ).input_ids[0].tolist()
+        embeddings = self.runtime.embed_ids(ids)
+        captured: list[Any] = []
+
+        def capture(_module: Any, values: tuple[Any, ...]) -> None:
+            captured.append(values[0])
+
+        handle = self.runtime.model.lm_head.register_forward_pre_hook(capture)
+        positions = (
+            torch.arange(len(ids), device=self.runtime.device)
+            .view(1, 1, -1)
+            .expand(3, 1, -1)
+        )
+        try:
+            with torch.inference_mode():
+                self.runtime.model(
+                    inputs_embeds=embeddings,
+                    position_ids=positions,
+                    use_cache=False,
+                )
+        finally:
+            handle.remove()
+        if not captured:
+            raise RuntimeError("Omni Thinker LM-head text boundary was not observed")
+        pooled = captured[0][0].float().mean(dim=0)
+        result = self.runtime.intent_head.classify(pooled)
+        result.update(
+            {
+                "revision": revision,
+                "partial": not commit,
+                "eos_head_latency_ms": (time.perf_counter() - started) * 1000,
+                "feature_source": "omni_thinker_text_same_model_forward",
+            }
+        )
+        return result
 
     def generate(
         self,
@@ -202,6 +365,7 @@ class QwenStreamSession:
         if len(text) > sent_chars:
             on_delta(text[sent_chars:])
         self._feed_text("<|im_end|>\n<|im_start|>user\n<|audio_start|>")
+        self.intent_states.reset()
         return text
 
 
@@ -285,6 +449,67 @@ async def serve() -> None:
                         await asyncio.to_thread(session.push_pcm16, pcm)
                 elif kind == "cancel" and session is not None:
                     session.cancelled = True
+                    session.intent_states.reset()
+                    session._intent_text_revision += 1
+                elif kind in {"intent.partial", "intent.commit"} and session is not None:
+                    if busy:
+                        raise RuntimeError("generation already in progress")
+                    revision = int(message.get("revision", 0))
+                    request_id = str(message.get("request_id") or "")
+                    try:
+                        result = await asyncio.to_thread(
+                            session.classify_text_intent,
+                            str(message.get("transcript") or ""),
+                            commit=kind == "intent.commit",
+                            revision=revision,
+                        )
+                        result.update(
+                            {"type": "intent.result", "request_id": request_id}
+                        )
+                        await ws.send(json.dumps(result, ensure_ascii=False))
+                    except Exception as exc:
+                        await ws.send(
+                            json.dumps(
+                                {
+                                    "type": "intent.error",
+                                    "request_id": request_id,
+                                    "revision": revision,
+                                    "message": str(exc),
+                                },
+                                ensure_ascii=False,
+                            )
+                        )
+                elif kind == "prompt.complete" and session is not None:
+                    if busy:
+                        raise RuntimeError("generation already in progress")
+                    request_id = str(message.get("request_id") or "")
+                    try:
+                        text = await asyncio.to_thread(
+                            runtime.complete_text,
+                            str(message.get("prompt") or ""),
+                            int(message.get("max_new_tokens", 512)),
+                        )
+                        await ws.send(
+                            json.dumps(
+                                {
+                                    "type": "prompt.result",
+                                    "request_id": request_id,
+                                    "text": text,
+                                },
+                                ensure_ascii=False,
+                            )
+                        )
+                    except Exception as exc:
+                        await ws.send(
+                            json.dumps(
+                                {
+                                    "type": "prompt.error",
+                                    "request_id": request_id,
+                                    "message": str(exc),
+                                },
+                                ensure_ascii=False,
+                            )
+                        )
                 elif kind == "commit" and session is not None:
                     if busy:
                         raise RuntimeError("generation already in progress")

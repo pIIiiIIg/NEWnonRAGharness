@@ -59,7 +59,20 @@ class OpenAICompletion:
         return text
 
 
-def build_classifier() -> Any:
+class OmniEngineCompletion:
+    """Classification completion over the already-active Omni engine."""
+
+    def __init__(self, engine_client: Any) -> None:
+        self.engine_client = engine_client
+
+    async def __call__(self, prompt: str) -> str:
+        return await self.engine_client.complete(
+            prompt,
+            max_new_tokens=int(os.getenv("INTENT_PLAN_MAX_TOKENS", "2048")),
+        )
+
+
+def build_classifier(engine_client: Any = None, strategy: str | None = None) -> Any:
     taxonomy = StaticTaxonomy.from_path(data_directory() / "tool_taxonomy.json")
     allow_incomplete = os.getenv(
         "NONRAG_ALLOW_INCOMPLETE_DATA", "0"
@@ -69,7 +82,14 @@ def build_classifier() -> Any:
             "canonical 546-tool taxonomy is required; "
             "set NONRAG_ALLOW_INCOMPLETE_DATA=1 only for isolated tests"
         )
-    return build_strategy_classifier(taxonomy, OpenAICompletion())
+    completion: Any = (
+        OmniEngineCompletion(engine_client)
+        if engine_client is not None
+        else OpenAICompletion()
+    )
+    return build_strategy_classifier(
+        taxonomy, completion, engine_client, strategy=strategy
+    )
 
 
 class HttpToolExecutor:
@@ -104,6 +124,30 @@ class HttpToolExecutor:
             return ToolReceipt(task.id, False, error=f"executor_error:{exc}")
 
 
+class DemoCarExecutor:
+    """Process-local CarSim-style state; never reaches a real vehicle."""
+
+    def __init__(self) -> None:
+        self.state: dict[str, dict[str, Any]] = {}
+        self.delay = float(os.getenv("DEMO_EXECUTOR_DELAY_SECONDS", "0.08"))
+
+    async def execute(
+        self, task: AgendaTask, tool_id: str, arguments: Mapping[str, Any]
+    ) -> ToolReceipt:
+        await asyncio.sleep(self.delay)
+        self.state[tool_id] = dict(arguments)
+        return ToolReceipt(
+            task.id,
+            True,
+            payload={
+                "executor": "demo_carsim",
+                "tool_id": tool_id,
+                "arguments": dict(arguments),
+                "state": dict(self.state[tool_id]),
+            },
+        )
+
+
 class IntegratedAgenda:
     """Validate and execute one structured plan, then feed receipts to Qwen."""
 
@@ -114,8 +158,35 @@ class IntegratedAgenda:
         self.compiler = ParameterCompiler()
         self.enhancement_flags = EnhancementFlags.from_env()
         self.enhancer = TaskEnhancer(self.taxonomy, self.enhancement_flags)
-        self.executor = executor or HttpToolExecutor()
+        if executor is not None:
+            self.executor = executor
+        elif os.getenv("TOOL_EXECUTOR_MODE", "demo").strip().lower() == "http":
+            if os.getenv("ALLOW_REAL_TOOL_EXECUTOR", "0").strip().lower() not in {
+                "1", "true", "yes", "on"
+            }:
+                raise RuntimeError(
+                    "HTTP tool executor requires ALLOW_REAL_TOOL_EXECUTOR=1"
+                )
+            self.executor = HttpToolExecutor()
+        else:
+            self.executor = DemoCarExecutor()
+        self.executor_mode = os.getenv("TOOL_EXECUTOR_MODE", "demo").strip().lower()
+        self._confirmations: dict[str, asyncio.Future[bool]] = {}
         self.assembler = ContextAssembler()
+
+    def resolve_confirmation(self, task_id: str, approved: bool) -> bool:
+        """Resolve one pending demo-only confirmation from the active client."""
+        future = self._confirmations.get(task_id)
+        if future is None or future.done():
+            return False
+        future.set_result(approved)
+        return True
+
+    def cancel_confirmations(self) -> None:
+        for future in self._confirmations.values():
+            if not future.done():
+                future.cancel()
+        self._confirmations.clear()
 
     @staticmethod
     def _task_rows(agenda: TaskAgenda) -> list[dict[str, Any]]:
@@ -185,7 +256,12 @@ class IntegratedAgenda:
                 )
                 active.enhancement_trace.extend(recovery_trace)
                 active.tool_id = recovered
-            if classification.needs_clarification:
+            low_confidence = active.confidence < float(
+                os.getenv("INTENT_MIN_CONFIDENCE", "0.55")
+            )
+            if classification.needs_clarification and not (
+                self.executor_mode == "demo" and low_confidence
+            ):
                 receipt = ToolReceipt(
                     active.id,
                     False,
@@ -225,6 +301,13 @@ class IntegratedAgenda:
                         schema,
                         classification_confidence=active.confidence,
                     )
+                    preview = self.compiler.compile(
+                        f"{compile_query} 我确认",
+                        active.arguments,
+                        schema,
+                        classification_confidence=1.0,
+                    )
+                    active.arguments = dict(compiled.arguments)
                     active.enhancement_trace.append(
                         {
                             "stage": "param_compiler",
@@ -242,7 +325,57 @@ class IntegratedAgenda:
                             "evidence": compile_query,
                         }
                     )
-                    if compiled.needs_clarification:
+                    confirmation_reason = (
+                        "low_confidence" if low_confidence else compiled.reason
+                    )
+                    confirmable = (
+                        self.executor_mode == "demo"
+                        and confirmation_reason
+                        in {"low_confidence", "dangerous_action_requires_confirmation"}
+                        and not preview.needs_clarification
+                    )
+                    if confirmable:
+                        active.arguments = dict(preview.arguments)
+                        future = asyncio.get_running_loop().create_future()
+                        self._confirmations[active.id] = future
+                        await queue.put(
+                            {
+                                "type": "agenda.confirmation_required",
+                                "task_id": active.id,
+                                "classification_path": list(active.class_path),
+                                "category": active.category,
+                                "toolset": active.toolset,
+                                "tool_id": active.tool_id,
+                                "schema": {
+                                    "tool_id": active.tool_id,
+                                    "arguments": dict(active.arguments),
+                                },
+                                "risk": {
+                                    "reason": confirmation_reason,
+                                    "dangerous": bool(schema.get("x-dangerous")),
+                                    "confidence": active.confidence,
+                                    "threshold": float(
+                                        os.getenv("INTENT_MIN_CONFIDENCE", "0.55")
+                                    ),
+                                },
+                            }
+                        )
+                        try:
+                            approved = await future
+                        finally:
+                            self._confirmations.pop(active.id, None)
+                        if approved:
+                            receipt = await self.executor.execute(
+                                active, executor_id, active.arguments
+                            )
+                        else:
+                            receipt = ToolReceipt(
+                                active.id,
+                                False,
+                                payload={"cancelled": True, "executor": "demo_carsim"},
+                                error="user_rejected",
+                            )
+                    elif compiled.needs_clarification:
                         receipt = ToolReceipt(
                             active.id,
                             False,
@@ -260,6 +393,14 @@ class IntegratedAgenda:
                     "type": "tool.receipt",
                     "task_id": receipt.task_id,
                     "tool_id": active.tool_id,
+                    "schema": (
+                        {
+                            "tool_id": active.tool_id,
+                            "arguments": dict(active.arguments),
+                        }
+                        if active.tool_id
+                        else None
+                    ),
                     "success": receipt.success,
                     "payload": receipt.payload,
                     "error": receipt.error,
@@ -289,6 +430,7 @@ class IntegratedAgenda:
             if not runner.done():
                 runner.cancel()
                 await asyncio.gather(runner, return_exceptions=True)
+            self.cancel_confirmations()
 
         feedback = [
             {

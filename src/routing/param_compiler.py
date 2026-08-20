@@ -7,9 +7,14 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 ACTION_ALIASES = {
-    "打开": "on",
-    "开启": "on",
-    "关闭": "off",
+    "打开": "open",
+    "开启": "open",
+    "启用": "open",
+    "开一下": "open",
+    "关闭": "close",
+    "关掉": "close",
+    "停用": "close",
+    "退出": "close",
     "调高": "inc",
     "增加": "inc",
     "调低": "dec",
@@ -17,12 +22,29 @@ ACTION_ALIASES = {
     "设置": "set",
 }
 POSITION_ALIASES = {
-    "主驾": "front_left",
-    "副驾": "front_right",
-    "左后": "rear_left",
-    "右后": "rear_right",
-    "前排": "front",
-    "后排": "rear",
+    "主驾": "driver",
+    "驾驶位": "driver",
+    "副驾": "copilot",
+    "一排左": "driver",
+    "第1排左": "driver",
+    "一排右": "copilot",
+    "第1排右": "copilot",
+    "二排左": "secondRowLeft",
+    "第2排左": "secondRowLeft",
+    "左后": "secondRowLeft",
+    "二排右": "secondRowRight",
+    "第2排右": "secondRowRight",
+    "右后": "secondRowRight",
+    "二排": "secondRow",
+    "第二排": "secondRow",
+    "三排左": "thirdRowLeft",
+    "第3排左": "thirdRowLeft",
+    "三排右": "thirdRowRight",
+    "第3排右": "thirdRowRight",
+    "三排": "thirdRow",
+    "第三排": "thirdRow",
+    "前排": "firstRow",
+    "后排": "back",
     "全车": "all",
 }
 NUMBER = re.compile(r"[-+]?\d+(?:\.\d+)?")
@@ -84,9 +106,24 @@ class ParameterCompiler:
     def _infer(self, query: str, name: str, spec: Mapping[str, Any]) -> Any:
         lowered = name.casefold()
         if lowered in {"action", "operation", "switch"}:
-            return next((value for key, value in ACTION_ALIASES.items() if key in query), None)
+            inferred = next(
+                (value for key, value in ACTION_ALIASES.items() if key in query), None
+            )
+            enum = spec.get("enum")
+            if inferred in {"open", "close"} and isinstance(enum, list):
+                fallback = {"open": "on", "close": "off"}[inferred]
+                if inferred not in enum and fallback in enum:
+                    inferred = fallback
+            return inferred
         if lowered in {"position", "pos", "seat"}:
-            return next((value for key, value in POSITION_ALIASES.items() if key in query), None)
+            enum = spec.get("enum")
+            candidates = sorted(POSITION_ALIASES.items(), key=lambda item: -len(item[0]))
+            inferred = next(
+                (value for key, value in candidates if key in query), None
+            )
+            if inferred == "firstRow" and isinstance(enum, list) and "front" in enum:
+                inferred = "front"
+            return inferred
         if spec.get("type") in {"number", "integer"}:
             match = NUMBER.search(query)
             return match.group() if match else None

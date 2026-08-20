@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
 
+from intent.decision_frontier import FrontierPolicy, NonRAGDecisionFrontier
 from intent.head_classifier import QwenIntentHeadClassifier
 from intent.interfaces import IntentLevel
 from intent.latency_classifier import (
@@ -276,6 +277,9 @@ async def measure_speculative_hybrid(
 
 
 def render_report(summary: dict[str, Any]) -> str:
+    hybrid = next(
+        (row for row in summary["modes"] if row["mode"] == "hybrid"), {}
+    )
     lines = [
         "# Latency-first classifier regression",
         "",
@@ -288,9 +292,13 @@ def render_report(summary: dict[str, Any]) -> str:
     ]
     for metric in summary["modes"]:
         latency = metric["wall_latency_ms"]
+        formatted = {
+            key: f"{latency[key]:.2f}" if latency[key] is not None else "n/a"
+            for key in ("p50", "p90", "p95")
+        }
         lines.append(
-            f"| {metric['mode']} | {latency['p50']:.2f} | {latency['p90']:.2f} | "
-            f"{latency['p95']:.2f} | {metric['qps']:.3f} | "
+            f"| {metric['mode']} | {formatted['p50']} | {formatted['p90']} | "
+            f"{formatted['p95']} | {metric['qps']:.3f} | "
             f"{100 * (metric.get('fallback_ratio') or 0):.1f}% | "
             f"{metric['errors']} |"
         )
@@ -306,7 +314,7 @@ def render_report(summary: dict[str, Any]) -> str:
             "- Hybrid high-confidence EOS-visible p50 < 100 ms: "
             f"**{summary['gates']['hybrid_high_eos_p50_under_100']}**.",
             "- Hybrid fallback triggers by level: "
-            f"{summary['modes'][3].get('fallback_by_level', {})}.",
+            f"{hybrid.get('fallback_by_level', {})}.",
             "",
             "EOS-visible hybrid timing uses a real completed Head/prompt result from an "
             "identical stable partial immediately before EOS; no classifier mock is used.",
@@ -323,13 +331,33 @@ async def run(args: argparse.Namespace) -> None:
     head = QwenIntentHeadClassifier(
         taxonomy, args.head_url, timeout_seconds=args.timeout, min_confidence=0.0
     )
+    frontier = None
+    if args.calibration_config is not None:
+        fitted = json.loads(args.calibration_config.read_text(encoding="utf-8"))
+        policy_values = fitted["frontier_policy"]
+        policy = FrontierPolicy(
+            **{
+                key: value
+                for key, value in policy_values.items()
+                if key in FrontierPolicy.__dataclass_fields__
+            }
+        )
+        frontier = NonRAGDecisionFrontier(
+            taxonomy,
+            policy,
+            class_mapping=fitted.get("taxonomy_mapping", {}),
+        )
     legacy = PromptClassifier(taxonomy, completion, min_confidence=0.0)
     fast = FastTwoCallPromptClassifier(taxonomy, completion, min_confidence=0.0)
     hybrid = HybridIntentClassifier(
         head,
         fast,
         thresholds={level: args.head_threshold for level in IntentLevel},
+        frontier=frontier,
     )
+    requested = {
+        item.strip() for item in args.modes.split(",") if item.strip()
+    }
 
     all_records: list[dict[str, Any]] = []
     metrics: list[dict[str, Any]] = []
@@ -338,22 +366,27 @@ async def run(args: argparse.Namespace) -> None:
         ("fast_prompt", fast),
         ("head_only", head),
     ):
+        if name not in requested:
+            continue
         records, metric = await measure_direct(
             name, classifier, all_rows, args.warmup
         )
         all_records.extend(records)
         metrics.append(metric)
-    records, metric = await measure_speculative_hybrid(
-        hybrid, all_rows, args.warmup
-    )
-    all_records.extend(records)
-    metrics.append(metric)
+    if "hybrid" in requested:
+        records, metric = await measure_speculative_hybrid(
+            hybrid, all_rows, args.warmup
+        )
+        all_records.extend(records)
+        metrics.append(metric)
 
     by_name = {row["mode"]: row for row in metrics}
-    legacy_p50 = by_name["legacy_prompt"]["wall_latency_ms"]["p50"]
-    fast_p50 = by_name["fast_prompt"]["wall_latency_ms"]["p50"]
-    head_p50 = by_name["head_only"]["wall_latency_ms"]["p50"]
-    hybrid_eos = by_name["hybrid"]["high_confidence_eos_visible_latency_ms"]["p50"]
+    legacy_p50 = by_name.get("legacy_prompt", {}).get("wall_latency_ms", {}).get("p50")
+    fast_p50 = by_name.get("fast_prompt", {}).get("wall_latency_ms", {}).get("p50")
+    head_p50 = by_name.get("head_only", {}).get("wall_latency_ms", {}).get("p50")
+    hybrid_eos = by_name.get("hybrid", {}).get(
+        "high_confidence_eos_visible_latency_ms", {}
+    ).get("p50")
     reduction = (
         (legacy_p50 - fast_p50) / legacy_p50
         if legacy_p50 is not None and fast_p50 is not None and legacy_p50
@@ -415,6 +448,11 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--warmup", type=int, default=3)
     parser.add_argument("--head-threshold", type=float, default=0.80)
+    parser.add_argument("--calibration-config", type=Path)
+    parser.add_argument(
+        "--modes",
+        default="legacy_prompt,fast_prompt,head_only,hybrid",
+    )
     parser.add_argument("--timeout", type=float, default=120)
     args = parser.parse_args()
     asyncio.run(run(args))
